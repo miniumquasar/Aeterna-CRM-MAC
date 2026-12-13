@@ -421,7 +421,7 @@ In Day the danger button's fill is the danger colour; in Night its label is. The
 
 ### Recording the pass
 
-One *Installer* row in `docs/PASSES.md`, numbered by its rule: the Mac and its macOS version, the displays, how the app reached the Mac and its SHA-256, and a result for A1 to A3 and for each of the 80 lines *(13 Dec 2026, P9.77)* (was: "each of the 30 lines", before 9I's lines 31 to 80; *(11 Dec 2026, P9.68f)* "each of the 19 lines"). Lines 31 to 80 are *not run* in a pass before 9I's Close. Each failure becomes a lettered task after P9.69 in `06_Plan.md`. GAP-28 closes when lines 1 to 7 and 9 to 13 pass; a failure in another line is filed and does not hold it open.
+One *Installer* row in `docs/PASSES.md`, numbered by its rule: the Mac and its macOS version, the displays, how the app reached the Mac and its SHA-256, and a result for A1 to A3 and for each of the 86 lines *(13 Dec 2026, pass 366, review F5)* (was: "each of the 80 lines", before Touch ID's lines were renumbered 81 to 86) *(13 Dec 2026, P9.77)* (was: "each of the 30 lines", before 9I's lines 31 to 80; *(11 Dec 2026, P9.68f)* "each of the 19 lines"). Lines 31 to 80 are *not run* in a pass before 9I's Close. On a Mac without Touch ID, lines 81 to 85 are *not run* and 86 is the result (pass 366, review F5). Each failure becomes a lettered task after P9.69 in `06_Plan.md`. GAP-28 closes when lines 1 to 7 and 9 to 13 pass; a failure in another line is filed and does not hold it open.
 
 ## 4. Publishing
 

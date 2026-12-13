@@ -1,6 +1,6 @@
 # AETERNA CRM — End-User Licence Agreement
 
-> **DRAFT — for a solicitor's review before release.** This draft was written by the development team from the product decisions in `recovered-from-claude-chat/RELEASE_PLAN.md` (one licence per firm, £175 a year, 60-day trial, 3 days' grace, read-only after; manual updates; no cloud). It is not legal advice and has not been reviewed by a solicitor. Points a solicitor should settle, and facts only the owner can confirm, are marked **[REVIEW]**. To be published at https://bitopi.co.uk/aeterna-crm/terms **[REVIEW: the URL]** once every marker is settled; `docs/legal/PUBLISHING.md` says how.
+> **DRAFT — for a solicitor's review before release.** This draft was written by the development team from the product decisions (one licence per firm, £175 a year, 60-day trial, 3 days' grace, read-only after; manual updates; no cloud). *(13 Dec 2026, pass 366, review F2, OD-144)* Was: "in" a file in the Windows repository's recovered folder, which this repository doesn't hold. It is not legal advice and has not been reviewed by a solicitor. Points a solicitor should settle, and facts only the owner can confirm, are marked **[REVIEW]**. To be published at https://bitopi.co.uk/aeterna-crm/terms **[REVIEW: the URL]** once every marker is settled; `docs/legal/PUBLISHING.md` says how.
 
 **Between:** Bitopi (the "Vendor") **[REVIEW: the legal name, company number and registered address of the contracting entity]**, and the accountancy practice that installs or uses the software (the "Firm").
 
