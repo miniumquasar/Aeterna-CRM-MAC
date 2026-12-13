@@ -2,7 +2,8 @@
  * Licence: the 60-day trial, licence keys, renewal, grace and read-only.
  * Owned by the licence domain (docs/DOMAINS.md).
  *
- * The policy (RELEASE_PLAN.md, Level 3):
+ * The policy (Level 3 of the earlier build's release plan, kept in the Windows
+ * repository; OD-144):
  *   - one licence per firm, on any number of the firm's PCs, £175 a year;
  *   - a 60-day trial from the first run on a PC, every feature;
  *   - offline keys signed by Bitopi (Ed25519) naming the firm and the days

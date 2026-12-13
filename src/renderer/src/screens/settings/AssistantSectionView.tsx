@@ -84,7 +84,10 @@ function ModelPanel({ model, isDefault, canChange, modelHint, choice, setChoice,
           </div>
           {largerModel && (
             <p className="max-w-xl text-[13px] leading-5 text-fg-muted" data-testid="assistant-larger-model">
-              This Mac has {largerModel.memoryGb} GB of memory, enough for a larger model such as <span className="font-medium text-fg">{largerModel.model}</span> (about {largerModel.aboutGb} GB), which gives fuller answers but answers more slowly. Every PC in the practice uses the model chosen here, so choose it only if each one has the memory. Nothing is downloaded until someone asks.
+              This Mac has {largerModel.memoryGb} GB of memory, enough for a larger model such as{' '}
+              <span className="font-medium text-fg">{largerModel.model}</span> (about {largerModel.aboutGb} GB), which gives
+              fuller answers but answers more slowly. Every PC in the practice uses the model chosen here, so choose it only
+              if each one has the memory. Nothing is downloaded until someone asks.
             </p>
           )}
           <div className="flex flex-wrap items-center gap-2">
