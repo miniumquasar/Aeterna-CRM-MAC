@@ -419,7 +419,8 @@ describe('AssistantSection: a larger model on a Mac with plenty of memory (P9.76
     renderWithApp(<AssistantSection />)
     const advice = await screen.findByTestId('assistant-larger-model')
     expect(advice.textContent).toBe(
-      'This Mac has 36 GB of memory, enough for a larger model such as qwen2.5:32b (about 20 GB), which gives fuller answers but answers more slowly. Every PC in the practice uses the model chosen here, so choose it only if each one has the memory. Nothing is downloaded until someone asks.'
+      'This Mac has 36 GB of memory, enough for a larger model such as qwen2.5:32b (about 20 GB), which gives fuller answers but answers more slowly. Every ' +
+      'PC in the practice uses the model chosen here, so choose it only if each one has the memory. Nothing is downloaded until someone asks.'
     )
     // It comes after the model field and before Use this model.
     const field = screen.getByLabelText('Model')
