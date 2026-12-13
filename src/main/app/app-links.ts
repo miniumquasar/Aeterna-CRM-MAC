@@ -70,7 +70,7 @@ const LONGEST = 32
 export function parseAppLink(url: unknown, logger: Logger = log()): AppLink | null {
   const m = typeof url === 'string' && url.length <= LONGEST ? LINK.exec(url) : null
   if (!m) {
-    logger.warn(`An app link was refused: it is not aeterna-crm://client/<number> or aeterna-crm://deadline/<number> (${typeof url === 'string' ? `${url.length} characters` : typeof url})`)
+    logger.warn(`An app link was refused: it is not an aeterna-crm link to client/<number> or deadline/<number> (${typeof url === 'string' ? `${url.length} characters` : typeof url})`)
     return null
   }
   return { kind: m[1] === 'client' ? 'client' : 'deadline', id: Number(m[2]) }
