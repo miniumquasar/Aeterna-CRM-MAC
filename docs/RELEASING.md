@@ -286,21 +286,6 @@ Lines 21 to 30 *(11 Dec 2026, P9.68f)*, for the owner's update of 10 Dec 2026, h
 30. **HMRC with two screens**, only if the sandbox secrets are set: the Test Fraud Prevention Headers API once with two screens attached.
     *Pass if:* no errors, and the screens header lists both.
 
-Lines 31 to 36 *(11 Dec 2026, P9.68l)*: Touch ID after the idle sign-out (OD-133 (b)), on a test database only, as line 5. On a Mac without Touch ID, 31 to 35 are *not run* and 36 is the result. None holds GAP-28 open. Was: the checklist ended at line 30.
-
-31. **Turn Touch ID on** in Settings → Your sign-in → *Touch ID on this Mac*.
-    *Pass if:* it starts off; turning it on asks for the password (unless typed in the last few minutes), then the app says "Touch ID turned on for this Mac" and the switch *Sign me back in with Touch ID* reads on; the audit log records it. *(11 Dec 2026, pass 363, R-1)* Was: without the message and the switch.
-32. **Touch ID after the idle sign-out.** Set the idle time to its shortest (Settings → Your sign-in → *When you step away*, or Settings → People for the practice) and wait. *(11 Dec 2026, pass 363, R-1)* Was: without where it is set.
-    *Pass if:* the card shows **Use Touch ID** under **Sign in**; macOS's sheet reads "AETERNA CRM is trying to sign you back in after a while without use."; a fingerprint signs the same person in, and Your recent sign-ins shows "Touch ID, after the idle sign-out".
-33. **Cancel, and a wrong finger.**
-    *Pass if:* the card says "Touch ID didn’t sign you in. Enter your password to carry on.", the password box has the focus, and the password works.
-34. **Where it never shows.** The first sign-in after reopening the app; after **Sign out**; the closed data's unlock window; another person who hasn't turned it on.
-    *Pass if:* no **Use Touch ID** in any of them.
-35. **Turn it off.**
-    *Pass if:* no password is asked, and the next idle sign-out shows no **Use Touch ID**.
-36. **No Touch ID to hand** (lid closed on an external display without a Touch ID keyboard, or a Mac without Touch ID).
-    *Pass if:* no *Touch ID on this Mac* block or no **Use Touch ID**, and the password signs in as before.
-
 Lines 31 to 80 *(13 Dec 2026, P9.77)*, for block 9I (OD-142, the Mac enhancements), are P9.69's lines (31) to (80). They need 9I's Close (`chore/merge-9i`): before it they are *not run*. None holds GAP-28 open. What each checks is a Mac-only feature; Windows is unchanged by it. Use a test database wherever a line changes or removes data.
 
 31. **The right-click menu.** Right-click a misspelt word in a note, then select and right-click text you can't change.
@@ -403,6 +388,21 @@ Lines 31 to 80 *(13 Dec 2026, P9.77)*, for block 9I (OD-142, the Mac enhancement
     *Record:* any part (scroll bars, menus, window buttons) that is hard to read; the compatibility key is then a one-line lettered task (M-154).
 80. **His choices**, after looking at the build.
     *Record:* yes or no to each idea OD-140 lists (Mac glass behind the sidebar, M-162; wide colour for the brand colour and charts, M-015; remembering the window's place, M-099; the Mac's own font, M-164, and scrollbars, M-165; its font smoothing, M-166), and to lighter glass on battery, heat or huge screens (M-078) and Mac panels and menus following the app's theme (M-163), both on OD-143's list. Each yes is filed as a lettered task (OD-140 (b)).
+
+Lines 81 to 86 *(11 Dec 2026, P9.68l)*: Touch ID after the idle sign-out (OD-133 (b)), on a test database only, as line 5. On a Mac without Touch ID, 81 to 85 are *not run* and 86 is the result. None holds GAP-28 open. Was: the checklist ended at line 30. *(13 Dec 2026, pass 366, the records reconciled)* Was: numbered 31 to 36, which 9I's lines also used once the branches were combined in this repository; P9.69's lines (81) to (86) are the same.
+
+81. **Turn Touch ID on** in Settings → Your sign-in → *Touch ID on this Mac*.
+    *Pass if:* it starts off; turning it on asks for the password (unless typed in the last few minutes), then the app says "Touch ID turned on for this Mac" and the switch *Sign me back in with Touch ID* reads on; the audit log records it. *(11 Dec 2026, pass 363, R-1)* Was: without the message and the switch.
+82. **Touch ID after the idle sign-out.** Set the idle time to its shortest (Settings → Your sign-in → *When you step away*, or Settings → People for the practice) and wait. *(11 Dec 2026, pass 363, R-1)* Was: without where it is set.
+    *Pass if:* the card shows **Use Touch ID** under **Sign in**; macOS's sheet reads "AETERNA CRM is trying to sign you back in after a while without use."; a fingerprint signs the same person in, and Your recent sign-ins shows "Touch ID, after the idle sign-out".
+83. **Cancel, and a wrong finger.**
+    *Pass if:* the card says "Touch ID didn’t sign you in. Enter your password to carry on.", the password box has the focus, and the password works.
+84. **Where it never shows.** The first sign-in after reopening the app; after **Sign out**; the closed data's unlock window; another person who hasn't turned it on.
+    *Pass if:* no **Use Touch ID** in any of them.
+85. **Turn it off.**
+    *Pass if:* no password is asked, and the next idle sign-out shows no **Use Touch ID**.
+86. **No Touch ID to hand** (lid closed on an external display without a Touch ID keyboard, or a Mac without Touch ID).
+    *Pass if:* no *Touch ID on this Mac* block or no **Use Touch ID**, and the password signs in as before.
 
 ### The P3 values the colour check expects
 
