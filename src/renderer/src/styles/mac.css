@@ -1,0 +1,278 @@
+/*
+ * The Mac's own look (block 9I, lane C; 03_UI_Spec §2.7). Every rule here starts with
+ * html[data-platform='darwin'], which only a Mac's page carries (main.tsx sets it from the main
+ * process's own platform), so Windows and Linux match none of them (OD-132 (5)); the mac-guard
+ * test fails on any rule that doesn't. index.css imports this sheet after glass.css. It sits in
+ * no Tailwind layer, so its rules win over glass.css and the utilities by specificity (the darwin
+ * attribute on html adds 0,1,1), not by order. No wide colour here: Display P3 stays in index.css's
+ * own block (p3-guard).
+ */
+
+/* M-005: an HDR picture or video is drawn no brighter than the page's white. */
+html[data-platform='darwin'] {
+  dynamic-range-limit: standard;
+}
+
+/*
+ * M-010: the colour field blends in OKLCH and the glows fade in OKLab, so a blend between two
+ * hues keeps its brightness instead of greying in the middle. The stops are glass.css's own; the
+ * grain over them stays.
+ */
+html[data-platform='darwin'] .app-backdrop {
+  background:
+    radial-gradient(64rem 44rem at 6% -8% in oklab, rgb(var(--glow-1) / var(--glow-1-alpha)), transparent 62%),
+    radial-gradient(60rem 38rem at 50% 112% in oklab, rgb(var(--glow-2) / var(--glow-2-alpha)), transparent 66%),
+    linear-gradient(145deg in oklch, rgb(var(--backdrop-1)) 0%, rgb(var(--backdrop-2)) 50%, rgb(var(--backdrop-3)) 100%);
+}
+html[data-platform='darwin'] .app-backdrop.backdrop-contained {
+  background:
+    radial-gradient(120% 90% at 0% 0% in oklab, rgb(var(--glow-1) / var(--glow-1-alpha)), transparent 62%),
+    radial-gradient(110% 80% at 50% 115% in oklab, rgb(var(--glow-2) / var(--glow-2-alpha)), transparent 66%),
+    linear-gradient(145deg in oklch, rgb(var(--backdrop-1)) 0%, rgb(var(--backdrop-2)) 50%, rgb(var(--backdrop-3)) 100%);
+}
+
+/*
+ * M-152: paragraphs avoid a lone word on their last line (headings keep index.css's balance, and
+ * anything set not to wrap still doesn't). A label in its own span inside a button (the filter
+ * chips, the other-name chips) is trimmed to its capitals and baseline, so it sits truly centred.
+ * The button itself can't take the trim (a flex container is not a block container), and a label
+ * that truncates is left alone, as the trim would clip its descenders.
+ */
+html[data-platform='darwin'] body {
+  text-wrap: pretty;
+}
+html[data-platform='darwin'] .btn > span:not(.truncate) {
+  text-box: trim-both cap alphabetic;
+}
+
+/*
+ * M-007: on a Retina screen (2x and up) the glass's edges are half a point, one device pixel, as
+ * the Mac draws its own windows' edges; on a 1x display, and under Increase Contrast, they stay
+ * 1px. glass.css reads var(--hairline-width, 1px) on its glass layers, so off a Mac nothing sets
+ * it and every edge is 1px as before. Fields and buttons keep their 1px border: it is what shows
+ * where a control is.
+ */
+@media (resolution >= 2dppx) {
+  html[data-platform='darwin'] {
+    --hairline-width: 0.5px;
+  }
+}
+@media (prefers-contrast: more) {
+  html[data-platform='darwin'] {
+    --hairline-width: 1px;
+  }
+}
+
+/* M-159: continuous (squircle) corners on panels, cards, buttons and dialogs, at their own radii. A round thing stays round. */
+html[data-platform='darwin'] :is(.glass, .glass-panel, .btn, [aria-modal='true']):not(.rounded-full) {
+  corner-shape: squircle;
+}
+
+/*
+ * M-155: a dialog, a toast or a tooltip arrives on a gentle spring instead of Tailwind's keyframes:
+ * a damped spring (damping ratio 0.8) sampled into linear(), which overshoots by about 1.5% and
+ * settles. Each starts from @starting-style when it is first drawn, and moves only translate,
+ * scale and opacity, so the tooltip's own centring transform is left alone. allow-discrete is on
+ * each transition so that a discrete property added later (display, for a way out) animates
+ * rather than jumps; today each of the three is removed, not hidden. Under reduced motion (the
+ * computer's or the app's own) none of this applies and Tailwind's keyframes run, cut short as on
+ * Windows.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-platform='darwin']:not([data-motion='reduce']) {
+    --spring: linear(
+      0,
+      0.021 2.5%,
+      0.075 5%,
+      0.15 7.5%,
+      0.236 10%,
+      0.328 12.5%,
+      0.419 15%,
+      0.589 20%,
+      0.728 25%,
+      0.834 30%,
+      0.909 35%,
+      0.959 40%,
+      0.989 45%,
+      1.006 50%,
+      1.013 55%,
+      1.015 60%,
+      1.014 65%,
+      1.012 70%,
+      1.006 80%,
+      1.003 90%,
+      1
+    );
+  }
+  html[data-platform='darwin']:not([data-motion='reduce']) :is(.animate-dialog-in, .animate-toast-in, [role='tooltip'].animate-fade-in) {
+    animation: none;
+    transition:
+      opacity 160ms ease-out allow-discrete,
+      translate 420ms var(--spring) allow-discrete,
+      scale 420ms var(--spring) allow-discrete;
+  }
+  @starting-style {
+    html[data-platform='darwin']:not([data-motion='reduce']) .animate-dialog-in {
+      opacity: 0;
+      translate: 0 8px;
+      scale: 0.98;
+    }
+    html[data-platform='darwin']:not([data-motion='reduce']) .animate-toast-in {
+      opacity: 0;
+      translate: 0 10px;
+      scale: 0.98;
+    }
+    html[data-platform='darwin']:not([data-motion='reduce']) [role='tooltip'].animate-fade-in {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+}
+
+/*
+ * M-156: a sticky table header is clear while the table is at its top and frosts once rows scroll
+ * under it (scroll-state(stuck: top)); the frost is a layer behind the header's own content, the
+ * same fill and blur glass.css gives the header. Not under reduced motion or reduced transparency,
+ * where the header stays as on Windows, nor under Increase Contrast, where it is solid (below).
+ */
+@media (prefers-reduced-motion: no-preference) and (not (prefers-contrast: more)) {
+  html[data-platform='darwin']:not([data-motion='reduce'], [data-transparency='reduce']) .glass-header {
+    container-type: scroll-state;
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  @container scroll-state(stuck: top) {
+    html[data-platform='darwin']:not([data-motion='reduce'], [data-transparency='reduce']) .glass-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-color: var(--header-fill);
+      -webkit-backdrop-filter: blur(14px) saturate(var(--glass-saturate));
+      backdrop-filter: blur(14px) saturate(var(--glass-saturate));
+    }
+  }
+}
+
+/*
+ * Increase Contrast (System Settings → Accessibility → Display): the glass is opaque, in the solid
+ * surfaces Reduce transparency uses, with no blur and no sheen (a tone's tint stays); a sticky
+ * header is solid; the edges take the stronger hairline (at 1px, above); and a status word moves
+ * 30% of the way to the text colour, darker in Day and lighter in Night, which raises its contrast
+ * on every surface (the mac-guard test computes it).
+ */
+@media (prefers-contrast: more) {
+  html[data-platform='darwin'],
+  html[data-platform='darwin'] [data-theme-scope] {
+    --hairline: rgb(var(--border-strong) / var(--border-strong-alpha));
+  }
+  html[data-platform='darwin'] :is(.glass, .glass-panel) {
+    background-color: rgb(var(--solid-surface));
+    background-image: linear-gradient(var(--tint), var(--tint));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html[data-platform='darwin'] :is(.glass-panel, .glass, .glass-raised) .glass {
+    background-color: rgb(var(--solid-raised));
+  }
+  html[data-platform='darwin'] .glass-raised {
+    background-color: rgb(var(--solid-raised));
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html[data-platform='darwin'] .glass-header {
+    background-color: rgb(var(--solid-raised));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html[data-platform='darwin'] .text-success {
+    color: color-mix(in oklab, rgb(var(--success)) 70%, rgb(var(--text)));
+  }
+  html[data-platform='darwin'] .text-warning {
+    color: color-mix(in oklab, rgb(var(--warning)) 70%, rgb(var(--text)));
+  }
+  html[data-platform='darwin'] .text-danger {
+    color: color-mix(in oklab, rgb(var(--danger)) 70%, rgb(var(--text)));
+  }
+  html[data-platform='darwin'] .text-info {
+    color: color-mix(in oklab, rgb(var(--info)) 70%, rgb(var(--text)));
+  }
+}
+
+/*
+ * Differentiate Without Colour (System Settings → Accessibility → Display): while it is on, html
+ * carries data-differentiate='true' (P9.74d, P9.74e) and a status no longer rests on its colour.
+ * A warning word is underlined and a danger word double-underlined; a status chip's dot (GlassBadge's
+ * dot, a round mark at the start of a round soft-tinted pill, the one use of tones.ts's DOT_TONE)
+ * becomes its tone's glyph: a tick for success, ! for warning, a cross for danger, i for info. A
+ * chip takes the glyph and not the underline, which its one-line label would clip. Neither sets a
+ * colour, so each is drawn in the word's own (currentColor), whose contrast the palette checks and
+ * the mac-guard test hold at AA or better, under Increase Contrast too.
+ */
+html[data-platform='darwin'][data-differentiate='true'] .text-warning:not(.rounded-full) {
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.15em;
+}
+html[data-platform='darwin'][data-differentiate='true'] .text-danger:not(.rounded-full) {
+  text-decoration-line: underline;
+  text-decoration-style: double;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.15em;
+}
+html[data-platform='darwin'][data-differentiate='true'] .bg-success-soft.rounded-full > .bg-success.rounded-full:first-child,
+html[data-platform='darwin'][data-differentiate='true'] .bg-warning-soft.rounded-full > .bg-warning.rounded-full:first-child,
+html[data-platform='darwin'][data-differentiate='true'] .bg-danger-soft.rounded-full > .bg-danger.rounded-full:first-child,
+html[data-platform='darwin'][data-differentiate='true'] .bg-info-soft.rounded-full > .bg-info.rounded-full:first-child {
+  width: auto;
+  height: auto;
+  background-color: transparent;
+  font-weight: 700;
+}
+html[data-platform='darwin'][data-differentiate='true'] .bg-success-soft.rounded-full > .bg-success.rounded-full:first-child::before {
+  content: '\2713';
+}
+html[data-platform='darwin'][data-differentiate='true'] .bg-warning-soft.rounded-full > .bg-warning.rounded-full:first-child::before {
+  content: '!';
+}
+html[data-platform='darwin'][data-differentiate='true'] .bg-danger-soft.rounded-full > .bg-danger.rounded-full:first-child::before {
+  content: '\2715';
+}
+html[data-platform='darwin'][data-differentiate='true'] .bg-info-soft.rounded-full > .bg-info.rounded-full:first-child::before {
+  content: 'i';
+}
+
+/*
+ * Changes of screen (P9.74v, with P9.74j): on a Mac the router starts a view transition typed 'route', and the old
+ * screen cross-fades into the new one over 180 ms. The whole page is the one snapshot (a named page area would lose its
+ * glass's backdrop blur in its own snapshot); the title bar and sidebar are in the same snapshot, so the sidebar's
+ * selected item cross-fades with the page. index.css's 240 ms stays for the theme's cross-fade. Off under reduced
+ * motion, the app's or the computer's, when the router starts none either.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-platform='darwin']:not([data-motion='reduce']):active-view-transition-type(route)::view-transition-old(root),
+  html[data-platform='darwin']:not([data-motion='reduce']):active-view-transition-type(route)::view-transition-new(root) {
+    animation-duration: 180ms;
+  }
+}
+
+/*
+ * Presenting mode (P9.74k, M-031): while it is on, other clients' names and details, marked data-private where they
+ * are drawn, are blurred on screen, and whatever sits inside data-presenting-show (the client being presented) stays
+ * readable. On screen only, so a page printed while presenting prints as it is. It hides; it does not protect: the
+ * words are still in the page. No colour changes, so every contrast stays as it was.
+ */
+@media screen {
+  html[data-platform='darwin'][data-presenting] [data-private] {
+    filter: blur(8px);
+    user-select: none;
+  }
+  html[data-platform='darwin'][data-presenting] [data-presenting-show] [data-private],
+  html[data-platform='darwin'][data-presenting] [data-private][data-presenting-show] {
+    filter: none;
+    user-select: auto;
+  }
+}
