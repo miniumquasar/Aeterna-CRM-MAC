@@ -31,6 +31,7 @@
 import { lstatSync, readdirSync, statSync } from 'node:fs'
 import { basename, extname, isAbsolute, join, resolve } from 'node:path'
 import type { ClientDocument } from '@shared/contracts/comms'
+import { SCAN_INBOX_FOLDER_QUESTION } from '@shared/domain/comms'
 import type { Actor } from '@shared/domain/roles'
 import { dataPaths } from '../../app/paths'
 import { syncFolderOf, type SyncProbe, type SyncProgram } from '../../app/sync-folders'
@@ -152,7 +153,7 @@ export function setInboxFolder(db: Db, actor: Actor, folder: unknown, now: Date,
 export async function chooseInboxFolder(db: Db, actor: Actor, now: Date, platform: CommsPlatform = commsPlatform(), options: { dataRoot?: string } = {}): Promise<ScanInboxState & { cancelled: boolean }> {
   macOnly()
   if (!platform.chooseFolder) throw new UserFacingError('unavailable', NOT_ON_THIS_COMPUTER)
-  const chosen = await platform.chooseFolder('Choose the folder your scanner saves into')
+  const chosen = await platform.chooseFolder(SCAN_INBOX_FOLDER_QUESTION)
   if (!chosen) return { ...stateOf(storedFolder(db)), cancelled: true }
   return { ...setInboxFolder(db, actor, chosen, now, options), cancelled: false }
 }

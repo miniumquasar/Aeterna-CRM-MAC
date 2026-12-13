@@ -27,7 +27,7 @@
 import type { ReactNode } from 'react'
 import { ExternalLink, FilePen, FileText, FolderOpen, FolderPlus, GripVertical, Image, FileSpreadsheet, FileArchive, Mail, Pencil, ScanLine, Trash2, TriangleAlert, type LucideIcon } from 'lucide-react'
 import type { ClientDocument, EditedCopyView } from '@shared/contracts/comms'
-import { DOCUMENT_CATEGORIES, DOCUMENT_CATEGORY_LABELS } from '@shared/domain/comms'
+import { DOCUMENT_CATEGORIES, DOCUMENT_CATEGORY_LABELS, SCAN_INBOX_FOLDER_QUESTION } from '@shared/domain/comms'
 import { Field, GlassBadge, GlassButton, GlassCard, GlassModal, GlassTable, Select, TextArea, TextInput, Tooltip, type Column } from '@renderer/components/ui'
 import { WriteButton } from '@renderer/components/licence/WriteButton'
 import { Banner } from '@renderer/components/system/Banner'
@@ -78,7 +78,7 @@ function EditedCopyBanner({ copy, fileCopy, discardCopy, busy }: { copy: EditedC
 function ScanInboxButton({ inbox }: { inbox: ScanInboxView }): JSX.Element {
   const label = inbox.folder === null ? 'File from scan inbox' : `File from scan inbox (${inbox.scans.length})`
   return (
-    <Tooltip content={inbox.oldestAge ? `Oldest scan saved ${inbox.oldestAge}` : inbox.folder === null ? 'Choose the folder your scanner saves into' : 'No scans waiting'} describe={false}>
+    <Tooltip content={inbox.oldestAge ? `Oldest scan saved ${inbox.oldestAge}` : inbox.folder === null ? SCAN_INBOX_FOLDER_QUESTION : 'No scans waiting'} describe={false}>
       <GlassButton size="sm" variant="ghost" icon={ScanLine} onClick={inbox.show} data-testid="scan-inbox-open">
         {label}
       </GlassButton>
