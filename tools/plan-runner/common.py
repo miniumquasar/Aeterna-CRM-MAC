@@ -7,7 +7,17 @@ PASSES = REPO + '/docs/PASSES.md'
 ID = r'P\d+\.\d+[a-z]*'
 # The recovery sheet's warning, in two pieces so this file never holds it (as scripts/secret-scan.mjs).
 SHEET = ['Keep this sheet', 'sealed and locked away']
-INTEGRATION = 'claude/aeterna-crm-build'
+WINDOWS_INTEGRATION = 'claude/aeterna-crm-build'
+
+def main_line():
+    """The branch tasks are cut from and merged into: the Windows repository's integration branch where
+    the clone has it (locally or on origin), else main, as in the Mac repository (OD-144, P9.77o)."""
+    for ref in ('refs/heads/' + WINDOWS_INTEGRATION, 'refs/remotes/origin/' + WINDOWS_INTEGRATION):
+        if subprocess.run(['git', '-C', REPO, 'show-ref', '--verify', '--quiet', ref]).returncode == 0:
+            return WINDOWS_INTEGRATION
+    return 'main'
+
+INTEGRATION = main_line()
 
 def git(*a):
     return subprocess.run(['git', '-C', REPO] + list(a), capture_output=True, text=True, check=True).stdout.strip()
