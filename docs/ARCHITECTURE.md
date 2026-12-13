@@ -10,11 +10,10 @@ PC. The specification is `docs/01_PRD.md` to `docs/06_Plan.md` (product, app flo
 requirements, schema and the build plan); where this file disagrees with them, they win.
 `docs/DOMAINS.md` says which domain owns which files.
 
-Logic from the earlier build survives in the Windows repository's `recovered-from-claude-chat/`
-folder (its `MANIFEST.md` says how far each file can be trusted); this repository, the Mac
-version's, doesn't hold it (13 Dec 2026, OD-144). Port from it, adapting it to the schema and
-contracts here; never import from that folder. Was: with the folder's subfolders, and what the
-earlier build was tested against.
+The Windows repository has a `recovered-from-claude-chat/` folder; this repository, the Mac
+version's, doesn't hold it (13 Dec 2026, OD-144). Never import from that folder. Was: with the
+folder's subfolders, and what the earlier build was tested against. (13 Dec 2026, pass 366,
+review F2) Was also: with what the folder keeps, a file inside it, and how to port from it.
 
 ## Product facts
 

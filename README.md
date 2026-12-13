@@ -11,10 +11,10 @@ It is a copy of the combined Mac test build of 13 December 2026. That build has:
 The Mac app is ad hoc signed, not notarised. `docs/INSTALLING.md` says how to open it the first time.
 
 What to know before relying on this copy:
-- It has no history before its first commit and no recovered material from the earlier build.
+- Its project history starts at the snapshot commit `0cc1c7e`, on top of the owner's first commit (the LICENSE and this README); it holds none of the Windows repository's build history and no recovered material from the earlier build. *(13 Dec 2026, pass 366, review F7: was "no history before its first commit".)*
 - This is now the home of the Mac version (the owner's decision of 13 December 2026, OD-144): every Mac task, the Close and the Mac test builds happen here. A fix that applies to both platforms is built in the Windows repository and ported here. The main line is `main`.
 - The planning records in `docs/` (06_Plan, PASSES, HANDOVER and the rest) were reconciled on 13 December 2026 (pass 366): each decision, task and pass appears once. `docs/HANDOVER.md`, *This repository: the Mac version*, says where things stand.
-- The size check (`tests/repo/size-ratchet.test.ts`, P4.17) fails on 11 files that the combined Mac work made longer than allowed, and on 4 that gained a line over 250 characters. P9.77c to P9.77n split or trim them before the Close; the limit is not relaxed.
+- The size check (`tests/repo/size-ratchet.test.ts`, P4.17) fails on 11 files that the combined Mac work made longer than allowed, and on 9 that gained a line over 250 characters. P9.77c to P9.77nb split, trim or wrap them before the Close; *(13 Dec 2026, pass 366, review F1): was "on 4" and "P9.77c to P9.77n".)* the limit is not relaxed.
 - The secret scan's allow-list names only `src/main/import/core/report.ts`, because the recovered folder is not in this copy.
 - Still open before the Mac version is done: those splits, P9.77o (the plan runner's main line), P9.77b (*Remove from this Mac* leaves the HMRC device id's note behind), the *Full check* (it waits for a fixed exceljs, OD-134) and P9.69 (the hand check on a Mac).
 

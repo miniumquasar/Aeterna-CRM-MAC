@@ -45,9 +45,11 @@ places (the `ApiEvents` interface and the `EVENT_NAMES` table; the compiler chec
 A placeholder file says which domain owns it. Replace it whole; keep its export name (default export for
 screens, tabs, sections and steps) and the props its registry passes.
 
-Plan references below ("L3", "4C") are to `recovered-from-claude-chat/RELEASE_PLAN.md`.
-"Port" means: read the recovered file, keep its tested logic and wording, adapt it to this
-schema and these contracts.
+Plan references below ("L3", "4C") are to the earlier build's release plan, kept in the Windows
+repository only (OD-144). "Port" means: keep the
+earlier build's tested logic and wording, adapted to this schema and these contracts.
+*(13 Dec 2026, pass 366, review F2)* Was: naming the file inside the Windows repository's
+recovered folder, and "read the recovered file".
 
 ---
 
