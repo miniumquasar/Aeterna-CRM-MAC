@@ -277,15 +277,7 @@ import { registerDeadlineFiledListener } from '../records/compliance'
 import { CSV_BOM, csvLine, londonDayEnd, londonDayStart } from '../records/aml'
 import { writeFileAtomic } from '../system/atomic-write'
 import { holdBackground } from '../system/mac-conditions'
-import {
-  AgentAuthorisationAnswerError,
-  AgentAuthorisationError,
-  normaliseNino,
-  normalisePostcode,
-  normaliseVrn,
-  type AgentClient,
-  type DeauthoriseClient
-} from '../integrations/hmrc/apis/agent-authorisation'
+import { AgentAuthorisationAnswerError, AgentAuthorisationError, normaliseNino, normalisePostcode, normaliseVrn, type AgentClient, type DeauthoriseClient } from '../integrations/hmrc/apis/agent-authorisation'
 import { answerInvitation } from '../integrations/hmrc/apis/agent-test-support'
 import { PaymentAnswerError } from '../integrations/hmrc/apis/payments'
 import { VatAnswerError, VatApiError } from '../integrations/hmrc/apis/vat'
