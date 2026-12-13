@@ -319,7 +319,7 @@ describe('a bundle over its budget', () => {
     expect(lines[0]).toMatch(/^FAIL {2}bundle budget {2}\d+\.\ds$/)
     expect(lines.slice(1).join('\n')).toBe(
       [
-        `    Bundle budget: the entry chunk, assets/start-W4k9.js, is ${(BUDGETS.entry + 1).toLocaleString('en-GB')} bytes, over its budget of ${BUDGETS.entry.toLocaleString('en-GB')} bytes (750 KiB) by 1 byte.`,
+        `    Bundle budget: the entry chunk, assets/start-W4k9.js, is ${(BUDGETS.entry + 1).toLocaleString('en-GB')} bytes, over its budget of ${BUDGETS.entry.toLocaleString('en-GB')} bytes (${BUDGETS.entry / 1024} KiB) by 1 byte.`,
         '    Make it smaller (load more of it lazily), or, if the growth is meant, measure again and raise the budget in scripts/release/bundle-budget.mjs and docs/04_TRD.md §12.7 with the reason.'
       ].join('\n')
     )
