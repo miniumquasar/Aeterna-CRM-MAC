@@ -40,6 +40,7 @@ import {
 } from '@main/app/menu'
 import { createMemoryLogger, log, setAppLogger } from '@main/app/logger'
 import { tapEvents } from '@main/events'
+import { offAMac } from '../../helpers/platform'
 
 /** A stand-in main window and menu: installAppMenu hands its template to Menu. */
 const fake = vi.hoisted(() => ({
@@ -232,6 +233,8 @@ describe('the app’s menu', () => {
 })
 
 describe('the menu’s actions reach the screens as typed events', () => {
+  // The menu as Windows and Linux have it: a Mac keeps Settings… and About under the app's own menu (P9.77oi).
+  offAMac()
   it('sends menu.goTo and menu.openGoTo, and never runs script in the page or fakes a key press', () => {
     installAppMenu(true)
     const seen: Array<[string, unknown]> = []

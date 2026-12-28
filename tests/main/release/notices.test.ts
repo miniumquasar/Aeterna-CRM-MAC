@@ -382,7 +382,8 @@ describe('the Windows job’s check of the notices (P4.27e)', () => {
     mkdirSync(join(dir, 'release', 'win-unpacked'), { recursive: true })
     if (text !== null) writeFileSync(join(dir, 'release', 'win-unpacked', NOTICES_FILE), text)
     const run = spawnSync(BASH, ['--noprofile', '--norc', '-eo', 'pipefail', '-c', (STEP?.[1] ?? 'exit 99').replace(/^ {10}/gm, '')], { cwd: dir, encoding: 'utf8' })
-    return { status: run.status, out: `${run.stdout}${run.stderr}` }
+    // A Mac's wc pads its count with spaces, which GNU's, on GitHub's runners, doesn't: the words and the numbers are what is held (P9.77oi).
+    return { status: run.status, out: `${run.stdout}${run.stderr}`.replace(/ {2,}/g, ' ') }
   }
 
   it('comes after packaging and the architecture and fuse checks, before the packaged smoke test, with no if:', () => {
