@@ -46,6 +46,7 @@ import { listCrashReports, watchMainProcess, writeCrashReport } from '@main/syst
 import { databaseHealth } from '@main/system/health'
 import { actorFor, createTestDb } from '../../helpers/db'
 import { createTestIpc } from '../../helpers/ipc'
+import { offAMac } from '../../helpers/platform'
 import { KEY, OTHER_KEY, TEST_PASSWORD, cleanUp, kit, practice, scratch, track, type Practice } from './helpers'
 
 afterEach(() => {
@@ -687,6 +688,7 @@ describe('atomic writes', () => {
 })
 
 describe('Quit on the unlock page', () => {
+  offAMac()
   afterEach(() => {
     vi.doUnmock('electron')
     vi.resetModules()

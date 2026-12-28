@@ -32,6 +32,7 @@ import { clearHandlers } from '@main/ipc/registry'
 import { clearJobs, intervalJob, registerJob, registeredJobs, startJobs } from '@main/jobs'
 import { encryptField } from '@main/security/field-crypto'
 import { createTestDb } from '../helpers/db'
+import { offAMac } from '../helpers/platform'
 import { PRODUCT_NAME } from '@shared/product'
 import { readFileSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
@@ -209,6 +210,8 @@ describe('the app’s own page', () => {
 })
 
 describe('the unlock window', () => {
+  // Where the window is placed on a Mac is displays.test.ts's; these cases are the window off a Mac (P9.77og).
+  offAMac()
   type Handler = (request: { url: string }) => Promise<Response> | Response
   function fakeElectron(opts: { handled: boolean }) {
     const loaded: string[] = []
