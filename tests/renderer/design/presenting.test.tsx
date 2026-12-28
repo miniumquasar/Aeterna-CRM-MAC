@@ -14,7 +14,7 @@
 import { act, cleanup, fireEvent, render, renderHook, screen, within } from '@testing-library/react'
 import postcss, { type AtRule, type Rule } from 'postcss'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { PRESENTING_OFFER, isPresenting, setPresenting, togglePresenting, usePresenting, watchDisplays } from '@renderer/lib/presenting'
+import { PRESENTING_OFFER, PresentingShowScope, isPresenting, setPresenting, togglePresenting, usePresenting, usePresentingShow, watchDisplays } from '@renderer/lib/presenting'
 import { useToasts } from '@renderer/stores/toast'
 import { TitleBar } from '@renderer/components/layout/TitleBar'
 import { CommandPalette } from '@renderer/components/layout/CommandPalette'
@@ -466,3 +466,29 @@ describe('the client file on a Mac (P9.74n)', () => {
     expect(within(shown).getByRole('tablist')).toBeTruthy()
   })
 })
+
+/** usePresentingShow() as a view inside (or outside) what is presented reads it. */
+function shownIn(scope: boolean | null): boolean {
+  const wrapper = scope === null ? undefined : ({ children }: { children: React.ReactNode }) => <PresentingShowScope.Provider value={scope}>{children}</PresentingShowScope.Provider>
+  return renderHook(() => usePresentingShow(), { wrapper }).result.current
+}
+
+describe('a presented scope that reaches through portals (P9.74za)', () => {
+  it('is false outside a provider, on a Mac too', () => {
+    expect(shownIn(null)).toBe(false)
+    root.dataset.platform = 'darwin'
+    expect(shownIn(null)).toBe(false)
+    expect(shownIn(false)).toBe(false)
+  })
+
+  it('is true inside a provider on a Mac', () => {
+    root.dataset.platform = 'darwin'
+    expect(shownIn(true)).toBe(true)
+  })
+
+  it.each([['win32'], ['linux'], [undefined]])('is false inside a provider off a Mac (%s)', (platform) => {
+    if (platform) root.dataset.platform = platform
+    expect(shownIn(true)).toBe(false)
+  })
+})
+
