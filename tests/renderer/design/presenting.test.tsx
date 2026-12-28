@@ -18,6 +18,7 @@ import { PRESENTING_OFFER, PresentingShowScope, isPresenting, setPresenting, tog
 import { useToasts } from '@renderer/stores/toast'
 import { TitleBar } from '@renderer/components/layout/TitleBar'
 import { CommandPalette } from '@renderer/components/layout/CommandPalette'
+import { GlassModal } from '@renderer/components/ui/GlassModal'
 import { GlassTable } from '@renderer/components/ui/GlassTable'
 import { ClientFileScreenView, type ClientFileScreenViewProps } from '@renderer/screens/clients/ClientFileScreenView'
 import { FolderOpen } from 'lucide-react'
@@ -418,11 +419,11 @@ describe('Go to… and table rows on a Mac (P9.74m)', () => {
   })
 })
 
-/** The client file, with a tab that draws one of the client's own tables. */
-function clientFile(): HTMLElement {
+/** The client file, with a tab that draws one of the client's own tables (or `tab`). */
+function clientFile(tab: () => JSX.Element = TwoRows): HTMLElement {
   const props: ClientFileScreenViewProps = {
     clientId: 7,
-    tab: { id: 'overview', title: 'Overview', icon: FolderOpen, minRole: 'staff', component: TwoRows as never },
+    tab: { id: 'overview', title: 'Overview', icon: FolderOpen, minRole: 'staff', component: tab as never },
     tabs: [{ id: 'overview', label: 'Overview' }],
     chooseTab: () => undefined,
     header: null,
@@ -492,3 +493,59 @@ describe('a presented scope that reaches through portals (P9.74za)', () => {
   })
 })
 
+/** A dialog holding one of the client's own tables, as the Work tab's invoice dialog does. */
+function DialogWithRows(): JSX.Element {
+  return (
+    <GlassModal open onClose={() => undefined} title="Invoice">
+      <TwoRows />
+    </GlassModal>
+  )
+}
+
+/** The open dialog's backdrop, and its table's rows. */
+function openDialog(): { backdrop: HTMLElement; rows: Element[] } {
+  const backdrop = screen.getByTestId('dialog-backdrop')
+  return { backdrop, rows: [...backdrop.querySelectorAll('tbody tr')] }
+}
+
+describe('a dialog opened from the client file on a Mac (P9.74zb)', () => {
+  beforeEach(() => {
+    root.dataset.platform = 'darwin'
+  })
+
+  it('stays readable while presenting: its backdrop carries data-presenting-show, and its private rows are inside it', () => {
+    const container = clientFile(DialogWithRows)
+    const { backdrop, rows } = openDialog()
+    // The dialog is drawn in its own layer, outside the file's wrapper.
+    expect(container.contains(backdrop)).toBe(false)
+    expect(backdrop.getAttribute('data-presenting-show')).toBe('')
+    expect(rows).toHaveLength(2)
+    for (const row of rows) {
+      expect(row.hasAttribute('data-private')).toBe(true)
+      expect(row.closest('[data-presenting-show]')).toBe(backdrop)
+    }
+  })
+
+  it('is blurred as before when it is opened anywhere else: nothing marks it as presented', () => {
+    render(<DialogWithRows />)
+    const { backdrop, rows } = openDialog()
+    expect(backdrop.hasAttribute('data-presenting-show')).toBe(false)
+    expect(rows).toHaveLength(2)
+    for (const row of rows) {
+      expect(row.hasAttribute('data-private')).toBe(true)
+      expect(row.closest('[data-presenting-show]')).toBeNull()
+    }
+  })
+})
+
+describe('a dialog off a Mac (P9.74zb)', () => {
+  it.each([['win32'], ['linux'], [undefined]])('carries no data-presenting-show, opened from the client file or anywhere else (%s)', (platform) => {
+    if (platform) root.dataset.platform = platform
+    clientFile(DialogWithRows)
+    expect(openDialog().backdrop.hasAttribute('data-presenting-show')).toBe(false)
+    cleanup()
+    render(<DialogWithRows />)
+    expect(openDialog().backdrop.hasAttribute('data-presenting-show')).toBe(false)
+    expect(document.querySelector('[data-presenting-show]')).toBeNull()
+  })
+})
