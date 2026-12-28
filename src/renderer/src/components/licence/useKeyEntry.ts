@@ -80,7 +80,11 @@ export interface KeyEntryState {
   /** Check key. */
   check: () => void
   checking: boolean
-  /** Whether Paste key is offered: not on a Mac, where the main process reading the clipboard can raise macOS's paste alert (NSPasteboard.accessBehavior, from macOS 15.4; the version that enforces it is unknown, catalogue M-029); there the hint says to press ⌘V. */
+  /**
+   * Whether Paste key is offered: not on a Mac, where the main process reading the clipboard can raise
+   * macOS's paste alert (NSPasteboard.accessBehavior, from macOS 15.4; the version that enforces it is
+   * unknown, catalogue M-029); there the hint says to press ⌘V.
+   */
   pasteOffered: boolean
   /** Paste key. */
   paste: () => void

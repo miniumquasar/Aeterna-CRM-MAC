@@ -126,8 +126,19 @@ function stubApp(): { calls: string[]; fire: (event: string, ...args: unknown[])
   }
 }
 
+/** What follow() hands a test: the stub app, what was emitted, shown and prevented, and ways to open a link or a file. */
+type Followed = {
+  app: ReturnType<typeof stubApp>
+  sent: unknown[]
+  shown: number[]
+  prevented: number[]
+  links: ReturnType<typeof followAppLinks>
+  open: (url: string) => void
+  openFile: (path: string) => void
+}
+
 /** followAppLinks on a stub app, recording what it emits and each time it shows the window. */
-function follow(platform: string, now: () => number = Date.now): { app: ReturnType<typeof stubApp>; sent: unknown[]; shown: number[]; prevented: number[]; links: ReturnType<typeof followAppLinks>; open: (url: string) => void; openFile: (path: string) => void } {
+function follow(platform: string, now: () => number = Date.now): Followed {
   const app = stubApp()
   const sent: unknown[] = []
   const shown: number[] = []

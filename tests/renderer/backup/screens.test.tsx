@@ -198,7 +198,10 @@ describe('Settings → Backups → a backup file opened from Finder (P9.72i)', (
   })
 
   const OPENED = 'AETERNA CRM backup - Test Practice LLP - 2026-12-01 12.30.aeterna'
-  const chosen = { token: 'tok-1', summary: { fileName: OPENED, createdAt: '2026-12-01T12:30:00.000Z', appVersion: '1.0.0', keyFingerprint: '4415-DECD', kind: 'automatic', clients: 412, documents: 0, documentsInFolder: 0, bytes: 2_250_000, ownKey: true } }
+  const chosen = {
+    token: 'tok-1',
+    summary: { fileName: OPENED, createdAt: '2026-12-01T12:30:00.000Z', appVersion: '1.0.0', keyFingerprint: '4415-DECD', kind: 'automatic', clients: 412, documents: 0, documentsInFolder: 0, bytes: 2_250_000, ownKey: true }
+  }
 
   it('on a Mac offers the file by name, opening the restore dialog, whose file comes from the main process', async () => {
     document.documentElement.dataset.platform = 'darwin'
@@ -243,7 +246,10 @@ describe('Settings → Backups → the offer follows the file opened from Finder
   })
 
   const OPENED = 'AETERNA CRM backup - Test Practice LLP - 2026-12-03 12.30.aeterna'
-  const chosen = { token: 'tok-3', summary: { fileName: OPENED, createdAt: '2026-12-03T12:30:00.000Z', appVersion: '1.0.0', keyFingerprint: '4415-DECD', kind: 'automatic', clients: 412, documents: 0, documentsInFolder: 0, bytes: 2_250_000, ownKey: true } }
+  const chosen = {
+    token: 'tok-3',
+    summary: { fileName: OPENED, createdAt: '2026-12-03T12:30:00.000Z', appVersion: '1.0.0', keyFingerprint: '4415-DECD', kind: 'automatic', clients: 412, documents: 0, documentsInFolder: 0, bytes: 2_250_000, ownKey: true }
+  }
   const BACKUPS = { route: 'settings', params: { section: 'backups' } }
   /** A main process holding a file opened from Finder until backup.chooseFile takes it, as app-links.ts does. */
   const holding = (held: boolean) => {
@@ -384,7 +390,21 @@ describe('Restore from a file → a low battery on a Mac (P9.72l)', () => {
     else document.documentElement.dataset.platform = realPlatform
   })
   const NOTE = 'Your Mac’s battery is low. Connect the charger before a long restore.'
-  const chosen = { token: 'tok-2', summary: { fileName: 'AETERNA CRM backup - Test Practice LLP - 2026-12-02 12.30.aeterna', createdAt: '2026-12-02T12:30:00.000Z', appVersion: '1.0.0', keyFingerprint: '4415-DECD', kind: 'automatic', clients: 412, documents: 0, documentsInFolder: 0, bytes: 2_250_000, ownKey: true } }
+  const chosen = {
+    token: 'tok-2',
+    summary: {
+      fileName: 'AETERNA CRM backup - Test Practice LLP - 2026-12-02 12.30.aeterna',
+      createdAt: '2026-12-02T12:30:00.000Z',
+      appVersion: '1.0.0',
+      keyFingerprint: '4415-DECD',
+      kind: 'automatic',
+      clients: 412,
+      documents: 0,
+      documentsInFolder: 0,
+      bytes: 2_250_000,
+      ownKey: true
+    }
+  }
   const openDialog = async (platform: string) => {
     document.documentElement.dataset.platform = platform
     const getBattery = vi.fn(() => Promise.resolve({ level: 0.08, charging: false, addEventListener: () => undefined, removeEventListener: () => undefined }))

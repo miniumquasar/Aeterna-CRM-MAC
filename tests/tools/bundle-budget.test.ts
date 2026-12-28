@@ -172,7 +172,7 @@ describe('the decision', () => {
 
   it('holds the budgets 04_TRD.md §12.7 records, each a whole number of 50 KiB steps (a KiB being 1,024 bytes), each in its own row of the table', () => {
     expect(STEP).toBe(51_200)
-    expect(BUDGETS).toEqual({ entry: 768_000, home: 51_200, homeLoad: 204_800 })
+    expect(BUDGETS).toEqual({ entry: 819_200, home: 51_200, homeLoad: 204_800 })
     for (const b of Object.values(BUDGETS) as number[]) expect(b % STEP).toBe(0)
     const trd = readFileSync(join(ROOT, 'docs', '04_TRD.md'), 'utf8')
     const section = trd.slice(trd.indexOf('### 12.7 '), trd.indexOf('## 13. '))
@@ -275,7 +275,7 @@ describe('the command', () => {
   it('exits 0 with each within its budget, printing each with its size and budget', () => {
     const { status, out } = budget(build(BUDGETS.entry, BUDGETS.home))
     expect(out).toContain('(bytes on disk, as built; 1 KiB = 1,024 bytes)')
-    expect(out).toContain('the entry chunk, assets/start-7Hq2.js: 768,000 bytes, budget 768,000 bytes (750 KiB), within')
+    expect(out).toContain('the entry chunk, assets/start-7Hq2.js: 819,200 bytes, budget 819,200 bytes (800 KiB), within')
     expect(out).toContain('Home’s first chunk, assets/Dz81-k.js: 51,200 bytes, budget 51,200 bytes (50 KiB), within')
     expect(out).toContain('Home’s first load, assets/Dz81-k.js and the 2 files preloaded with it: 56,200 bytes, budget 204,800 bytes (200 KiB), within')
     expect(status).toBe(0)
@@ -283,7 +283,7 @@ describe('the command', () => {
 
   it('exits 1 when the entry chunk is over its budget, naming the chunk, its size and its budget', () => {
     const { status, out } = budget(build(BUDGETS.entry + 1, 100))
-    expect(out).toContain('Bundle budget: the entry chunk, assets/start-7Hq2.js, is 768,001 bytes, over its budget of 768,000 bytes (750 KiB) by 1 byte.')
+    expect(out).toContain('Bundle budget: the entry chunk, assets/start-7Hq2.js, is 819,201 bytes, over its budget of 819,200 bytes (800 KiB) by 1 byte.')
     expect(out).not.toMatch(/Home’s first chunk, .* over its budget/)
     expect(status).toBe(1)
   })

@@ -79,7 +79,9 @@ function diskTile(state: FileVaultState): SecurityTile | null {
     case 'off':
       return {
         tone: 'attention',
-        text: 'FileVault is off. The Mac’s internal disk is encrypted, but only FileVault locks it with a password, so whoever has the Mac may be able to read files kept outside the practice’s encrypted database. Turn on FileVault in System Settings → Privacy & Security.'
+        text:
+          'FileVault is off. The Mac’s internal disk is encrypted, but only FileVault locks it with a password, so whoever has the Mac may be able to read files ' +
+          'kept outside the practice’s encrypted database. Turn on FileVault in System Settings → Privacy & Security.'
       }
     case 'unknown':
       return { tone: 'off', text: 'Whether FileVault is on couldn’t be read on this Mac; a standard account may not be told. Look in System Settings → Privacy & Security → FileVault.' }

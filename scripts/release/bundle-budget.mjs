@@ -42,10 +42,11 @@ export const STEP = 50 * 1024
 /**
  * The budgets, in bytes on disk: the sizes measured on 5 Dec 2026 on the integration branch's tip
  * (`5ce1041`, after P3.43–P3.47), and Home's first load on 6 Dec 2026 on the same renderer code (P4.28d),
- * rounded up to the next 50 KiB (docs/04_TRD.md §12.7). Raise one only with a new measurement and its
- * reason recorded there.
+ * rounded up to the next 50 KiB (docs/04_TRD.md §12.7). The entry chunk's was measured again on 13 Dec 2026
+ * on the combined Mac build (775,995 bytes, P9.77od): the Mac work the owner asked for (blocks 9G and 9I)
+ * loads with every screen. Raise one only with a new measurement and its reason recorded there.
  */
-export const BUDGETS = Object.freeze({ entry: 768_000, home: 51_200, homeLoad: 204_800 })
+export const BUDGETS = Object.freeze({ entry: 819_200, home: 51_200, homeLoad: 204_800 })
 
 /** A fault: the budget can't be judged, so the run exits 2 rather than pass. */
 export class Fault extends Error {}

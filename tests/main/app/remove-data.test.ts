@@ -6,6 +6,7 @@
  * its uninstaller's 'Also remove my data'.
  */
 import { describe, expect, it, vi } from 'vitest'
+import { deviceIdMachinePath } from '../../../src/main/integrations/hmrc/platform'
 import { KEYCHAIN_ITEM, hmrcDeviceIdFile, licenceOutsideCopy, removalPlan, removeThisMac, type RemovalFs, type RemovalInput } from '../../../src/main/app/remove-data'
 
 const HOME = '/Users/made-up'
@@ -101,6 +102,17 @@ describe('removalPlan', () => {
     expect(plan.state === 'ready' && plan.items.map((x) => x.path).filter((p) => p.includes('/logs') || p.includes('/backups'))).toEqual([])
   })
 
+  it('lists the HMRC device ID’s Mac note with the device ID when both are there (P9.77b)', () => {
+    const note = deviceIdMachinePath(hmrcDeviceIdFile(HOME))
+    const plan = removalPlan(input(), standIn([...MADE, note]))
+    expect(plan.state).toBe('ready')
+    if (plan.state !== 'ready') return
+    expect(plan.items.slice(-2)).toEqual([
+      { what: 'The HMRC device ID', path: hmrcDeviceIdFile(HOME) },
+      { what: 'The HMRC device ID', path: `${hmrcDeviceIdFile(HOME)}.machine` }
+    ])
+  })
+
   it('is unavailable on Windows and looks at nothing', () => {
     const fs = standIn(MADE)
     const spy = vi.spyOn(fs, 'exists')
@@ -121,6 +133,15 @@ describe('removeThisMac', () => {
     expect(fs.exists(`${ROOT}/aeterna.db`)).toBe(false)
     expect(fs.exists(licenceOutsideCopy(HOME))).toBe(false)
     expect(fs.exists(`${ROOT}/backups/2026-12-01.aeb`)).toBe(true)
+  })
+
+  it('deletes the HMRC device ID’s Mac note with the device ID (P9.77b)', async () => {
+    const note = deviceIdMachinePath(hmrcDeviceIdFile(HOME))
+    const fs = standIn([...MADE, note])
+    const result = await removeThisMac(input(), { fs, closeDatabase: () => undefined, quit: () => undefined })
+    expect('removed' in result && result.removed.slice(-2)).toEqual([hmrcDeviceIdFile(HOME), note])
+    expect(fs.exists(hmrcDeviceIdFile(HOME))).toBe(false)
+    expect(fs.exists(note)).toBe(false)
   })
 
   it('carries on past a path it can’t delete and says which', async () => {

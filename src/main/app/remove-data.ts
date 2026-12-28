@@ -15,7 +15,8 @@
  *  - the app's browser profile (Electron's userData, which also holds the
  *    pointer to a data folder kept elsewhere);
  *  - the licence's copy outside every app folder (licence/store.ts,
- *    outsideCopy) and the HMRC device ID file (integrations/hmrc/platform.ts).
+ *    outsideCopy) and the HMRC device ID file (integrations/hmrc/platform.ts),
+ *    with its Mac note beside it (deviceIdMachinePath, P9.76k; P9.77b).
  * It never lists a backup folder: a folder holding one is listed by its other
  * entries instead, so the backups stay. It is refused while another computer
  * holds the data folder's lease, and for any path that is the home folder,
@@ -35,6 +36,7 @@ import { existsSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { isAbsolute, join, posix, relative, resolve, sep } from 'node:path'
 import type { DataRootKind } from './paths'
 import type { LeaseState } from './lease'
+import { deviceIdMachinePath } from '../integrations/hmrc/platform'
 
 /** The file system the plan reads and the removal deletes through. */
 export interface RemovalFs {
@@ -157,7 +159,8 @@ export function removalPlan(input: RemovalInput, fs: RemovalFs): RemovalPlan {
     { what: 'The logs', path: input.logs },
     { what: 'The app’s browser profile', path: input.userData },
     { what: 'The licence’s copy outside the app', path: licenceOutsideCopy(input.home) },
-    { what: 'The HMRC device ID', path: hmrcDeviceIdFile(input.home) }
+    { what: 'The HMRC device ID', path: hmrcDeviceIdFile(input.home) },
+    { what: 'The HMRC device ID', path: deviceIdMachinePath(hmrcDeviceIdFile(input.home)) }
   ]
   const unsafe = wanted.find((x) => !isAbsolute(x.path) || tooHigh(x.path, input.home))
   if (unsafe) return { state: 'refused', reason: `${unsafe.what} (${unsafe.path}) isn’t a folder the app made, so nothing is removed.` }

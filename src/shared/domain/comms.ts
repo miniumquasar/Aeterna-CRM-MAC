@@ -359,3 +359,9 @@ export const isDocumentCategory = (value: unknown): value is DocumentCategory =>
 
 /** Largest file accepted: 200 MB. */
 export const MAX_DOCUMENT_BYTES = 200 * 1024 * 1024
+
+/**
+ * The scan inbox's folder question (P9.73l, on a Mac): the message of the Mac's own folder panel that asks
+ * for the folder, and the Documents tab's button's tooltip before one is chosen. Written once, here (P2.25).
+ */
+export const SCAN_INBOX_FOLDER_QUESTION = 'Choose the folder your scanner saves into'
