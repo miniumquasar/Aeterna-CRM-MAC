@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import Database from 'better-sqlite3-multiple-ciphers'
 import { openCopy, opensWithKey } from '@main/backup/database-copy'
-import { DatabaseOpenError, openDatabase, openMemoryDatabase, reopenDatabase, type Db } from '@main/db/connection'
+import { applyConnectionPragmas, closeDb, DatabaseOpenError, openDatabase, openMemoryDatabase, optimizeAfterMigrations, reopenDatabase, setDb, type Db } from '@main/db/connection'
 import { searchWords, wordsMatchSql } from '@main/db/sql'
 import { matches, words } from '@main/records/work/common'
 
@@ -315,5 +315,131 @@ describe('the lists’ word search in SQL', () => {
       expect(inSql, `search ${JSON.stringify(typed)}`).toEqual(inJs)
     }
     expect(db.prepare('SELECT count(*) AS n FROM r').get()).toEqual({ n: rows.length })
+  })
+})
+
+describe('a Mac’s database settings: saves that reach the SSD, and fresh statistics (P9.75l)', () => {
+  /** A database that writes down every PRAGMA run on it, in order, and runs it. */
+  function recorded(db: Db = new Database(':memory:')): { db: Db; ran: string[] } {
+    const ran: string[] = []
+    const watching = new Proxy(db, {
+      get(target, prop) {
+        if (prop === 'pragma')
+          return (sql: string, options?: Database.PragmaOptions) => {
+            ran.push(sql)
+            return target.pragma(sql, options)
+          }
+        const value = Reflect.get(target, prop) as unknown
+        return typeof value === 'function' ? (value as (...a: unknown[]) => unknown).bind(target) : value
+      }
+    })
+    return { db: watching, ran }
+  }
+  /** The settings every connection had before this task (P6.2e's list), for a local folder, a network folder and the tests' in-memory database. */
+  const BASE = {
+    local: ['busy_timeout = 5000', 'journal_mode = WAL', 'foreign_keys = ON', 'synchronous = NORMAL'],
+    network: ['busy_timeout = 5000', 'journal_mode = DELETE', 'foreign_keys = ON', 'synchronous = FULL'],
+    memory: ['busy_timeout = 5000', 'foreign_keys = ON', 'synchronous = NORMAL']
+  }
+  afterEach(() => setDb(null))
+
+  it('on Windows and Linux runs exactly the statements it ran before: no fullfsync and no optimize, at opening, after migrations or at close', () => {
+    for (const platform of ['win32', 'linux'] as const) {
+      const local = recorded()
+      applyConnectionPragmas(local.db, { journal: 'wal', platform })
+      expect(local.ran).toEqual(BASE.local)
+      const network = recorded()
+      applyConnectionPragmas(network.db, { journal: 'delete', platform })
+      expect(network.ran).toEqual(BASE.network)
+      const memory = recorded()
+      applyConnectionPragmas(memory.db, { wal: false, platform })
+      expect(memory.ran).toEqual(BASE.memory)
+      optimizeAfterMigrations(local.db, platform)
+      setDb(local.db)
+      closeDb(platform)
+      expect(local.ran).toEqual(BASE.local)
+      expect(local.db.open).toBe(false)
+      expect([...local.ran, ...network.ran, ...memory.ran].filter((sql) => /fullfsync|optimize/.test(sql))).toEqual([])
+    }
+  })
+
+  it('on a Mac asks for a full sync at each checkpoint, and at every sync in a network folder', () => {
+    const local = recorded()
+    applyConnectionPragmas(local.db, { journal: 'wal', platform: 'darwin' })
+    expect(local.ran).toEqual([...BASE.local, 'checkpoint_fullfsync = ON'])
+    const network = recorded()
+    applyConnectionPragmas(network.db, { journal: 'delete', platform: 'darwin' })
+    expect(network.ran).toEqual([...BASE.network, 'checkpoint_fullfsync = ON', 'fullfsync = ON'])
+    // SQLite keeps each setting: it is the connection's, whatever the computer.
+    expect(local.db.pragma('checkpoint_fullfsync', { simple: true })).toBe(1)
+    expect(local.db.pragma('fullfsync', { simple: true })).toBe(0)
+    expect(network.db.pragma('fullfsync', { simple: true })).toBe(1)
+    const windows = recorded()
+    applyConnectionPragmas(windows.db, { journal: 'wal', platform: 'win32' })
+    expect(windows.db.pragma('checkpoint_fullfsync', { simple: true })).toBe(0)
+  })
+
+  it('on a Mac refreshes the statistics once the database is migrated, and again before it closes', () => {
+    const { db, ran } = recorded()
+    db.exec('CREATE TABLE t (x INTEGER PRIMARY KEY, y TEXT); CREATE INDEX t_y ON t (y)')
+    const add = db.prepare('INSERT INTO t (y) VALUES (?)')
+    for (let i = 0; i < 400; i++) add.run(`made-up ${i % 7}`)
+    optimizeAfterMigrations(db, 'darwin')
+    expect(ran).toEqual(['optimize = 0x10002'])
+    // It looked at every table and analysed the one that had none: SQLite now holds statistics for the index.
+    expect(db.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name = 'sqlite_stat1'").get()).toEqual({ n: 1 })
+    expect(db.prepare("SELECT idx FROM sqlite_stat1 WHERE tbl = 't' AND idx = 't_y'").all()).toEqual([{ idx: 't_y' }])
+    setDb(db)
+    closeDb('darwin')
+    expect(ran).toEqual(['optimize = 0x10002', 'optimize'])
+    expect(db.open).toBe(false)
+  })
+
+  it('never lets the statistics stop the app: a database that refuses them is left as it is, and still closes', () => {
+    const real = new Database(':memory:')
+    const ran: string[] = []
+    const refusing = new Proxy(real, {
+      get(target, prop) {
+        if (prop === 'pragma')
+          return (sql: string) => {
+            ran.push(sql)
+            throw new Error('database is locked')
+          }
+        const value = Reflect.get(target, prop) as unknown
+        return typeof value === 'function' ? (value as (...a: unknown[]) => unknown).bind(target) : value
+      }
+    })
+    expect(() => optimizeAfterMigrations(refusing, 'darwin')).not.toThrow()
+    setDb(refusing)
+    expect(() => closeDb('darwin')).not.toThrow()
+    expect(ran).toEqual(['optimize = 0x10002', 'optimize'])
+    expect(real.open).toBe(false)
+  })
+
+  it('is asked for by start-up straight after the migrations, on the database it opened', () => {
+    const startup = readFileSync(join(__dirname, '../../src/main/index.ts'), 'utf8')
+    expect(startup).toMatch(/\n {4}const result = migrate\(opened\.db, MIGRATIONS, log\(\)\.child\('migrate'\)\)\n {4}optimizeAfterMigrations\(opened\.db\)\n/)
+  })
+
+  it('reaches the database start-up opens and the one opened again after the last sign-out, on a Mac only', () => {
+    const real = Object.getOwnPropertyDescriptor(process, 'platform') as PropertyDescriptor
+    const file = join(tempDir(), 'aeterna.db')
+    try {
+      for (const [platform, set] of [['darwin', 1], ['win32', 0], ['linux', 0]] as const) {
+        Object.defineProperty(process, 'platform', { ...real, value: platform })
+        const opened = openDatabase({ file, key: KEY })
+        expect(opened.db.pragma('checkpoint_fullfsync', { simple: true }), platform).toBe(set)
+        opened.db.close()
+        const again = reopenDatabase({ file, key: KEY })
+        expect(again.pragma('checkpoint_fullfsync', { simple: true }), platform).toBe(set)
+        expect(again.pragma('fullfsync', { simple: true }), platform).toBe(0)
+        again.close()
+        const network = reopenDatabase({ file, key: KEY, journal: 'delete' })
+        expect(network.pragma('fullfsync', { simple: true }), platform).toBe(set)
+        network.close()
+      }
+    } finally {
+      Object.defineProperty(process, 'platform', real)
+    }
   })
 })
