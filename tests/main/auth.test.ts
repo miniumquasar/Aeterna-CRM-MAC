@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { hashPasswordAsync, passwordProblem, verifyPasswordAsync } from '@main/auth/passwords'
 import { TEST_PASSWORD, TEST_SCRYPT_COST, createTestDb } from '../helpers/db'
 import { createTestIpc } from '../helpers/ipc'
+import { offAMac } from '../helpers/platform'
 
 describe('passwords', () => {
   it('hash with scrypt and verify in constant time', async () => {
@@ -79,6 +80,8 @@ describe('first run and signing in', () => {
 })
 
 describe('appearance', () => {
+  // Off a Mac appearance.get carries no Mac facts; a Mac's are appearance.test.ts's (P9.74d, P9.77oh).
+  offAMac()
   it('is saved per OS user, normalised, and refuses unknown choices', async () => {
     const { db } = createTestDb()
     const ipc = createTestIpc(db)

@@ -25,6 +25,7 @@ import { clearJobs, startJobs } from '@main/jobs'
 import { APPEARANCE_GROUP, readAppearance, saveAppearance, windowColours, type WindowColours } from '@main/preferences/appearance'
 import { createTestDb } from '../../helpers/db'
 import { createTestIpc } from '../../helpers/ipc'
+import { offAMac } from '../../helpers/platform'
 
 /**
  * Windows' light or dark setting: `switchTo` changes it and fires 'updated', as nativeTheme does.
@@ -157,6 +158,8 @@ describe('appearance preferences', () => {
 })
 
 describe('appearance channels', () => {
+  // Off a Mac appearance.get carries no Mac facts; a Mac's are tested below, under 'darwin' (P9.74d, P9.77oh).
+  offAMac()
   it('work signed out, save only what is sent, and stay out of the audit log', async () => {
     const { db } = createTestDb()
     const ipc = createTestIpc(db)
