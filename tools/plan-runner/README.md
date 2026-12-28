@@ -24,6 +24,7 @@ Each script finds the repository from its own location, so it works from any clo
    - `trailers`: the two attribution lines this session's instructions give for commit messages, joined with `\n`
    - `runs`, `deps` and `docsOnly`: taken from `batch.json`. `docsOnly` lists the batch's tasks whose *Files* line names only documents (`docs/**`, `*.md`, `.cursorrules`). They change no code, so they run at low effort.
    - `docsModel` (optional): the id of a smaller model for the `docsOnly` tasks, given by the session. Without it they run on the session's model.
+   - `mainLine` (optional): the branch each task's branch is cut from and merged into. Without it the workflow uses the Windows repository's integration branch, `claude/aeterna-crm-build`. In the Mac repository pass `mainLine: 'main'`: it has no other main line, and a batch without the argument fails at its first fetch. With it the workflow works in both repositories, as the Python scripts do.
 
    Never write a model name into this folder.
 4. If a batch is interrupted (a usage limit, a restarted worker, or a manual stop), look at `git status` on the branch it was on before resuming. Resume with `resumeFromRunId` and the same args. A task the journal shows as done returns at once.

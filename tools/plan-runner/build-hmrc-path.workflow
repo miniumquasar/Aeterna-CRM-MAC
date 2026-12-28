@@ -5,16 +5,18 @@ export const meta = {
   phases: [{ title: 'Build', detail: 'one agent per task: implement, gates, commit, tick, push' }, { title: 'Merge', detail: 'one agent per branch: full check, merge, record the pass' }],
 }
 
-// Arguments: { repo, scratch, trailers, runs: [{ branch, tasks }], deps: { task: [tasks it waits on] }, docsOnly: [tasks], docsModel }.
+// Arguments: { repo, scratch, trailers, runs: [{ branch, tasks }], deps: { task: [tasks it waits on] }, docsOnly: [tasks], docsModel, mainLine }.
 // repo: the clone's path; scratch: a scratch folder for commit messages and logs (the session's scratchpad);
 // trailers: the two attribution lines the session gives for commits. runs and deps come from
 // `python3 tools/plan-runner/next_runs.py <max tasks>`. docsOnly lists the tasks whose Files line names
 // only documents; they run at low effort, and on the smaller model docsModel names when the session gives
-// one (this folder never holds a model's name). See tools/plan-runner/README.md.
+// one (this folder never holds a model's name). mainLine: the branch every task's branch is cut from and
+// merged into; without it, the Windows repository's integration branch (the Mac repository passes 'main').
+// See tools/plan-runner/README.md.
 const REPO = args.repo
 const TOOLS = `${REPO}/tools/plan-runner`
 const SCRATCH = `${args.scratch}/msgs`
-const INTEG = 'claude/aeterna-crm-build'
+const INTEG = typeof args.mainLine === 'string' && args.mainLine ? args.mainLine : 'claude/aeterna-crm-build'
 const TRAILERS = args.trailers
 const DOCS_ONLY = new Set(Array.isArray(args.docsOnly) ? args.docsOnly : [])
 const DOCS_MODEL = typeof args.docsModel === 'string' && args.docsModel ? args.docsModel : undefined
