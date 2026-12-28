@@ -92,13 +92,40 @@ export type JournalChoice = 'wal' | 'delete'
  * switching the journal mode waits for a lock rather than failing.
  * `wal: false` leaves the journal mode as it is (the in-memory test
  * database); `journal: 'delete'` sets DELETE and `synchronous = FULL`.
+ *
+ * On a Mac only (P9.75l, M-066): macOS's fsync hands the data to the drive
+ * without waiting for it to be on the SSD, so a save can be lost in a power
+ * cut. `checkpoint_fullfsync = ON` asks for the full sync when the write-ahead
+ * log is moved into the database, and in a network folder, where there is no
+ * such log, `fullfsync = ON` asks for it at every sync. `platform` is this
+ * system's when left out. Windows and Linux get exactly the settings above.
  */
-export function applyConnectionPragmas(db: Db, options: { wal?: boolean; journal?: JournalChoice } = {}): void {
+export function applyConnectionPragmas(db: Db, options: { wal?: boolean; journal?: JournalChoice; platform?: NodeJS.Platform } = {}): void {
   db.pragma(`busy_timeout = ${BUSY_TIMEOUT_MS}`)
   if (options.journal === 'delete') db.pragma('journal_mode = DELETE')
   else if (options.wal !== false) db.pragma('journal_mode = WAL')
   db.pragma('foreign_keys = ON')
   db.pragma(options.journal === 'delete' ? 'synchronous = FULL' : 'synchronous = NORMAL')
+  if ((options.platform ?? process.platform) !== 'darwin') return
+  db.pragma('checkpoint_fullfsync = ON')
+  if (options.journal === 'delete') db.pragma('fullfsync = ON')
+}
+
+/**
+ * Keeps SQLite's query statistics fresh on a Mac (P9.75l, M-062), as SQLite's
+ * own guidance for a long-lived connection has it: `optimize = 0x10002` once
+ * the database is open and migrated, which looks at every table and analyses
+ * the ones that need it within a limit, and plain `optimize` before the
+ * connection closes (closeDb). A help, never a condition: a database that
+ * can't be analysed just now is left as it is. Off a Mac nothing runs.
+ */
+export function optimizeAfterMigrations(db: Db, platform: NodeJS.Platform = process.platform): void {
+  if (platform !== 'darwin') return
+  try {
+    db.pragma('optimize = 0x10002')
+  } catch {
+    // Busy or read-only: the statistics stay as they were.
+  }
 }
 
 /**
@@ -394,7 +421,17 @@ export function getDb(): Db {
   return current
 }
 
-export function closeDb(): void {
-  if (current?.open) current.close()
+/** Closes the practice database. On a Mac it first lets SQLite refresh the statistics of what was queried (P9.75l). */
+export function closeDb(platform: NodeJS.Platform = process.platform): void {
+  if (current?.open) {
+    if (platform === 'darwin') {
+      try {
+        current.pragma('optimize')
+      } catch {
+        // Busy or read-only: it closes all the same.
+      }
+    }
+    current.close()
+  }
   current = null
 }

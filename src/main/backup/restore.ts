@@ -45,13 +45,14 @@ import { formatInstant } from '@shared/domain/dates'
 import type { Actor } from '@shared/domain/roles'
 import { recordChange, type SystemActor } from '../access/audit'
 import { AUDIT_KEY_FILE, setAuditKeyAsideAfterRestore } from '../access/audit-key'
-import { nullLogger } from '../app/logger'
+import { log, nullLogger, type Logger } from '../app/logger'
 import type { Db } from '../db/connection'
 import { isDatabaseKey, keyProtectionProblem, KeyNotProtectedError, readDatabaseKey, sealDatabaseKey, unsealDatabaseKey, writeDatabaseKey } from '../db/key-file'
 import { migrate } from '../db/migrate'
 import { MIGRATIONS } from '../db/migrations'
 import { keyFingerprint } from '../security/recovery-sheet'
 import { removeWithRetry, renameWithRetry, writeFileAtomic } from '../system/atomic-write'
+import { whileAwake } from '../system/keep-awake'
 import { removeWorkLeftovers } from './create'
 import { backupKeys, decryptFile, hashFile, type BackupKeys } from './crypto'
 import { countsIn, migrationsIn, openCopy, opensWithKey, schemaProblem } from './database-copy'
@@ -126,11 +127,19 @@ export type RestoreProgress = { stage: 'database' | 'documents'; done: number; t
 
 const plural = (n: number, one: string, many = `${one}s`): string => `${n.toLocaleString('en-GB')} ${n === 1 ? one : many}`
 
+/** A Mac's own part of a restore (P9.75k): where its timing line goes (the app's log when left out) and the system this runs on (this one's when left out). */
+export type RestoreTiming = { log?: Logger; platform?: NodeJS.Platform }
+
+/** On a Mac only, logs how long an integrity check took, as 'timing: integrity_check 0.4 s' (P9.75k, M-074); elsewhere nothing is written. */
+function timeIntegrityCheck(t: RestoreTiming, started: number): void {
+  if ((t.platform ?? process.platform) === 'darwin') (t.log ?? log().child('backup')).info(`timing: integrity_check ${((performance.now() - started) / 1000).toFixed(1)} s`)
+}
+
 /** A trial restore that changes nothing. Never throws: what went wrong is in the result. */
 export async function testBackup(
   path: string,
   databaseKey: string,
-  opts: { workDir: string; now: Date; onProgress?: (p: RestoreProgress) => void }
+  opts: { workDir: string; now: Date; onProgress?: (p: RestoreProgress) => void } & RestoreTiming
 ): Promise<BackupTest> {
   const testedAt = opts.now.toISOString()
   const docs = { expected: 0, checked: 0, notInFolder: 0, damaged: 0, bytes: 0 }
@@ -156,7 +165,9 @@ export async function testBackup(
       throw new RestoreError('The database in this backup can’t be opened with the key.')
     }
     try {
+      const started = performance.now()
       const check = String(db.pragma('integrity_check', { simple: true }))
+      timeIntegrityCheck(opts, started)
       if (check !== 'ok') throw new RestoreError('The database in this backup failed its integrity check.')
       counts = countsIn(db)
       const anchor = anchoredHeadProblem(header, auditHeadIn(db))
@@ -292,7 +303,7 @@ export function cancelStagedRestore(dataDir: string): void {
   removeWithRetry(join(dataDir, STAGING))
 }
 
-export interface StageOptions {
+export interface StageOptions extends RestoreTiming {
   dataDir: string
   docsDir: string
   /** Write this key into the key file with the database (the backup's key differs from this PC's). */
@@ -305,9 +316,14 @@ export interface StageOptions {
 /**
  * Prepares a restore in the data folder. Nothing live changes until the next
  * start applies it. Throws a RestoreError with a plain message if the backup
- * can't be restored with this key.
+ * can't be restored with this key. On a Mac the whole of it runs with the Mac
+ * kept from idle sleep, let go once it is prepared or has failed (P9.75k, M-063).
  */
 export async function stageRestore(path: string, databaseKey: string, o: StageOptions): Promise<StagedRestore> {
+  return whileAwake(() => stageNow(path, databaseKey, o), o.platform ?? process.platform)
+}
+
+async function stageNow(path: string, databaseKey: string, o: StageOptions): Promise<StagedRestore> {
   if (!existsSync(path)) throw new RestoreError('That backup file isn’t there any more.')
   const { header, dataStart } = await headerOf(path)
   const keys = genuineHeader(header, databaseKey)
@@ -380,7 +396,9 @@ export async function stageRestore(path: string, databaseKey: string, o: StageOp
     }
     let counts: BackupHeader['counts']
     try {
+      const started = performance.now()
       const check = String(db.pragma('integrity_check', { simple: true }))
+      timeIntegrityCheck(o, started)
       if (check !== 'ok') throw new RestoreError('The database in this backup failed its integrity check, so it wasn’t restored. Try an earlier backup.')
       counts = countsIn(db)
       if (!sameCounts(counts, header.counts)) throw new RestoreError('The database’s counts don’t match what the backup recorded when it was made, so it isn’t trusted.')

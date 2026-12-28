@@ -93,7 +93,7 @@ import { installDockFeedback } from './app/dock-feedback'
 import { installOfflineSpellCheck } from './release/spellcheck'
 import { answerAppScheme, APP_SCHEME, createMainWindow, fetchPageFile, getMainWindow, isAppUrl } from './app/window'
 import { applyPendingRestore, recoverDatabaseKey } from './backup/startup'
-import { closeDb, getDb, setDb } from './db/connection'
+import { closeDb, getDb, optimizeAfterMigrations, setDb } from './db/connection'
 import { migrate } from './db/migrate'
 import { markSendingReturnsUnknown } from './integrations/hmrc/vat-return'
 import { MIGRATIONS } from './db/migrations'
@@ -383,6 +383,7 @@ async function start(): Promise<void> {
     initFieldCrypto(opened.key)
     copyBeforeMigrations(opened.db, paths, MIGRATIONS, { now: () => new Date(), line: (message) => runner.line(message) })
     const result = migrate(opened.db, MIGRATIONS, log().child('migrate'))
+    optimizeAfterMigrations(opened.db)
     runner.line(`migrations: ${result.applied.length} applied, ${result.total} in all`)
     // The audit chain's MAC key, sealed by the OS key store, never in the database file (OD-12). A network folder's
     // strict lease (a network root with the switch on): this PC's own key in its PC folder, the root's audit-key.json
