@@ -1,6 +1,6 @@
 # 06 — Atomic Implementation Checklist
 
-**Product:** AETERNA CRM · **Document date:** 28 Oct 2026; Phases 6–8 and the build order added 31 Oct 2026 · **Code baseline:** the integration branch `main`, at the merge of `fix/plan-runner-workflow`; the app's code is as at `6f0b001` · **Last recorded pass:** 369, on `a7ec85a` (the full check of `chore/phase-11-clear-the-way`'s merge; `docs/PASSES.md`) · **App version:** `5.1.0` (`package.json:4`)
+**Product:** AETERNA CRM · **Document date:** 28 Oct 2026; Phases 6–8 and the build order added 31 Oct 2026 · **Code baseline:** the integration branch `main` at `c1bf380`; the app's code is as at `c1bf380` · **Last recorded pass:** 370, on `c1bf380` (the full check of `fix/plan-runner-workflow`'s merge; `docs/PASSES.md`) · **App version:** `5.1.0` (`package.json:4`)
 
 > **Picking the build up again:** `docs/HANDOVER.md` says where the build stands and how to run the next batch (its 3 Nov 2026 stopping point is history).
 
