@@ -17,7 +17,9 @@
  * On a Mac the client file sits inside data-presenting-show (P9.74n, M-031),
  * so in presenting mode its own tables and lists stay readable while other
  * clients elsewhere are blurred; the wrapper is display: contents, so the
- * layout is the same. Off a Mac nothing wraps it.
+ * layout is the same. A dialog opened from the file draws outside that
+ * wrapper, so the file also provides PresentingShowScope, which the dialog
+ * reads (P9.74zb). Off a Mac nothing wraps it.
  */
 import { Suspense } from 'react'
 import { ArrowLeft, FolderOpen, FolderSearch, ListPlus, Mail, Pencil, Phone, TriangleAlert, UserCog } from 'lucide-react'
@@ -27,6 +29,7 @@ import { EmptyState, GlassBadge, GlassButton, GlassPanel, Loading, PageHeader, S
 import { WriteButton } from '@renderer/components/licence/WriteButton'
 import { plural } from '@renderer/lib/format'
 import { isMac } from '@renderer/lib/platform'
+import { PresentingShowScope } from '@renderer/lib/presenting'
 import type { ClientFileTab } from './clientFileTabs'
 import { ClientEditDialog } from './ClientEditDialog'
 import { KeyReference, PersonChip, SealedReference, StatusBadge } from './kit/ui'
@@ -156,7 +159,7 @@ export function ClientFileScreenView({ clientId, tab, tabs, chooseTab, header, p
   // The client being presented stays readable in presenting mode (P9.74n): on a Mac only, and with no box of its own.
   return isMac() ? (
     <div className="contents" data-presenting-show="" data-testid="client-file-presented">
-      {file}
+      <PresentingShowScope.Provider value={true}>{file}</PresentingShowScope.Provider>
     </div>
   ) : (
     file

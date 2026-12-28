@@ -9,6 +9,9 @@
  *    else the first control (the close button only if there is nothing else),
  *    else the panel, and returns where it was when the dialog closes; a
  *    control marked data-autofocus that arrives later takes focus then.
+ * On a Mac a dialog opened from inside what is being presented (the client
+ * file) carries data-presenting-show on its backdrop, so its tables stay
+ * readable in presenting mode (P9.74zb); one opened anywhere else doesn't.
  * The backdrop is role="presentation": it only catches a mouse-down on
  * itself, and Escape and the close button are the keyboard's way out.
  * Dialogs stack safely: only the top one responds to Escape and holds focus.
@@ -19,6 +22,7 @@ import type { ReactNode, RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from '../../lib/cx'
 import { useDialog } from '../../lib/design/dialog'
+import { usePresentingShow } from '../../lib/presenting'
 
 /** True while any dialog is open (the shell's own shortcuts stand aside). */
 export { dialogOpen } from '../../lib/design/dialog'
@@ -69,6 +73,7 @@ function OpenDialog({
   children
 }: DialogProps): JSX.Element | null {
   const { layer, panel, onBackdrop } = useDialog({ onClose, initialFocus, closeOnBackdrop, closeOnEscape })
+  const presented = usePresentingShow()
 
   return createPortal(
     <div
@@ -79,6 +84,7 @@ function OpenDialog({
       role="presentation"
       onMouseDown={onBackdrop}
       data-testid="dialog-backdrop"
+      data-presenting-show={presented ? '' : undefined}
     >
       <div
         ref={panel}

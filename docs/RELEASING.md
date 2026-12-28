@@ -347,7 +347,7 @@ Lines 31 to 80 *(13 Dec 2026, P9.77)*, for block 9I (OD-142, the Mac enhancement
 59. **Tooltips.**
     *Pass if:* hints stay on screen at every window edge and on a second display (P9.74i).
 60. **Presenting mode.** Plug in a display or projector; turn the mode on; open a client and a dialog from the client's file; turn it off.
-    *Pass if:* the app offers *Hide other clients while presenting*; with it on, table rows, Go to… results and the bell's count and open list are blurred, and the open client's file stays readable; the toggle and ⇧⌘P turn it off (P9.74k to P9.74n, P9.74z). *Record:* that a dialog opened from the client's file is still blurred (P9.74za and P9.74zb, filed).
+    *Pass if:* the app offers *Hide other clients while presenting*; with it on, table rows, Go to… results and the bell's count and open list are blurred, and the open client's file stays readable, a dialog opened from it included (its table rows are not blurred; P9.74za, P9.74zb); a dialog opened anywhere else is blurred; the toggle and ⇧⌘P turn it off (P9.74k to P9.74n, P9.74z).
 61. **Offline.** Turn Wi-Fi off; start a check by hand; turn it on again.
     *Pass if:* the title bar says Offline and the log shows the HMRC sync and the Companies House watch held; the check by hand still runs and fails plainly; back online, the next background run goes ahead (P9.74o, P9.75g to P9.75i).
 62. **Page numbers.** Save an invoice PDF, the practice report, the recovery sheet and a vault sheet; print a screen with File → Print….

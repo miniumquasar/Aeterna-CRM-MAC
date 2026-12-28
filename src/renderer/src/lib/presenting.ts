@@ -15,13 +15,27 @@
  * display watch runs while something on the page uses usePresenting() (the
  * title bar's toggle, P9.74l).
  *
+ * A dialog draws in a layer of its own at the end of <body>, outside whatever
+ * opened it, so one opened from the presented client's file would be blurred
+ * with everything else. React context passes into that layer: what is
+ * presented provides PresentingShowScope, and a dialog asks usePresentingShow()
+ * whether it was opened from inside it (P9.74za, P9.74zb).
+ *
  * Off a Mac nothing here does anything: the attribute is never set, the state
- * stays off, and no display listener is added.
+ * stays off, no display listener is added, and usePresentingShow() is false.
  */
-import { useEffect } from 'react'
+import { createContext, useContext, useEffect } from 'react'
 import { create } from 'zustand'
 import { toast } from '../stores/toast'
 import { isMac } from './platform'
+
+/** True for everything drawn from inside what is being presented (the client file), its dialogs included. */
+export const PresentingShowScope = createContext(false)
+
+/** Whether this is drawn from inside what is being presented, so it stays readable while presenting. Always false off a Mac. */
+export function usePresentingShow(): boolean {
+  return useContext(PresentingShowScope) && isMac()
+}
 
 /** What the toast offers when a display is plugged in. */
 export const PRESENTING_OFFER = 'Hide other clients while presenting'
