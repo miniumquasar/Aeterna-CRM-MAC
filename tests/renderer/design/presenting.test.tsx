@@ -272,7 +272,7 @@ describe('the title bar off a Mac (P9.74l)', () => {
         '<kbd class="inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-b-2 border-line/20 bg-fg/[0.05] px-1.5 font-sans text-[11px] font-medium leading-none text-fg-muted">Ctrl</kbd>',
         '<kbd class="inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-b-2 border-line/20 bg-fg/[0.05] px-1.5 font-sans text-[11px] font-medium leading-none text-fg-muted">K</kbd>',
         '</span></span></div></div><div class="flex shrink-0 items-center gap-1 pr-3"><span class="relative inline-flex">',
-        '<button type="button" class="inline-flex select-none items-center justify-center whitespace-nowrap font-medium tracking-[-0.005em] [&amp;>svg]:shrink-0 disabled:cursor-not-allowed disabled:opacity-50',
+        '<button type="button" class="inline-flex select-none items-center justify-center whitespace-nowrap font-medium tracking-[-0.005em] [&amp;&gt;svg]:shrink-0 disabled:cursor-not-allowed disabled:opacity-50',
         ' btn btn-ghost h-8 w-8 rounded-[10px]" aria-label="Assistant">',
         '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide',
         ' lucide-sparkles lucide-stars" aria-hidden="true">',
