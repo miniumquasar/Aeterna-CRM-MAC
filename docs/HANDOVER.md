@@ -18,6 +18,21 @@ The rules themselves stay in `CLAUDE.md` and `docs/06_Plan.md`. The plan's heade
 - **Pass numbers** continue from 366 here; 365 is the Windows repository's record of OD-144.
 - **Licence:** the owner added an MIT `LICENSE` file when he made the repository; `package.json` still says `UNLICENSED`. Which one holds is his to settle; nothing here changes either.
 
+## The Licence Desk (from 29 December 2026)
+
+The vendor's licence tool in a window (OD-164, recorded in the Windows repository's plan with the owner's request of 29 December 2026; `04_TRD.md` §12.9; the runbook, `tools/licence-generator/README.md`, *The Licence Desk*).
+It is a second small Electron app in `tools/licence-desk/`, packed apart from AETERNA CRM by `licence-desk.yml`. One Desk serves both versions of the app: a key isn't tied to Windows or the Mac.
+
+- **How it got here.** Built in `miniumquasar/Aeterna-CRM` on `feat/licence-desk` (P4.33 to P4.43; its passes 379 and 380) and carried here by patch (OD-157) onto a branch of the same name: 18 code commits by `git am`, one of them with `package.json`'s five lines put in by hand, and the documents by `git apply` with four pieces put in by hand.
+  All 20 patches were searched first for the protected words: none. The plan's entries are the Windows plan's, each ticked with the commit it became here.
+  It is the same code: the Desk packed for Linux here has the `app.asar` of the Windows repository's, byte for byte (SHA-256 `3f8859abbdccac4c763e279940d5bf60f580bade7c74e18fa2e0669125525227`).
+- **The Mac app is not built yet.** `npm run desk:mac`, on a Mac with Apple silicon only, makes `release/desk/AETERNA Licence Desk 1.0.0 arm64.dmg`.
+  It signs ad hoc with Apple's own `codesign`, so a Claude Code session runs it on the owner's Mac only with his yes (OD-132 (4)). OD-162's yes was for the CRM's installer and its rebuilds in that session, so he was asked again on 29 December 2026.
+  When it is built: `codesign --verify --deep --strict` on the app, `hdiutil verify` on the image, `shasum -a 256 -c SHA256SUMS.txt`, then `node e2e/desk.mjs --packed`, which starts `release/desk/mac-arm64/AETERNA Licence Desk.app` and drives it in 17 steps on a new, empty folder; record it as an Installer pass.
+- **The Windows program** is built from the Windows repository (`npm run desk:win`, its pass 380), not from here, though the script is here too.
+- **Open in both plans: P4.34a.** The licence tool refuses `replace --serial N --key-id 1`, the runbook's way to move a firm to a new signing key. The fix is built in the Windows repository and carried here by patch; until then the runbook gives the way round.
+- **Checked here, on Linux:** the branch's *Full check*, and `npm run desk:smoke` and `npm run desk:smoke:packed`, 17 of 17 steps each. **Not checked:** the Desk on a Mac, built or packed.
+
 ## Where the build stands (7 December 2026)
 
 - **Branch:** the integration branch `claude/aeterna-crm-build`. The app's code is as at `929ee82` (P1.16r), on `fix/p1-16m-close`, from `43f29d3`, merged with its *Full check*, pass 346,
