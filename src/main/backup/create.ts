@@ -12,7 +12,10 @@
  *      only if that folder doesn't already hold it, so an unchanged document
  *      is kept once however many backups there are. Each one written is read
  *      back and checked.
- *   4. The backup file (header, database, list of documents) is written
+ *   4. The client folders' files, when the practice keeps client folders
+ *      (block 11B), are kept in the same way (client-folders.ts). Nothing
+ *      about them stops the backup: it says what it holds of them.
+ *   5. The backup file (header, database, list of documents) is written
  *      beside them under a temporary name, read back and checked, and only
  *      then given its real name and recorded, with an audit entry.
  *
@@ -21,8 +24,8 @@
  * database copy in the working folder (quit doesn't wait for it): the next
  * backup and the next test clear those first (removeWorkLeftovers). A document
  * still being written into the documents folder (its ".partial" working file)
- * is left out of the list. Only the database and the documents folder are
- * read: never the key file, never Electron's own data.
+ * is left out of the list. Only the database, the documents folder and the
+ * client folders are read: never the key file, never Electron's own data.
  *
  * On a Mac the log gets how long the two heavy steps took, the documents loop
  * and the copy's quick_check (P9.75, M-074): measured first, so a step over
@@ -51,6 +54,7 @@ import type { Db } from '../db/connection'
 import { keyFingerprint } from '../security/recovery-sheet'
 import { renameWithRetry } from '../system/atomic-write'
 import { whileAwake } from '../system/keep-awake'
+import { forgetGoneFiles, HELD_IN_WORDS, keepClientFolders, type ClientFoldersSource } from './client-folders'
 import { backupKeys, type BackupKeys } from './crypto'
 import { countsIn, migrationsIn, openCopy, snapshotDatabase } from './database-copy'
 import { auditHeadIn, headerIsGenuine, readBackupHeader, sealIndex, writeBackupFile, type BackupHeader, type BackupIndex, type IndexEntry } from './file'
@@ -75,9 +79,11 @@ export interface BackupSource {
   /** Names the file: licensedFileName(title, ext, firmName, now). */
   fileName: (title: string, ext: string, now: Date) => string
   now: () => Date
+  /** Where the client folders are, asked as the backup is made; not given while client folders are switched off, and the backup then says nothing of them. */
+  clientFolders?: () => Promise<ClientFoldersSource>
 }
 
-export type BackupStage = 'database' | 'documents' | 'writing' | 'checking'
+export type BackupStage = 'database' | 'documents' | 'clientFolders' | 'writing' | 'checking'
 export interface BackupProgress {
   stage: BackupStage
   done: number
@@ -246,7 +252,9 @@ async function backUpNow(src: BackupSource, store: string, opts: MakeBackupOptio
     timing?.info(documentsTimingLine(files.length, secondsSince(documentsStarted)))
     progress('documents', files.length, files.length)
     const stored = entries.filter((e) => e.blob)
-    const index: BackupIndex = { version: 1, entries }
+
+    const folders = src.clientFolders ? await keepClientFolders(keys, store, await src.clientFolders(), prints, { onProgress: (done, total) => progress('clientFolders', done, total) }) : null
+    const index: BackupIndex = { version: 1, entries, ...(folders?.held.state === 'included' ? { folders: folders.entries } : {}) }
 
     progress('writing', 0, 1)
     const fileName = newBackupName(store, now, src.fileName)
@@ -262,7 +270,8 @@ async function backUpNow(src: BackupSource, store: string, opts: MakeBackupOptio
         kind: opts.kind,
         counts,
         documents: { listed: entries.length, stored: stored.length, bytes: stored.reduce((n, e) => n + (e.size ?? 0), 0), missing: entries.length - stored.length },
-        auditHead
+        auditHead,
+        ...(folders ? { clientFolders: folders.held } : {})
       },
       snapshot,
       sealIndex(keys, index)
@@ -276,6 +285,7 @@ async function backUpNow(src: BackupSource, store: string, opts: MakeBackupOptio
 
     const id = src.db.transaction(() => {
       rememberFingerprints(src.db, prints)
+      if (folders) forgetGoneFiles(src.db, folders, prints)
       const user = 'kind' in opts.actor ? null : opts.actor
       const rowId = Number(
         src.db
@@ -319,6 +329,7 @@ async function backUpNow(src: BackupSource, store: string, opts: MakeBackupOptio
             documents: header.documents.stored,
             documents_not_readable: header.documents.missing,
             new_documents: newDocuments,
+            ...(folders ? { client_folders: HELD_IN_WORDS[folders.held.state], client_files: folders.held.stored, client_files_not_readable: folders.held.missing } : {}),
             note: opts.note ?? undefined
           }
         },
