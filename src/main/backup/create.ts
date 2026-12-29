@@ -40,9 +40,9 @@
  * system, and every other folder on a Mac, keeps today's words.
  */
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readdirSync, rmSync, statSync, type Dirent } from 'node:fs'
+import { mkdirSync, readdirSync, rmSync, statSync, type Dirent } from 'node:fs'
 import { open } from 'node:fs/promises'
-import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { join } from 'node:path'
 import type { BackupKind } from '@shared/contracts/backup'
 import type { Actor } from '@shared/domain/roles'
 import { recordChange, type SystemActor } from '../access/audit'
@@ -51,17 +51,15 @@ import type { Db } from '../db/connection'
 import { keyFingerprint } from '../security/recovery-sheet'
 import { renameWithRetry } from '../system/atomic-write'
 import { whileAwake } from '../system/keep-awake'
-import { backupKeys, blobName, decryptFile, encryptFile, hashFile, type BackupKeys } from './crypto'
-import { countsIn, DatabaseCopyError, migrationsIn, openCopy, snapshotDatabase } from './database-copy'
+import { backupKeys, type BackupKeys } from './crypto'
+import { countsIn, migrationsIn, openCopy, snapshotDatabase } from './database-copy'
 import { auditHeadIn, headerIsGenuine, readBackupHeader, sealIndex, writeBackupFile, type BackupHeader, type BackupIndex, type IndexEntry } from './file'
-import { blobPath, ensureStore, filesUnder, newBackupName, removeLeftovers } from './store'
+import { BackupError, keepFile, plainBackupError, readFingerprints, rememberFingerprints } from './keep'
+import { EJECT_REMINDER, onMacDrive, type DeviceOf } from './mac-drive'
+import { ensureStore, filesUnder, newBackupName, removeLeftovers } from './store'
 
-export class BackupError extends Error {
-  constructor(message: string, options?: { cause?: unknown }) {
-    super(message, options)
-    this.name = 'BackupError'
-  }
-}
+export { BackupError, plainBackupError } from './keep'
+export { EJECT_REMINDER, MAC_DRIVES, onMacDrive, type DeviceOf } from './mac-drive'
 
 export interface BackupSource {
   /** The live practice database, and its file. */
@@ -97,13 +95,6 @@ export interface BackupMadeFile {
   bytes: number
   /** On a Mac, for a backup on a card or drive (P9.75f): 'Eject the drive in Finder before you unplug it.' Absent everywhere else. */
   ejectReminder?: string
-}
-
-interface CachedHash {
-  size: number
-  mtime_ms: number
-  ctime_ms: number
-  sha256: string
 }
 
 /** The database copies a backup (snapshot-…) and a test (test-…) make in the working folder, with the files SQLite keeps beside one. */
@@ -142,163 +133,6 @@ export function removeWorkLeftovers(workDir: string): number {
 
 /** True for a document's working file, which no backup lists. */
 const isDocumentWorkingFile = (rel: string): boolean => DOCUMENT_WORKING_FILE.test(rel.slice(rel.lastIndexOf('/') + 1))
-
-/** The fingerprints of documents already read, so an unchanged document isn't read again. */
-function hashCache(db: Db): Map<string, CachedHash> {
-  const cache = new Map<string, CachedHash>()
-  for (const r of db.prepare('SELECT rel, size, mtime_ms, ctime_ms, sha256 FROM backup_document_hashes').all() as Array<CachedHash & { rel: string }>) cache.set(r.rel, r)
-  return cache
-}
-
-/** Where a Mac mounts cards, external drives, disk images and network shares, and keeps an alias of its own disk (P9.75f, P9.75o). */
-export const MAC_DRIVES = '/Volumes'
-
-/** What a finished backup on a Mac's card, drive or network folder adds (P9.75f, P9.75o). */
-export const EJECT_REMINDER = 'Before you unplug a card or drive, eject it in Finder.'
-
-/** The device a folder is on, or null when it can't be read (P9.75o). */
-export type DeviceOf = (path: string) => number | null
-
-/** The folder's device number, through any alias; null when it can't be read. */
-function deviceOf(path: string): number | null {
-  try {
-    return statSync(path).dev
-  } catch {
-    return null
-  }
-}
-
-/** True when `path` is `folder` or inside it. */
-function isWithin(path: string, folder: string): boolean {
-  const rel = relative(folder, resolve(path))
-  return rel === '' || (rel !== '..' && !rel.startsWith(`..${sep}`) && !isAbsolute(rel))
-}
-
-/**
- * Whether a backup folder is on a card, drive or network share a Mac mounted:
- * on darwin, a folder under /Volumes/ (P9.75f, M-105) that isn't on the Mac's
- * own disk (P9.75o); never on any other system. /Volumes/ also holds an alias
- * of the Mac's own disk, so the folder's mount point (its first folder there),
- * or the nearest folder of it that exists, on the same device as `/` is left
- * out. One whose device can't be read (a drive already pulled out) still
- * counts. `drives` is where the Mac mounts them and `device` reads a folder's
- * device (tests give their own).
- */
-export function onMacDrive(store: string, platform: NodeJS.Platform, drives = MAC_DRIVES, device: DeviceOf = deviceOf): boolean {
-  if (platform !== 'darwin' || resolve(store) === resolve(drives) || !isWithin(store, drives)) return false
-  const own = device('/')
-  if (own === null) return true
-  const mount = join(resolve(drives), relative(resolve(drives), resolve(store)).split(sep)[0])
-  for (let at = resolve(store); ; at = dirname(at)) {
-    const here = device(at)
-    if (here !== null) return here !== own
-    if (at === mount) return true
-  }
-}
-
-/** The Mac's words for a card, drive or network folder that failed (P9.75f, P9.75o), by the error's code; null keeps today's words. */
-function driveProblem(code: string | undefined): string | null {
-  if (code === 'ENOSPC') return 'The drive is full, so no backup was made. Free some space on it, or choose another folder.'
-  if (code === 'ENOENT' || code === 'EIO') return 'The drive or network folder was removed or stopped answering, so no backup was made. Reconnect it and try again, or choose another folder.'
-  if (code === 'EROFS') return 'The drive is read-only, so no backup was made. Choose a folder on a drive the Mac can write to.'
-  return null
-}
-
-/**
- * Why a backup failed, in words for the screen and the notification. `drive`
- * is the backup folder when it is on a Mac's card or drive (onMacDrive): an
- * error that names no file, or one in that folder, gets the drive's own words
- * (P9.75f). Left out, as everywhere but a Mac, the words are today's.
- */
-export function plainBackupError(err: unknown, drive: string | null = null): BackupError {
-  if (err instanceof BackupError) return err
-  const cause = { cause: err }
-  if (err instanceof DatabaseCopyError) return new BackupError(err.message, cause)
-  const code = (err as NodeJS.ErrnoException)?.code
-  if (drive !== null) {
-    const named = (err as NodeJS.ErrnoException)?.path
-    const words = typeof named === 'string' && !isWithin(named, drive) ? null : driveProblem(code)
-    if (words) return new BackupError(words, cause)
-  }
-  if (code === 'ENOSPC') return new BackupError('The backup folder’s drive is full, so no backup was made. Free some space or choose another folder.', cause)
-  if (code === 'EACCES' || code === 'EPERM' || code === 'EROFS') {
-    return new BackupError('The backup folder can’t be written to, so no backup was made. Check files can be saved there, or choose another folder.', cause)
-  }
-  if (code === 'ENOENT' || code === 'ENOTDIR' || code === 'EIO') return new BackupError('The backup folder isn’t available (the drive may have been unplugged), so no backup was made.', cause)
-  return new BackupError('No backup was made because something unexpected went wrong. The details are in the app’s log.', cause)
-}
-
-/** Puts one document into the folder (unless it is there already) and says how the backup's list describes it. */
-async function storeDocument(
-  keys: BackupKeys,
-  store: string,
-  docsDir: string,
-  rel: string,
-  cache: Map<string, CachedHash>,
-  fresh: Map<string, CachedHash>
-): Promise<{ entry: IndexEntry; added: boolean }> {
-  const path = join(docsDir, ...rel.split('/'))
-  let st: ReturnType<typeof statSync>
-  try {
-    st = statSync(path)
-    if (!st.isFile()) return { entry: { rel, missing: 'unreadable' }, added: false }
-  } catch {
-    return { entry: { rel, missing: 'unreadable' }, added: false }
-  }
-
-  let sha: string
-  const known = cache.get(rel)
-  try {
-    if (known && known.size === st.size && known.mtime_ms === st.mtimeMs && known.ctime_ms === st.ctimeMs) sha = known.sha256
-    else {
-      sha = (await hashFile(path)).sha256
-      fresh.set(rel, { size: st.size, mtime_ms: st.mtimeMs, ctime_ms: st.ctimeMs, sha256: sha })
-    }
-  } catch {
-    return { entry: { rel, missing: 'unreadable' }, added: false }
-  }
-
-  let name = blobName(keys, sha)
-  if (existsSync(blobPath(store, name))) return { entry: { rel, size: st.size, sha256: sha, blob: name }, added: false }
-
-  const partial = `${blobPath(store, name)}.partial`
-  mkdirSync(dirname(partial), { recursive: true, mode: 0o700 })
-  rmSync(partial, { force: true })
-  let written: { sha256: string; bytes: number }
-  try {
-    written = await encryptFile(keys, 'document', path, partial)
-  } catch (err) {
-    rmSync(partial, { force: true })
-    // The document itself can't be read (locked, removed this moment): listed, and the backup goes on.
-    const readable = await hashFile(path).then(
-      () => true,
-      () => false
-    )
-    if (!readable) return { entry: { rel, missing: 'unreadable' }, added: false }
-    // Otherwise the backup folder is the problem (full, read-only, unplugged): no backup is better than a partial one.
-    // The backup stops, and its error is put in words where it stops (plainBackupError, with the drive on a Mac).
-    throw err
-  }
-  if (written.sha256 !== sha) {
-    // The file changed between being fingerprinted and being copied: what was copied is what counts.
-    sha = written.sha256
-    name = blobName(keys, sha)
-    fresh.delete(rel)
-    if (existsSync(blobPath(store, name))) {
-      rmSync(partial, { force: true })
-      return { entry: { rel, size: written.bytes, sha256: sha, blob: name }, added: false }
-    }
-  }
-  // Read back what was written: a failing drive is found now, not on the day of a restore.
-  const check = await decryptFile(keys, 'document', partial, null).catch(() => null)
-  if (!check || check.sha256 !== sha) {
-    rmSync(partial, { force: true })
-    throw new BackupError('A document didn’t read back correctly from the backup folder, so no backup was made. The drive may be failing; try another folder.')
-  }
-  const target = blobPath(store, name)
-  renameWithRetry(partial, target)
-  return { entry: { rel, size: written.bytes, sha256: sha, blob: name }, added: true }
-}
 
 /** The seconds since `started` (a performance.now() reading), to a tenth: '4.2'. */
 const secondsSince = (started: number): string => ((performance.now() - started) / 1000).toFixed(1)
@@ -399,14 +233,13 @@ async function backUpNow(src: BackupSource, store: string, opts: MakeBackupOptio
     progress('database', 1, 1)
 
     const files = filesUnder(src.docsDir).filter((rel) => !isDocumentWorkingFile(rel))
-    const cache = hashCache(src.db)
-    const fresh = new Map<string, CachedHash>()
+    const prints = readFingerprints(src.db)
     const entries: IndexEntry[] = []
     let newDocuments = 0
     const documentsStarted = performance.now()
     for (let i = 0; i < files.length; i++) {
       progress('documents', i, files.length)
-      const { entry, added } = await storeDocument(keys, store, src.docsDir, files[i], cache, fresh)
+      const { entry, added } = await keepFile(keys, store, { path: join(src.docsDir, ...files[i].split('/')), rel: files[i], remembered: files[i] }, prints)
       entries.push(entry)
       if (added) newDocuments++
     }
@@ -442,10 +275,7 @@ async function backUpNow(src: BackupSource, store: string, opts: MakeBackupOptio
     const bytes = statSync(path).size
 
     const id = src.db.transaction(() => {
-      if (fresh.size) {
-        const put = src.db.prepare('INSERT OR REPLACE INTO backup_document_hashes (rel, size, mtime_ms, ctime_ms, sha256) VALUES (?, ?, ?, ?, ?)')
-        for (const [rel, h] of fresh) put.run(rel, h.size, h.mtime_ms, h.ctime_ms, h.sha256)
-      }
+      rememberFingerprints(src.db, prints)
       const user = 'kind' in opts.actor ? null : opts.actor
       const rowId = Number(
         src.db
