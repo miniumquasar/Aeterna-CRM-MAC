@@ -45,8 +45,8 @@
 | 7 | Deadline corrections (after P2.53, or earlier for OD-29's and OD-55's set): the workbook's periods, the year in progress and the next year's deadlines, roll-forward after filing, stopping deadlines, deadlines by hand, editable accounting periods, health checks (`07_Onboarding_Corrections.md` §21–§24, §36) | 139 of 139 done |
 | 8 | The HMRC integration (after P2.53 and OD-30): sandbox foundation, agent authorisation, VAT (MTD), sync with a shadow run and a pilot group, Income Tax read-only, production readiness, documents (`07_Onboarding_Corrections.md` §25–§35) | 331 of 339 done |
 | 9 | The four ways to keep the practice's data and the closed database (07 Parts D to F): blocks 9A, 9B and 9D now (OD-113), 9G, the Mac app, now (OD-132), 9I, the Mac enhancements, now (OD-142), the later blocks when the owner says yes | 298 of 300 done |
-| 11 | Client files, messages and onboarding (the owner's approval of 25 Dec 2026, OD-146, recorded in the Windows repository), built there and carried here by patch, stage by stage (OD-157). Here so far: block 11A's tasks that clear the way for a *Full check*: the unzipper override, what it changed in the packed app, what else the audits reported, and the plan tools | 7 of 7 done |
-| **All** | | **1828 of 1841 done** |
+| 11 | Client files, messages and onboarding (the owner's approval of 25 Dec 2026, OD-146, recorded in the Windows repository), built there and carried here by patch, stage by stage (OD-157). Here so far: block 11A's tasks that clear the way for a *Full check*: the unzipper override, what it changed in the packed app, what else the audits reported, and the plan tools; and block 11B, client folders and tags (stage 1), behind its switch, off, with this repository's own rows for what it needs on a Mac *(30 Dec 2026)* | 199 of 199 done |
+| **All** | | **2020 of 2033 done** |
 | Build order | The owner's actions A1–A20 and the stage steps S2.1–S7.3 (*Build order*) | 16 of 44 done |
 
 ---
@@ -258,7 +258,7 @@ This is the order to take every task in, with the owner's actions and the checks
 | **2. Corrections before P2.53** | Four import-report corrections, a fix to two tests tied to one date (P1.2a) and the merge of the stacked branches with a full check (P3.94c); pass 34's fixes (P3.94d to P3.94l, P1.2b, P1.2c), pass 40's (P3.94m to P3.94s), pass 43's (P3.94t to P3.94v) and pass 46's (P3.94w to P3.94y); HMRC and AML as two screens (P3.175 to P3.180, OD-63); P7.6, then OD-55's first fixes; the rest of OD-29's deadline set; OD-55's period fixes; then a release, the re-import and the health checks | 83 (83 done) | P8.107 (the first group, `P3.94a, P1.2a, P3.94b–P3.94k, P3.94t–P3.94y, P3.175a, P3.175, P3.176–P3.180a`, needs nothing) | S2.4 |
 | **H. The shortest path to HMRC** | OD-65, under OD-64: the tasks HMRC's tasks name; HMRC's foundation, agent authorisation, VAT and the sync; the Companies House watch with OD-66's schedule; then Income Tax read-only and the rest of Phase 8 that needs neither HMRC nor the owner | 424 (424 done) | After P3.180a | Its last branch's merge |
 | **9. Phase 9, blocks 9A, 9B, 9D, 9G and 9I** | 07 Parts D to F under OD-113: the sync-folder guard, the audit fix after a restore on another PC, the first run in the owner's order, the PC's own mode file and identity (unused), then the database closing after the last sign-out; then 9D, the network folder (way 2), behind `networkFolders`; then 9G, the Mac app for Apple silicon, signed ad hoc until A13 (OD-132). *(9 Dec 2026)* Was: "blocks 9A, 9B and 9D", without 9G; then 9I, the Mac enhancements (OD-142). *(11 Dec 2026)* Was: "blocks 9A, 9B, 9D and 9G", without 9I | 324 (322 done) | Now (the owner's yes of 16 Nov 2026, A10; 9D's of 24 Nov 2026; 9G's of 9 Dec 2026, OD-132; 9I's of 11 Dec 2026, OD-142) | P9.10's and P9.32's Installer passes (A11); P9.69's Mac Installer pass on the owner's M4 Max (A15); P9.59's with two PCs and the Mac on A14's NAS (A14, A15) |
-| **11. Phase 11, carried by patch** | The Windows repository's Phase 11 (OD-146), carried here by patch (OD-157). First block 11A's tasks that clear the way: the unzipper override (OD-134), what it changed in the packed app, the audits and the plan tools, on `chore/phase-11-clear-the-way`, stacked on the Close's branch so that the Close's *Full check* can pass | 7 (7 done) | 28 Dec 2026 (OD-157) | The *Full check* of the Close with these tasks |
+| **11. Phase 11, carried by patch** | The Windows repository's Phase 11 (OD-146), carried here by patch (OD-157). First block 11A's tasks that clear the way: the unzipper override (OD-134), what it changed in the packed app, the audits and the plan tools, on `chore/phase-11-clear-the-way`, stacked on the Close's branch so that the Close's *Full check* can pass. Then block 11B, client folders and tags, on `feat/client-folders` *(30 Dec 2026)* | 199 (199 done) | 28 Dec 2026 (OD-157) | The *Full check* of the Close with these tasks |
 | **3. Foundation** | Phases 1 and 2, then their own release | 171 (171 done) | After S2.1 (now, while OD-29 is open: rule 6) | S3.1 |
 | **4. What the practice sees** | 4B Part A's history and the rest of the workbook corrections, then the second re-import; 4C Phase 3's groundwork and the splits of every screen a later stage changes; 4D OD-46: the year in progress, roll-forward, stops, deadlines by hand, accounting periods; 4E the rest of Part A, then Part B, then the third re-import | 285 (285 done) | P2.53, merged after S3.1 | S4.7 |
 | **5. HMRC in the sandbox** | The foundation, agent authorisation, VAT, sync and verification, the data readiness counts, Income Tax read-only, the second factor under OD-33 (b), the weekly regression, the HMRC guide, then the production application and its paperwork; under OD-65 the code is on the HMRC path, and only what waits for HMRC or the owner is left here | 6 (2 done) | Stage 4 done; OD-30 to OD-45 recorded; P8.101–P8.104 written | S5.4 |
@@ -275,7 +275,7 @@ Only the code spans are the order; the words around them say what each group is.
 - **Stage 2.** Done, by group: the import-report corrections (P3.94a, P1.2a, P3.94b, P3.94c); pass 34's fixes (P3.94d to P3.94l, P1.2b, P1.2c); pass 43's and pass 46's (P3.94t to P3.94y); HMRC and AML as two screens (P3.175a, P3.175 to P3.180a). The import-report corrections: first P1.2a, which fixes two tests that pass only on 27 Oct 2026, so that the full test run ("How to use this plan" rule 5) passes for P3.94b and every task after it; then P3.94b on P3.94a's branch, so that the two ship together; then P3.94c, which merges the stacked branches and runs the first full check since pass 18. Then the fixes, each group under the pass that found it: pass 34's, the plan's rules after the merge (P3.94d) and the smoke script and the screens pass 33 looked at, on one branch (P3.94e to P3.94k, OD-58); then pass 43's six, which the owner asked for next, on a branch of their own (P3.94t to P3.94v, OD-62), with pass 46's after them on that branch (P3.94w to P3.94y); then HMRC and AML as two screens, which the owner also asked for next, on a branch of their own (P3.175 to P3.180a, OD-63): `P3.94a, P1.2a, P3.94b–P3.94k, P3.94t–P3.94y, P3.175a, P3.175, P3.176–P3.180a`. Then the shortest path to HMRC (OD-65, the next bullet), and after it the rest of this stage (*Stage 2, continued*): the rest of pass 34's fixes, the import's read (P3.94l) and two tests that depend on their order (P1.2b, P1.2c); then pass 40's, on a branch started once HMRC and AML's has merged (P3.94m's *Branch*): the plan's lists (P3.94m), four screen fixes (P3.94n to P3.94q, OD-58), the smoke run's description and the documents (P3.94r, P3.94s).
 - **The shortest path to HMRC (OD-65), taken now.** OD-64 lifts the freeze for the HMRC integration and the Companies House watch, so these come straight after HMRC and AML's split: the tasks HMRC's tasks name (the foundation's schema, row types, value rules and permissions, the IPC errors and proxy, the records services in SQL, the deadline planner HMRC's dates feed, Part A's history flag and the data folder's lease), each as early as it is needed, with HMRC's foundation, agent authorisation, VAT and the sync (8A to 8D); then the Companies House watch, with OD-66's schedule (6B, P6.17a); then Income Tax read-only, the second factor and the HMRC guide (8E to 8G). Stage 0's HMRC documents (P8.101 to P8.104, P8.107) come before the code that names them. What waits for HMRC or the owner stays in Stages 5 to 7 (P8.91 to P8.94, P8.96 to P8.100, P8.1b, and P8.65c, which records from the sandbox the fixtures P8.65 builds from HMRC's published examples). The follow-ups batch 7's build agents reported (P1.40c and P1.40d, P8.1e to P8.1g, P8.16d, P8.17b, P8.18f, P8.29b to P8.29e) are the first of the path still to do: the two date-check fixes first, as data-integrity fixes, then the HMRC ones in their places. Batch 8's (P8.1h and P8.1i, which re-cut P8.1f; P8.41a, P8.42b, P8.46b and P8.47a) sit in their places too, and so do batch 9's (P8.47c, P8.56c, P8.56d, P8.58a, P8.58b and P8.59b), on one branch before the sync's notifications, previews and shadow mode. Batch 10's (P8.61b to P8.61d, P8.62d, P8.62e, P8.64c and P8.66b, on one branch before the verification suites; P6.16a and P6.16b before the Companies House schedule) sit in their places too; P8.65 was re-cut to HMRC's published examples, with P8.65c off the path. Batch 11's (P8.61e; P8.62f to P8.62h; P8.65e to P8.65k; P8.80a and P8.81a) sit in their places too, on `fix/hmrc-batch11-followups`. Batch 12's and 13's (P8.65m to P8.65s, after P8.65k; P8.95i and P8.95j, after P8.95d) sit in their places too, on `fix/hmrc-batch12-followups`. Pass 142's deviations (the clean-slate review since pass 46) sit in their places too: P7.18e, P1.28a to P1.28e, P1.51b and P1.16g (whose entry sits in 1C) on `fix/review-142-foundation`; P8.11b, P8.16e, P8.18g, P8.28c, P8.29g, P8.29h, P8.38a, P8.42c and P8.45d on `fix/review-142-hmrc`; P8.55a, P8.58c, P8.59c to P8.59h, P8.60c, P8.60d, P8.61f, P8.63f to P8.63m, P8.64d, P8.65t to P8.65w and P8.80b on `fix/review-142-hmrc-sync` (P8.80b comes after the Income Tax planner it needs, so that branch is met again there); P6.17c and P6.17d on `fix/review-142-screens`; and the documents, P8.105a to P8.105i, last, on `fix/review-142-docs`. The tasks the owner's ruling on OD-68 to OD-80 needs (10 Nov 2026) sit in their places too, each decision on its own branch: P8.45e to P8.45i on `feat/od-68-vat-drafts`; P8.59i to P8.59k on `fix/od-72-identity-column`; P8.62i to P8.62p, which let a VAT client be confirmed and fed in production, on `fix/od-78-vat-identity`; P8.63n to P8.63q on `fix/od-71-rejected-held`; P8.65x and P8.65y on `fix/od-80-withdrawn-accept`; P8.83b to P8.83d on `feat/od-74-itsa-identity`; P8.83e to P8.83i on `feat/od-73-biss`; P8.95k and P8.95l on `fix/od-75-wrong-code-label`; and P8.105j on `docs/od-76-migration-pairs`. Pass 142 also found Stage 0's P8.102 to P8.104 still open behind the code they describe, so the next batch takes them first, as its prelude. One branch is open at a time: when the next task's branch differs, the open one merges with its *Full check* (OD-64), and a branch name met again starts again from the integration branch, as rule 7 allows: `P7.21–P7.23, P7.25, P7.25a, P7.7–P7.7b, P7.18, P7.18a, P7.18e, P1.25, P1.26, P1.28, P1.28a, P1.28b, P1.28c, P1.28d, P1.28e, P1.33–P1.39, P1.40a, P1.40, P1.40b, P1.40c, P1.40d, P1.40e, P1.42–P1.47a, P1.51–P1.55, P1.16g, P1.16h, P1.16ha, P2.6–P2.8b, P2.13–P2.19, P5.2, P5.2a, P7.25c, P7.25d, P7.28, P7.28a, P7.20, P7.29, P7.29c, P6.1, P6.2, P6.2a, P6.2e, P8.20, P8.1, P8.1a, P8.1aa, P8.1c, P8.1ca, P8.1d, P8.2–P8.14b, P8.1e, P8.1h, P8.1i, P8.1f, P8.1g, P8.15–P8.19, P8.21–P8.41a, P8.46–P8.47, P8.47b, P8.47a, P8.47c, P8.48, P8.42–P8.45i, P8.51–P8.59g, P8.59ha, P8.59hc, P8.59h, P8.59hb, P8.59i, P8.59j, P8.59k, P8.60a, P8.60, P8.60b, P8.60c, P8.60ca, P8.60d, P8.61–P8.62p, P8.64, P8.63–P8.63q, P8.64a, P8.64b, P8.64c, P8.64d, P8.66, P8.66a, P8.66b, P8.65–P8.65b, P6.11–P6.12a, P6.14–P6.16b, P6.13, P6.17, P6.17a, P6.17b, P6.17c, P6.17d, P8.71–P8.83i, P8.95–P8.95l, P8.105, P8.105a, P8.105b, P8.105c, P8.105d, P8.105e, P8.105f, P8.105g, P8.105h, P8.105i, P8.105j`.
 - **Stage 9. Phase 9's blocks 9A, 9B, 9D, 9G and 9I (OD-113, OD-132, OD-142), taken now.** The owner's yes of 16 Nov 2026 (A10) lifts the freeze for 9A and 9B, his yes of 24 Nov 2026 for 9D, his yes of 9 Dec 2026 for 9G, and his yes of 11 Dec 2026 for 9I, so they come straight after the HMRC path. First the records, then 9A's guard, audit fix and first-run question, the PC's mode file and identity, and 9A's switch: `P9.1, P9.20, P9.40, P9.40a, P9.40b, P9.40c, P9.40d, P9.2, P9.3, P9.4, P9.6, P9.8–P9.8b, P9.9, P9.9a, P6.9a–P6.9h, P9.41, P9.42, P9.10, P9.10b, P9.9b, P9.9c`. Then 9B, P2.50a (done) before the controller that relies on it: `P9.21–P9.28, P2.50a, P9.29–P9.32`. The Installer passes of P9.10 and P9.32 are A11. Then 9D, on the owner's yes of 24 Nov 2026 (OD-113), once P9.40d (with the records above) names it in `CLAUDE.md`: the safe lease, the key on each PC and the licence's shared copies; start-up's choices, the in-use window (P6.3 to P6.3b, done) with its *Checking…* state, and the strict lease at start-up; losing the folder (the lease gate, wake and job checks, an I/O error); the audit log in stretches and older data refused; letting the folder go at the last sign-out, and the second lock; the network-folder channels, question 2, the first run's network folder and the Settings block; the NAS guide, the way-2 privacy notice and the records: `P9.43, P9.44, P9.45, P9.45a, P9.46, P9.47, P9.47a, P9.48, P6.3, P6.3a, P6.3b, P6.3c, P6.3d, P9.49, P9.49a, P9.49b, P9.50, P9.50a, P9.51, P9.51a, P9.54, P9.54a, P9.54b, P9.52, P9.52a, P9.52b, P9.52c, P9.53, P9.55, P9.55a, P9.55b, P9.55c, P9.55d, P9.55e, P9.56, P6.4, P6.4a, P6.5, P6.5a, P6.6, P6.6a, P9.57, P9.57a, P6.7, P6.7a, P6.8, P9.58, P6.33`. Then 9G, on the owner's yes of 9 Dec 2026 (OD-132): the records; the Apple-silicon disk image, its builds and checks on a Mac and here; the Mac's run-time fixes; the words and keys a Mac user expects; the window for the Pro Display XDR and the Mac's scalings, and full screen; Display P3 for the status tones; then the Mac Installer pass on the owner's M4 Max: `P9.60, P9.61, P9.61a, P9.62, P9.62a, P9.62b, P9.62c, P9.62d, P9.63, P9.63a, P9.63b, P9.63c, P9.63d, P9.63e, P9.64, P9.64a, P9.64b, P9.65, P9.65a, P9.65b, P9.65c, P9.66, P9.66a, P9.66b, P9.67, P9.67a, P9.67b, P9.67c, P9.67d, P9.67e, P9.67f, P9.67g, P9.68, P9.68a, P9.68b, P9.68c, P9.68d, P9.68e, P9.68f, P9.68g, P9.68h, P9.68i, P9.68j, P9.68k, P9.68l, P9.68m, P9.68n, P9.68o, P9.68p, P9.68q, P9.68r, P9.68s, P9.69`. Then 9I, on the owner's yes of 11 Dec 2026 (OD-142), its five code lanes side by side after the records, listed here lane by lane: the records, `P9.70`; lane A, the shell (the right-click menu, the window, the menus, the Dock, start-up, links and the Backups screen), `P9.71–P9.71h`, `P9.71j–P9.72u`; lane B, documents and the new channels, with the Microsoft sign-in's return to the front, `P9.73–P9.73c`, `P9.71i`, `P9.73d–P9.73ab`; lane C, the look, `P9.74–P9.74zd`; lane D, performance and power, `P9.75–P9.75l`; lane E, notices and security, `P9.76–P9.76r`; then the guides and the Close's preparation in this repository (P9.77b, the size splits P9.77c to P9.77nb (*(13 Dec 2026, pass 366, review F1)* was "P9.77c to P9.77n") and the plan runner's main line, P9.77o, OD-144; *(13 Dec 2026, pass 366)* was "then the guides"; P9.77o lets the plan runner tick tasks here), `P9.77, P9.77a, P9.77b, P9.77c, P9.77d, P9.77e, P9.77f, P9.77g, P9.77h, P9.77i, P9.77j, P9.77k, P9.77l, P9.77m, P9.77n, P9.77na, P9.77nb, P9.77o, P9.77oa, P9.77ob, P9.77oc, P9.77od, P9.77oe, P9.77of, P9.77og, P9.77oh, P9.77oi`. Then 9D's switch, whose Installer pass with two PCs and the owner's Mac on A14's NAS waits for A14, A15 and P9.69: `P9.59`. *(9 Dec 2026)* Was: "Phase 9's blocks 9A, 9B and 9D (OD-113), taken now.", without 9G, and 9D's last sentence ended "and the records; then the switch, whose Installer pass with two PCs on A14's NAS waits for A14 and A15", its list ending with P9.59 straight after P6.33. *(11 Dec 2026)* Was: "Phase 9's blocks 9A, 9B, 9D and 9G (OD-113, OD-132), taken now.", without 9I, and 9G's list was followed straight by 9D's switch.
-- **Stage 11. Phase 11 (OD-146), carried from the Windows repository by patch (OD-157).** Block 11A's tasks that clear the way, on `chore/phase-11-clear-the-way`, stacked on `fix/mac-close-prep`: `P11.2, P11.2a, P11.2b, P11.3, P11.3a, P11.4`. P11.3a is this repository's own, found by the branch's first *Full check* here; so is P11.2c, found by the first run of the tests on a Mac and built on `fix/tests-on-a-mac`: `P11.2c`. The other tasks of 11A are the Windows repository's own records and are not carried; each later block is carried when its stage is finished and switched on there.
+- **Stage 11. Phase 11 (OD-146), carried from the Windows repository by patch (OD-157).** Block 11A's tasks that clear the way, on `chore/phase-11-clear-the-way`, stacked on `fix/mac-close-prep`: `P11.2, P11.2a, P11.2b, P11.3, P11.3a, P11.4`. P11.3a is this repository's own, found by the branch's first *Full check* here; so is P11.2c, found by the first run of the tests on a Mac and built on `fix/tests-on-a-mac`: `P11.2c`. Block 11B, client folders and tags, on `feat/client-folders` (30 Dec 2026), its switch off: `P11.7, P11.8, P11.8a, P11.8aa, P11.8ab, P11.8b, P11.8ba, P11.8bb, P11.8c, P11.8d, P11.9, P11.9a, P11.9b, P11.10, P11.11, P11.12, P11.13, P11.14, P11.14a, P11.15, P11.15a, P11.14b, P11.15b, P11.16, P11.16a, P11.16b, P11.17, P11.17a, P11.18, P11.18a, P11.18b, P11.19, P11.19a, P11.20, P11.21, P11.22, P11.23, P11.24, P11.24a, P11.24b, P11.24c, P11.25, P11.26, P11.27, P11.28, P11.28a, P11.28b, P11.28ba, P11.28c, P11.29, P11.29a, P11.29b, P11.29c, P11.30, P11.30a, P11.31, P11.31a, P11.31b, P11.32, P11.33, P11.34, P11.34a, P11.34b, P11.34c, P11.35, P11.36, P11.36a, P11.37, P11.38, P11.38a, P11.38b, P11.39, P11.39a, P11.40, P11.40a, P11.41, P11.41a, P11.42, P11.42a, P11.43, P11.43a, P11.43c, P11.43b, P11.44, P11.44a, P11.44b, P11.45, P11.45a, P11.46, P11.46a, P11.46b, P11.47, P11.47a, P11.47b, P11.48, P11.48a, P11.49, P11.49a, P11.49b, P11.50, P11.50a, P11.50b, P11.51, P11.51a, P11.51b, P11.51c, P11.51d, P11.52, P11.52a, P11.53, P11.53a, P11.53b, P11.53c, P11.53d, P11.54, P11.54a, P11.54b, P11.55, P11.55a, P11.56, P11.56a, P11.57, P11.57a, P11.58, P11.58a, P11.58b, P11.59, P11.59a, P11.59c, P11.59b, P11.59d, P11.60, P11.60a, P11.61, P11.61d, P11.61a, P11.61e, P11.61f, P11.61b, P11.61c, P11.62, P11.62a, P11.63c, P11.63d, P11.63, P11.63a, P11.63b, P11.63e, P11.64, P11.64a, P11.64b, P11.64c, P11.65, P11.65c, P11.65d, P11.65e, P11.65f, P11.65a, P11.65l, P11.65g, P11.65h, P11.65i, P11.65b, P11.65j, P11.65k, P11.66b, P11.66, P11.66a, P11.67, P11.68, P11.69, P11.70, P11.70a, P11.70b, P11.70c, P11.70d, P11.70e, P11.70f, P11.70ma, P11.70mb, P11.70mc, P11.70md, P11.70me, P11.70mf, P11.70mg, P11.70mh, P11.70mi, P11.70mj, P11.70mk, P11.70ml, P11.70mm, P11.70mn`. P11.70ma to P11.70mn are this repository's own. The other tasks of 11A are the Windows repository's own records and are not carried; each later block is carried when its stage is finished and switched on there.
 - **Stage 2, continued.** The import's read, the two tests and pass 40's fixes, as above: `P3.94l, P1.2b, P1.2c, P3.94m–P3.94s, P3.111a, P3.111b`. P7.6, the one correction that changes a decision of the deadline engine, so that the single planner's golden output includes it: `P7.6, P7.6a`. OD-55's first fixes, so that every later change retires a touched deadline instead of deleting it: `P7.23a–P7.24, P7.25b`. The rest of OD-29's deadline set: `P7.1, P7.2, P7.2a, P7.3, P7.3a, P7.4–P7.5, P7.8–P7.11, P7.14–P7.14b, P7.17, P7.18d, P7.18da, P7.19`. OD-55's period fixes: `P7.26, P7.26a, P7.26c, P7.27, P7.33`. Then S2.1 to S2.4.
 - **Stage 3.** Phases 1 and 2 (P1.2 and P1.3 are done; P1.1, P1.16a and P1.16b are in Stage 0, P1.2a in Stage 2, P1.3b to P1.3g in 6A after P4.1, whose test of the scan they extend), with the one Phase 3 ratchet that waits only for Phase 2's contract-logic move: `P1.2, P1.3, P1.3a, P1.4–P1.16, P1.16i–P1.16r, P1.17–P1.24, P1.27, P1.29–P1.32, P1.41, P1.41a, P1.41b, P1.41c, P1.41d, P1.41e, P1.41f, P1.41g, P1.50, P1.48, P1.49, P1.56–P2.5, P2.9–P2.12c, P2.20–P2.40b, P3.171, P3.171a, P2.41–P2.50, P2.50b–P2.50e, P2.51–P2.53` (P2.50a is in Stage 9). Then S3.1.
 - **Stage 4.**
@@ -21296,6 +21296,2002 @@ The tasks that let a *Full check* pass again: until them, the dependency audits 
   - Branch: `chore/phase-11-clear-the-way`, stacked on `fix/mac-close-prep` (the Close), so that one *Full check* covers both
   - Commit: `chore(plan-runner): count phases and stages above 9`
   - Note: *(28 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `82c1b6e` (25 Dec 2026), applied here as `4958336` over P9.77o's change to the same file, with no conflict. The patch was searched before it was applied (its author and committer lines, its message and its changed lines) for the protected words: none. `order.py` prints 1816 tasks in order and empty lists. This batch of ticks is `recount()`'s first use on rows 11 here: it set the progress row and the stage table's row from the checkboxes and changed no other row.
+
+### 11B. Client folders and tags (carried 30 Dec 2026)
+
+Stage 1 of the combined plan (08 §5): a folder of ordinary files for each client, the index of them with its hourly scan, tags, the Files tab and the Files list, dropping and pasting, the sealed store, and the client folders in backups. It is behind the switch `clientFolders`, off here as there (`AETERNA_CLIENT_FOLDERS=1` for a copy run from source). The 178 rows below are the Windows plan's, in its order: 174 with code, applied one by one, and 4 of documents, whose text came with the block's documents in one commit. P11.2c, filed above, gains the Windows repository's later part of it (a read that loses the workbook is tried again). One commit that only wraps a long line of a test (`69726d0` there) has no row, there or here. After them come 14 rows of this repository's own, P11.70ma onward: what the stage needs on a Mac, and the Mac's own features of the Documents tab brought to the Files tab. The stage's switch (P11.71 to P11.71b there) is not here yet: it waits for the owner's checks on a real PC and on his Mac (`RELEASING.md` §3c), and carrying the stage before its switch is what lets the Mac's half of them be done.
+
+- [x] P11.7 Add the `clientFolders` switch, off — 6a35de7
+  - Why: OD-146 (2): each stage merges behind a switch that is off, as `networkFolders` is for block 9D (`src/shared/several-pcs.ts`). Block 11B's switch comes first, so that every later task of the block can take it as a parameter.
+  - Files: `src/shared/files-and-messages.ts` (new), `tests/shared/files/switches.test.ts` (new)
+  - Depends on: — (and tasks that are the Windows repository’s alone)
+  - Acceptance: `FilesAndMessagesSwitches` has one member, `clientFolders`, and `FILES_AND_MESSAGES` is frozen with it `false`. The file's comment says what the switch guards (08 §5), that guarded code takes the switch as a parameter and that only the calls that start guarded work read the constant, and names P11.71 as the task that turns it on. Nothing reads it yet. The test holds it off and frozen.
+  - Verify: `npm run gate`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the clientFolders switch, off`
+  - Documents in the same commit: `04_TRD.md` §4.5 (the shared switches)
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `cfcfa08`, applied here as `6a35de7` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.8 Start the files domain: its contract, its handlers file and its switches — 090eb8a
+  - Why: OD-147; 08 §12.2. Client files are a domain of their own, so that their channels, tables and screens can be built without touching the comms domain's files (`DOMAINS.md`). Every channel of the block refuses while the switch is off, so the switches the handlers read come first.
+  - Files: `src/shared/contracts/files.ts` (new), `src/main/ipc/files.ts` (new), `src/main/files/switch.ts` (new). *(25 Dec 2026, on building it)* The three tasks P11.8, P11.8a and P11.8aa were two, with the first channel declared here and the composed contract and the registrars in P11.8a as one unit. The pre-commit hook runs the tests related to the staged files and refuses a commit that fails one (`.githooks/pre-commit`), and `tests/contract.test.ts` fails while a channel is declared with no handler or a domain has no registrar, so each commit has to stand by itself: the empty domain here, its wiring in P11.8a, its first channel in P11.8aa.
+  - Depends on: P11.7
+  - Acceptance: `files.ts` declares `FilesContract` and `filesChannels` with no channel yet. `registerFilesHandlers()` exists and registers nothing yet. `switch.ts` holds the switches the handlers read, `filesSwitches()`, with `setFilesSwitches()` for tests, as a platform stand-in is set. In a copy run from source, `AETERNA_CLIENT_FOLDERS=1` turns the switch on for that run (tests, the smoke test and the flows, as `AETERNA_ROOT_KIND` forces a kind of root); an installed copy ignores the variable and says so once in the log. `requireClientFolders()` throws `unavailable`, "Client folders aren't switched on in this version of AETERNA CRM.", while the switch is off. Nothing imports the three files yet, so the app and every test are unchanged; P11.8a wires them.
+  - Verify: `npm run gate`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): start the files domain`
+  - Documents in the same commit: `04_TRD.md` §11 (the variable)
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `b64e5e1`, applied here as `090eb8a` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.8a Wire the files domain into the contract and the registrars — 388bbb6
+  - Why: The composed contract and the list of registrars are shared files (`DOMAINS.md`); `tests/contract.test.ts` holds that every domain in one is in the other, so both change in one commit. Split from P11.8 under plan rule 2.
+  - Files: `src/shared/ipc/contract.ts`, `src/main/ipc/register-all.ts`, `tests/main/files/switch.test.ts` (new)
+  - Depends on: P11.8
+  - Acceptance: `ApiContract` extends `FilesContract`; `CHANNEL_TABLES` and the composed table gain `files`; `DOMAIN_REGISTRARS` gains `['files', registerFilesHandlers]`, last. No channel is added, so `CHANNELS` is as it was. The test covers `switchesFor()` (the constant; the variable from source; the variable ignored, with its warning, in an installed copy; a value that isn't `1`), `setFilesSwitches()` and `requireClientFolders()`. `tests/contract.test.ts`, `tests/main/registry.test.ts`, `tests/main/access-matrix.test.ts` and `tests/main/malformed-input.test.ts` pass.
+  - Verify: `npm run gate`; `npm test -- tests/contract.test.ts tests/main/registry.test.ts tests/main/files`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): wire the files domain into the contract`
+  - Documents in the same commit: `04_TRD.md` §4.2 and §5 (the sixteenth domain), `DOMAINS.md` (*files*: the contract and handlers are current)
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f716d11`, applied here as `388bbb6` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.8aa The files domain's first channel: `fileLocation.get` — 4b22d96
+  - Why: 08 §5.1. The first channel says whether client folders can be used on this PC, so that a screen can say so in words. Split from P11.8 under plan rule 2.
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access-matrix.test.ts`
+  - Depends on: P11.8a
+  - Acceptance: `fileLocation.get` (read, staff) answers `{ state: 'off' }` while the switch is off and `{ state: 'unset' }` while it is on, until P11.14 gives it the rest. It is declared, handled and classified *no client data* in the access matrix's `ACCESS`. `tests/contract.test.ts`, `tests/main/access-matrix.test.ts` and `tests/main/malformed-input.test.ts` pass. With the switch off the channel answers `off` and no screen calls it.
+  - Verify: `npm run gate`; `npm test -- tests/contract.test.ts tests/main/access-matrix.test.ts tests/main/malformed-input.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the fileLocation.get channel`
+  - Documents in the same commit: `02_AppFlow.md` §12.2
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `9bdb8cb`, applied here as `4b22d96` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.8ab Test `fileLocation.get` through the registry — 2e807f5
+  - Why: `tests/contract.test.ts` asks that every channel is named in a test, and the access matrix names this one; what it answers was not yet tested through the registry. Split from P11.8aa under plan rule 2 (a fourth code file).
+  - Files: `tests/main/files/location-channel.test.ts` (new)
+  - Depends on: P11.8aa
+  - Acceptance: Through the registry (`createTestIpc`): signed out, the channel is refused `unauthenticated`; signed in as staff, a manager or a partner it answers `{ state: 'off' }` while the switch is off and `{ state: 'unset' }` with it on (`setFilesSwitches`); it writes nothing and makes no audit entry.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): cover fileLocation.get through the registry`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `484a7ac`, applied here as `2e807f5` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.8b Write the switches as one argument for the page — 4229f0a
+  - Why: The page's registries (settings sections, client-file tabs) must show block 11B's screens exactly when the main process serves them, also in a run from source that turned the switch on for itself (P11.8). The page's process can be told only when its window is made, by an argument added to its own argument list. *(25 Dec 2026)* Re-cut on building: the row filed by P11.6 put the bridge's type, the window and the preload in one task, but the window is made in `src/main/index.ts`, a fourth code file, and each commit has to pass its own related tests (the pre-commit hook). The work is four tasks, each with its test: this one, P11.8ba, P11.8bb and P11.8c.
+  - Files: `src/shared/files-and-messages.ts`, `src/main/files/switch.ts`, `tests/shared/files/switches.test.ts`
+  - Depends on: P11.8aa
+  - Acceptance: `files-and-messages.ts` exports `SWITCH_NAMES` (every switch once), `SWITCHES_ARGUMENT` (`--aeterna-switches=`), `switchesArgument(switches)` (the names that are on, with commas, and nothing after the `=` when none is) and `switchesFromArguments(args)` (the switches the last such argument tells, frozen: every switch off without the argument, and a name it doesn't know, or one in another case, ignored). It also names the source-only override, `CLIENT_FOLDERS_OVERRIDE`, which `src/main/files/switch.ts` now takes from there and hands on, so the page's reader (P11.8c) and the main process share one name. Nothing reads the argument yet.
+  - Verify: `npm run gate`; `npm test -- tests/shared/files tests/main/files`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): write the switches as one argument for the page`
+  - Documents in the same commit: `04_TRD.md` §4.5
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `9d47cf5`, applied here as `4229f0a` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.8ba Give the main window the switches — 48e37fa
+  - Why: Split from P11.8b (see there). The window's page settings had no test of their own: they were an object written inside `createMainWindow()`.
+  - Files: `src/main/app/window.ts`, `src/main/index.ts`, `tests/main/files/page-switches.test.ts` (new)
+  - Depends on: P11.8b
+  - Acceptance: `window.ts` exports `mainWindowWebPreferences(o)`, the main window's page settings as one value: `contextIsolation`, `sandbox`, no Node in the page or its workers, `webSecurity`, no insecure content, no webviews, no navigation on a drop, the spelling checker, developer tools only in a copy run from source, exactly as they were, plus `additionalArguments: [switchesArgument(o.switches)]` and nothing else in that list. `MainWindowOptions` gains `switches`, and start-up passes `filesSwitches()`. The test holds every setting, the argument for the switch off and on, that an installed copy's page is told nothing the variable asked for, and that the argument reads back as the switches it was written from.
+  - Verify: `npm run gate`; `npm test -- tests/main/files tests/main/app.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): give the main window the switches`
+  - Documents in the same commit: `04_TRD.md` §9.8
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `845b848`, applied here as `48e37fa` with `git am`. It met a line this repository had changed, and was put in by hand there: both changes stand. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.8bb Hand the switches on through the bridge — bdeb0ce
+  - Why: Split from P11.8b (see there). The bridge already tells the page the platform and the versions (`BridgeInfo`); it had no test.
+  - Files: `src/shared/ipc/bridge.ts`, `src/preload/index.ts`, `tests/preload/bridge.test.ts` (new)
+  - Depends on: P11.8ba
+  - Acceptance: `BridgeInfo` gains `switches`, a `FilesAndMessagesSwitches`, optional so that the browser preview and a test's stand-in bridge stay valid. The preload reads the argument (`switchesFromArguments(process.argv)`) into `info.switches`, frozen: every switch off when its process was told nothing. Nothing else about the bridge changes. The test stands in for Electron and holds: the bridge is exactly `invoke`, `on` and `info`; `info` and its parts are frozen; the switches told, on and off; a channel of the contract goes to the main process and any other is refused without being sent; an event the app doesn't send is refused. Checked in the built app, run from source under xvfb: the page is told `clientFolders: false` as built and with the variable set to something that is not 1, and `true` with `AETERNA_CLIENT_FOLDERS=1`.
+  - Verify: `npm run gate`; `npm test -- tests/preload tests/tools/process-boundary.test.ts`; `npx electron-vite build`, then the page's `window.aeterna.info.switches` read in the running app with and without the variable
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): hand the switches on through the bridge`
+  - Documents in the same commit: `04_TRD.md` §5.6
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5e8fc8d`, applied here as `bdeb0ce` with `git am`. It met a line this repository had changed, and was put in by hand there: both changes stand. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.8c Read the switches in the page — d4d1ddb
+  - Why: The registries are also imported under Node, by the smoke test and by tests, where there is no bridge.
+  - Files: `src/renderer/src/lib/switches.ts` (new), `tests/renderer/files/switches.test.ts` (new)
+  - Depends on: P11.8bb
+  - Acceptance: `currentSwitches()` gives the bridge's `info.switches` when the page has a bridge that carries them (`appInfo()`, so only `lib/api.ts` touches `window.aeterna`); under Node, where there is no window at all, `AETERNA_CLIENT_FOLDERS=1` gives the switch on (so the smoke test's import of the registries agrees with the app it drives); otherwise the constant `FILES_AND_MESSAGES`, in a page whose bridge carries none and in the browser preview, whatever the variable says. Nothing runs when the module is loaded, and it imports under Node as the smoke test imports the registries (`tsImport`). The test covers each case. `npx electron-vite build` and `npm run smoke` pass with and without the variable: nothing a person sees has changed.
+  - Verify: `npm run gate`; `npx electron-vite build`; `npm run smoke`; `AETERNA_CLIENT_FOLDERS=1 npm run smoke`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): read the switches in the page`
+  - Documents in the same commit: `04_TRD.md` §5.7
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `e52f33b`, applied here as `d4d1ddb` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.8d Hold the integrations instants test to its own range — 35bdfd4
+  - Why: `tests/main/migrate.test.ts` (*the shape of new instants in integrations*) lists the tables of 1200 to 1299 that hold a time, but it migrated a database with every migration, so the first table of a higher range would have failed it. The range before it is held to `1199_end` in the same way. Found on building P11.9; a test of its own range is the files domain's (P11.9b).
+  - Files: `tests/main/migrate.test.ts`
+  - Depends on: P11.8aa
+  - Acceptance: That test migrates up to `1299_end`, so it names the tables its own range makes and no other. It passes as before, and with a higher range's tables in the schema. The file is no longer than it was (`tests/repo/size-ratchet.test.ts` holds it at 1,399 lines).
+  - Verify: `npm run gate`; `npm test -- tests/main/migrate.test.ts tests/repo/size-ratchet.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `test(db): hold the integrations instants test to its own range`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `a36b609`, applied here as `35bdfd4` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.9 Write the files domain's first migration, 1301, and its value lists — c725f06
+  - Why: OD-147; 08 §5.1, §5.2, §12.2; `05_Schema.md` §6.7.4 to §6.7.6. The index needs a row for each client folder, a row for each file with what finds it again after a rename or a move (the operating system's file ID, then a SHA-256 fingerprint), and a record of each scan. *(25 Dec 2026)* Re-cut on building: the rows filed by P11.6 listed the migration in `src/main/db/migrations/index.ts` first and described it afterwards, but a table that is in the schema and not in the dictionary, or whose CHECK list has no shared counterpart, fails tests the pre-commit hook runs, and the change needs six code files. So this task writes the migration and the lists without applying them, P11.9a applies and describes them in one task, and P11.9b tests the tables' rules.
+  - Files: `src/main/db/migrations/1300_files/1301_client_files.ts` (new), `src/main/db/migrations/1300_files/index.ts` (new), `src/shared/domain/files.ts` (new)
+  - Depends on: P11.8aa
+  - Acceptance: `{ id: '1301_client_files', up(db) }` creates `file_folders`, `client_files` and `file_scans`: STRICT, each value list written out in the migration, every foreign key with an index led by it (the keys to `users` and `documents` by partial indexes), and each table's own pair of instant triggers (`instantTriggers()`, OD-9) over every time it holds. `client_files` is unique on `(folder_id, rel_path)` among present files only, so a missing or sealed file's record never blocks a new file of the same name. CHECKs hold what one row can: a folder's name is one part of a path; a file's path has no empty part, no `.` or `..` part and no backslash, and its name is the path's last part; a fingerprint is 64 lower-case hex characters; a row has its stored document exactly while sealed, and its missing time exactly while missing; a scan finishes no earlier than it starts. `client_files.folder_id` and `client_files.added_by` take no CASCADE, so a folder with files, its client, and a person who added a file are kept; `file_folders.client_id` is CASCADE, so a client whose folder holds no file's record can still be deleted (P11.6 proposed NO ACTION there, which would have kept every client with an empty folder). The folder's `index.ts` lists the migration; `src/main/db/migrations/index.ts` does not list the folder yet, so the schema is unchanged. `src/shared/domain/files.ts` exports `FILE_FOLDER_KINDS`, `CLIENT_FILE_STATES`, `CLIENT_FILE_SOURCES` and `FILE_SCAN_CAUSES` with their types and labels.
+  - Verify: `npm run typecheck`, `npm run lint`; the migration is applied and tested in P11.9a and P11.9b
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): write the client folders, client files and file scans migration`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `07301bf`, applied here as `c725f06` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.9a Apply migration 1301: list the files range, describe the tables and tie their lists to the CHECKs — d7e4116
+  - Why: `CLAUDE.md` (*Schema changes only through migrations*): a schema change is described in `05_Schema.md` and the import dictionary in the same task. `05_Schema.md` §4.3 rules 9, 11 and 12; `tests/main/schema-enums.test.ts` (P1.27, GAP-SC-02) fails for a CHECK list with no counterpart.
+  - Files: `src/main/db/migrations/index.ts`, `src/shared/contracts/import-dictionary.ts`, `tests/main/schema-enums.test.ts`; `src/main/db/schema.generated.ts` (regenerated); `docs/05_Schema.md` and `docs/DOMAINS.md`, which are not code files
+  - Depends on: P11.9, P11.8d
+  - Acceptance: `MIGRATION_GROUPS` gains `{ domain: 'files', from: 1300, to: 1399 }`, so migration 1301 applies: this is the task that changes the schema. The dictionary describes `file_folders`, `client_files` and `file_scans` under *Communications and documents*, with a label for each column that needs one: `file_folders` and `client_files` belong to a client (staff see their own clients' rows), `file_scans` is for managers and partners; `missing_since` is shown as an instant. No line of the dictionary over 250 characters is added (`tests/repo/size-ratchet.test.ts`). `schema-enums.test.ts` lists the four columns under `SHARED`, so each CHECK allows exactly the shared values. `schema.generated.ts` is regenerated. `05_Schema.md` §4.1 gains the *files* row, §6.7.4 to §6.7.6 lose "(target, P11.9)" and say what was built, §5.2, §7.3, §7.4 and §7.5 name the new keys, and the counts of tables, columns and keys are today's. `tests/main/migrate.test.ts`, `tests/main/migration-rules.test.ts`, `tests/main/schema.test.ts`, `tests/main/schema-fk-index.test.ts`, `tests/main/schema-enums.test.ts`, `tests/main/schema-generated.test.ts`, `tests/main/import/explorer.test.ts` and `tests/docs/schema-doc.test.ts` pass.
+  - Verify: `npm run gate`; `npm test -- tests/main/migrate.test.ts tests/main/migration-rules.test.ts tests/main/schema.test.ts tests/main/schema-fk-index.test.ts tests/main/schema-enums.test.ts tests/main/schema-generated.test.ts tests/main/import/explorer.test.ts tests/docs tests/repo/size-ratchet.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the client folders, client files and file scans tables`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `039a7ac`, applied here as `d7e4116` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.9b Test what the three tables hold — fa63e3f
+  - Why: The rules a migration's CHECKs, keys and triggers hold are tested where the table is made. `tests/main/migrate.test.ts` is held at its length (`tests/repo/size-ratchet.test.ts`), so the files domain's tables have a test file of their own.
+  - Files: `tests/main/files/tables.test.ts` (new)
+  - Depends on: P11.9a
+  - Acceptance: The test holds: the range 1300 to 1399, above every other; three STRICT tables and no change to a table that was there; each table's pair of instant triggers over every time it holds; for a folder's record, its kinds, its client, one folder a client, a name unique in its kind whatever the case, the names it refuses, that it goes with a client whose folder holds no file's record and keeps a client whose folder holds one; for a file's record, its states and sources, every kind of path it refuses and the ones it takes, its name as the path's last part, size and fingerprint, one path among present files, its stored document exactly while sealed, its missing time exactly while missing, that it goes with its stored document, and that the person who added it is kept; for a scan's record, its causes, counts, that it finishes no earlier than it starts and is complete only when finished, and who started it. Made-up clients, people and names only.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/tables.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): hold what the files domain's first tables take and refuse`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `a9d5e48`, applied here as `fa63e3f` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.10 Let the data paths name this PC's folder — 3d3dec8
+  - Why: 08 §5.1: each PC records its own path to the client-folders location, because a share can have a different drive letter on each PC. That path belongs in this PC's folder (07 §56.2), which start-up works out (`pcFolderFor`) but hands on only to the network folder's key and logs.
+  - Files: `src/main/app/paths.ts`, `tests/main/app/paths.test.ts`
+  - Depends on: P11.7
+  - Acceptance: `DataPaths` gains `pcFolder`, the folder `dataPathsFor()` was given, or `undefined` when none was; nothing else about the paths changes, on a local or a network root, with `networkFolders` on or off. Start-up already passes it (`src/main/index.ts`). The test covers a given folder, none, and both kinds of root.
+  - Verify: `npm run gate`; `npm test -- tests/main/app/paths.test.ts tests/main/startup-data-folder.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(system): let the data paths name this PC's folder`
+  - Documents in the same commit: `04_TRD.md` §7 (local storage: this PC's folder)
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f32e57b`, applied here as `3d3dec8` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.11 Name client folders and their sub-folders — cac6f2e
+  - Why: 08 §5.1: one folder per client, named by code and name, recognised by the code at the start of its name; sub-folders that match the document categories without Identity, and `Incoming`.
+  - Files: `src/main/files/names.ts` (new), `tests/main/files/names.test.ts` (new)
+  - Depends on: P11.9b
+  - Acceptance: `clientFolderName(code, name)` gives "`CODE Name`" made safe as stored documents' names are (`safeFileName`: no character Windows or macOS refuses, no reserved name, no trailing dot or space), at most 120 characters, and never empty. `codeOfFolder(folderName, codes)` gives the client code a folder's name starts with, whatever follows it and whatever its case, or null; a code that is the start of a longer code never matches the longer one's folder. `SUB_FOLDERS` lists `Accounts`, `Tax returns`, `VAT`, `Payroll`, `Companies House`, `Engagement and letters`, `Correspondence`, `Bank and finance`, `General`, `Other` and `Incoming`, each tied to its document category, with none for `identity`; `subFolderOf(relPath)` gives a file's top sub-folder. Tests use made-up codes and names.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/names.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): name client folders and their sub-folders`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f15995a`, applied here as `cac6f2e` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.12 Keep the location's marker and this PC's own path to it — 6fe35ad
+  - Why: 08 §5.1. The practice chooses one location; each PC reaches it by its own path. The database records only that a location exists and an id for it; a small marker file in the location carries the same id, so that a PC pointed at the wrong folder is told so; this PC's path is kept in this PC's folder (P11.10).
+  - Files: `src/main/files/location.ts` (new), `tests/main/files/location.test.ts` (new)
+  - Depends on: P11.10, P11.9
+  - Acceptance: The practice's location is the setting `files` / `location`, `{ id, chosenAt, chosenBy }`, with a random id. The marker is `.aeterna-client-folders.json` at the location's root, `{ version: 1, id }`, written atomically; nothing else about the practice is in it. This PC's path is in `<pcFolder>/client-folders.json`, `{ version: 1, locations: { <id>: <path> } }`, written atomically. `locationState(db, paths)` answers `unset` (no location chosen), `unconnected` (chosen, but this PC has no path), `unreachable` (the path can't be read), `mismatch` (a folder is there but its marker is missing or names another id) or `ready`, with the path. A newer version of either file is refused, not rewritten. No path is ever written to the database, the audit log or the app's log. Tests cover each state on made-up folders.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/location.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): keep the location's marker and this PC's path`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `29ef7e2`, applied here as `6fe35ad` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.13 Refuse a client-folders location the app must not use — 958356f
+  - Why: 08 §5.1, §5.6; 07 §40.3 (a sync program's folder); `04_TRD.md` §5.8. The folders hold plain files, so where they are is the protection. Some places can never be right: inside the app's own data, where a restore would overwrite them; a folder a cloud sync program keeps, which would copy client files off the PC (the owner's standing rule that nothing is kept in the cloud).
+  - Files: `src/main/files/location.ts`, `tests/main/files/location.test.ts`
+  - Depends on: P11.12
+  - Acceptance: `checkLocation(folder, paths, probe)` takes the folder by its real path and refuses, in this order and writing nothing: a folder that isn't there or isn't a folder; the data folder, anything inside it, or a folder that contains it; this PC's folder; a folder that `syncFolderOf()` finds inside OneDrive, iCloud Drive, Dropbox, Google Drive or Box, naming the program; a folder the app can't write to; a folder that holds another practice's marker; a folder that isn't empty and has no marker of this practice, unless the person has confirmed that its folders are the practice's own client folders. A network share and an external drive are allowed. Each refusal has its own sentence for the screen. Tests cover each refusal and the three allowed kinds.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/location.test.ts tests/main/app/sync-folders.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): refuse a location the app must not use`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `ff4fd9a`, applied here as `958356f` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.14 Choose the location: `fileLocation.choose`, and the whole of `fileLocation.get` — e007b60
+  - Why: 08 §5.1: a partner chooses the location once, in Settings. `04_TRD.md` §5.8: the folder comes from the main process's own dialog, never from a screen.
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access-matrix.test.ts`
+  - Depends on: P11.13
+  - Acceptance: `fileLocation.get` (read, staff) answers the state of P11.12, this PC's path to people who may see it (managers and partners; staff get the state only), when the location was chosen and the last scan's time and counts (none yet). `fileLocation.choose` (write, partners, audited as `files.location.choose` without the path) shows the folder dialog (`backupPlatform().chooseFolder`), checks the folder (P11.13), and on a pass writes the marker, the setting and this PC's path in that order, undoing the marker if the setting fails. A request that carries a path is refused before the dialog. Choosing again while a location is set is refused, "The client folders already have a place. To move them, move the folder outside the app, then connect this PC to it." `fileLocation.choose` answers `unavailable` while the switch is off; `fileLocation.get` goes on answering `off` (P11.8aa), and `unset` with nothing else while no place is chosen. Both are classified *no client data*. *(25 Dec 2026, on building.)* A folder with things in it is refused with the field `confirmOwn`; the request may then carry `{ confirmOwn: true }`, and nothing else, and the dialog is shown again, since no folder is kept between calls. The channel's test through the registry is P11.14a.
+  - Verify: `npm run gate`; `npm test -- tests/main/access-matrix.test.ts tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): choose the client-folders location`
+  - Documents in the same commit: `02_AppFlow.md` §12.2, `04_TRD.md` §5.8
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5f136f5`, applied here as `e007b60` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.14a Test choosing the location through the registry — 0f6978c
+  - Why: Split from P11.14 under plan rule 2 (a fourth code file). The handler writes a marker, a setting and this PC's file in order, and must leave nothing chosen when it fails part-way.
+  - Files: `tests/main/files/choose-location.test.ts` (new)
+  - Depends on: P11.14
+  - Acceptance: Through the registry, with the folder dialog stood in for: a partner chooses an empty folder, and the marker, the setting and this PC's path are written, audited as `files.location.choose` with the place's id and no path; no path is in the database or the app's log; a cancelled dialog changes nothing; staff, a manager and a signed-out caller are refused before the dialog is asked, and so is everyone while the switch is off; a request that carries a path, a folder, a list or anything but `confirmOwn` is refused before the dialog; a folder with things in it is refused with the field `confirmOwn` until the person confirms; a place the app must not use is refused in the check's own words; choosing again is refused; the marker is taken away again when the setting can't be written; and when only this PC's file can't be written the place stays chosen and this PC is `unconnected`. `fileLocation.get` then tells staff the state alone and a manager or a partner the path, when it was chosen, why a folder is the wrong one and the last scan as its record holds it.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): cover choosing the client-folders location`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `bac2956`, applied here as `0f6978c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.15 Connect another PC to the location, and open it: `fileLocation.connect` and `fileLocation.open` — 3e821a1
+  - Why: 08 §5.1: each PC records its own path. A second PC, or the first after the folder was moved, is pointed at the location that already exists; it must be the same one.
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access-matrix.test.ts`
+  - Depends on: P11.14
+  - Acceptance: `fileLocation.connect` (write, managers and partners, audited without the path) shows the folder dialog and accepts a folder whose marker carries the practice's id; it then writes this PC's path and nothing else. Any other folder is refused with why (no marker; another practice's; a sync program's folder; inside the app's data). It is refused while no location is chosen. *(25 Dec 2026, on building P11.14.)* One way back is needed, or a lost marker would leave the place out of reach for good: a marker is a small file a person can leave behind when copying the folders to a new drive. A **partner** who confirms that the folder holds the practice's own client folders (`{ confirmOwn: true }`) connects a folder that has no marker, or a damaged one, and the marker is written again with the practice's id; this is audited as its own action. A folder with another practice's marker, or a newer version's, is never taken. *(On building.)* Nor is an empty folder, whatever is confirmed: the place already holds folders somewhere. Confirming is refused to a manager before the dialog is asked. The audit entry and this PC's path are written together, so a failure leaves this PC as it was, and a marker written for the confirmation is taken away again. The channel's test through the registry is P11.15a. `fileLocation.open` (read, managers and partners) opens the location's own folder in File Explorer or Finder when it is `ready`, and takes no path. Both answer `unavailable` while the switch is off; both are *no client data* (the folder's names are the clients', so staff, who see only their own clients, are refused it).
+  - Verify: `npm run gate`; `npm test -- tests/main/access-matrix.test.ts tests/main/malformed-input.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): connect a PC to the client-folders location`
+  - Documents in the same commit: `02_AppFlow.md` §12.2
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f7c7971`, applied here as `3e821a1` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.15a Test connecting a PC and opening the location through the registry — 9bc1a92
+  - Why: Split from P11.15 under plan rule 2 (a fourth code file). Connecting is where a wrong folder could become the practice's place on one PC, so each refusal is pinned.
+  - Files: `tests/main/files/connect-location.test.ts` (new)
+  - Depends on: P11.15
+  - Acceptance: Through the registry, with the folder dialog and the system's file manager stood in for: a manager and a partner connect a folder that carries the practice's marker, and only this PC's path is written (the marker and the settings are unchanged), audited as `files.location.connect` with the place's id and this PC's name and no path; no path is in the database or the app's log; a cancelled dialog changes nothing; staff, a signed-out caller and everyone while the switch is off are refused before the dialog, and so is everyone while no place is chosen; a request that carries a path is refused before the dialog; a moved folder is connected again and this PC's paths to other places are kept; another practice's folder and a newer version's are refused whatever is confirmed, their markers untouched; a folder that lost its marker, or whose marker is damaged, is refused with the field `confirmOwn`, a manager's confirmation is refused before the dialog, and a partner's connects it, writes the marker again and is audited as `files.location.adopt`; an empty folder is never taken; when this PC's path or the record can't be written nothing is left changed. `fileLocation.open` opens this PC's folder for a manager and a partner, never a folder a screen sends, is refused to staff, while the switch is off and in every state but `ready`, and passes on nothing the system said when it can't open the folder.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): cover connecting a PC to the client-folders location`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `a2b0519`, applied here as `9bc1a92` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.14b Confirm a folder that already holds things without choosing it twice — b6ae6ed
+  - Why: Found on building the section (P11.16). After the person confirmed that a folder's contents were the practice's own, the folder dialog was shown again, because no folder was kept between the two calls. An existing practice's first step is to point the app at the client folders it already has, so that is the usual case, and it asked for the same folder twice. `data.chooseNetworkFolder` already answers with a token for the folder it showed (07 §60.3); this does the same.
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/files/choose-location.test.ts`
+  - Depends on: P11.14a, P11.15a
+  - Acceptance: `fileLocation.choose` answers a folder that already has things in it with `{ confirm: 'own', token, message }`, having written nothing: the question in the main process's words, and a token that names the folder, never its path. The main process keeps the folder in memory for half an hour, for that person and that step. Called again with `{ token }`, it shows no dialog, checks the folder again and takes it; the token is used up whether or not the check passes. A request may carry only `token`: `confirmOwn` is refused like any other key. A token that is unknown, used, too old or another person's is refused with the field `token`, "Choose the folder again." Nothing about the token or the folder is written to the database or the log.
+  - Verify: `npm run gate`; `npm test -- tests/main/files tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): confirm a folder with things in it without choosing it twice`
+  - Documents in the same commit: `02_AppFlow.md` §12.2, `04_TRD.md` §5.8
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `bcfd369`, applied here as `b6ae6ed` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.15b Confirm a folder that lost its marker without choosing it twice — 33e1eec
+  - Why: The same change for connecting a PC (P11.14b), so both steps ask in one way. Split from it under plan rule 2: each step's test changes with its handler.
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/files/connect-location.test.ts`
+  - Depends on: P11.14b
+  - Acceptance: `fileLocation.connect` answers a **partner** who chose a folder with things in it and no marker of this practice (or a damaged one) with `{ confirm: 'own', token, message }`, having written nothing; called again with `{ token }` it shows no dialog, checks the folder again, writes the marker and connects this PC, audited as `files.location.adopt`. A manager gets no question: the folder is refused in words that say a partner can confirm it, and a manager who sends a token is refused before anything is looked at. A token given for choosing the place is not taken for connecting, nor one given to another person. An empty folder, another practice's and a newer version's are refused as before, whatever is sent. `confirmOwn` is no longer accepted by either channel.
+  - Verify: `npm run gate`; `npm test -- tests/main/files tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): confirm a folder that lost its marker without choosing it twice`
+  - Documents in the same commit: `02_AppFlow.md` §12.2, `04_TRD.md` §5.8
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `78f7d25`, applied here as `33e1eec` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.16 Settings → Client folders: the section — 9283241
+  - Why: 08 §4, §5.1: Settings gains Client folders. `03_UI_Spec.md` §7.1 (OD-2 strict): a hook holds the calls, a view draws them.
+  - Files: `src/renderer/src/screens/settings/ClientFoldersSection.tsx` (new), `src/renderer/src/screens/settings/useClientFoldersSection.ts` (new), `src/renderer/src/screens/settings/ClientFoldersSectionView.tsx` (new)
+  - Depends on: P11.15
+  - Acceptance: The section shows the location's state in words: none chosen, with **Choose where client folders are kept** (partners; others read "A partner chooses this"); chosen but not connected on this PC, with **Connect this PC**; can't be reached, with **Try again**; the wrong folder, with **Connect this PC**; ready, with the path and **Open the folder** (both for managers and partners), the last scan and **Scan now** (P11.28 gives it its channel; until then the button is absent). A refusal from the main process is shown in its own words beside the button. Above the buttons the section says in two sentences that files there are plain files anyone who can open the folder can read, and that identity documents stay sealed in the app (08 §5.6). The view calls nothing; the hook holds every call. *(25 Dec 2026, on building.)* Each state is a badge and a sentence with its step beneath, the same shape for all five. **Choose where client folders are kept…** and **Connect this PC…** end in an ellipsis, as the app's other buttons that open a window do, and are `WriteButton`s. A refusal stands under the step as an alert until the next try, with no toast beside it. The question about a folder (P11.14b, P11.15b) is the app's own question dialog, with the main process's words as its body. For someone who may not take a step, a sentence in the button's place says who does. The last scan is its own block, shown to managers and partners once the place is ready.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the Client folders settings section`
+  - Documents in the same commit: `02_AppFlow.md` §12.2, `03_UI_Spec.md` §7.6
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `4a8df94`, applied here as `9283241` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.16a List the section behind the switch, and test it — cf28938
+  - Why: The settings registry is a shared file (`DOMAINS.md`). The section must not appear while the switch is off. Split from P11.16 under plan rule 2.
+  - Files: `src/renderer/src/screens/settings/sections.ts`, `tests/renderer/files/client-folders-section.test.tsx` (new), `tests/renderer/files/kit.tsx` (new: the files domain's stand-in bridge and render, as each domain's renderer tests keep one)
+  - Depends on: P11.16, P11.8c
+  - Acceptance: `sectionsFor(switches)` gives today's thirteen sections with the switch off and adds `clientFolders` ("Client folders", "Where client files are kept, and the scan"; staff) after `backups` with it on; `SETTINGS_SECTIONS` is `sectionsFor(currentSwitches())` (P11.8c), so today's list is unchanged while the switch is off. The test draws the section in each state against a stand-in API, and checks that a member of staff sees no path and no **Choose** button. `tests/renderer/slots.test.tsx` and the smoke test are unchanged with the switch off.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files tests/renderer/slots.test.tsx`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): list the Client folders section behind the switch`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `c28bbba`, applied here as `cf28938` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.16b Write the two steps' words once — fea983e
+  - Why: Found by the *Full check* before the merge (its first run, on `40f6f4e`): `tests/shared/duplicate-messages.test.ts` counted 32 sentences written out in both `src/main` and the screens, against its limit of 30. The two new ones were the steps' words, in the main process's refusal ("Only a partner can choose where client folders are kept.") and in the section's read-only note. That test reads the source from the disk, so no commit's related tests ran it.
+  - Files: `src/shared/domain/files.ts`, `src/main/ipc/files.ts`, `src/renderer/src/screens/settings/ClientFoldersSectionView.tsx`
+  - Depends on: P11.16a
+  - Acceptance: `FILE_LOCATION_STEPS` in `src/shared/domain/files.ts` holds the two steps' words, and the handlers' `requireRole()` calls and the view's `ReadOnlyNote` take them from it. The refusals and the note read as before. `tests/shared/duplicate-messages.test.ts` is back at 30.
+  - Verify: `npm run gate`; `npm test -- tests/shared tests/main/files tests/renderer/files`
+  - Branch: `feat/client-folders`
+  - Commit: `fix(files): write the two steps' words once`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `abc0ec8`, applied here as `fea983e` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.17 Record a folder for each client — aa3eedb
+  - Why: 08 §5.1: each client has one folder. The record is made in the database first, inside the change that makes the client, so that a failure on the disk never undoes a new client.
+  - Files: `src/main/files/folders.ts` (new), `tests/main/files/folders.test.ts` (new), `src/main/files/names.ts` (it exports `foldName()`, how two folder names are compared)
+  - Depends on: P11.11, P11.9a
+  - Acceptance: `ensureFolderRow(db, clientId, actor, now)` gives the client's `file_folders` row, making it with `clientFolderName()` if there is none; two clients whose names would give the same folder name (compared without case) get distinct names, the later with its code repeated. `ensureFolderRows(db)` does so for every client that has none, whatever its status. The row is made with `made_at` null: nothing touches the disk here. A client's later change of name doesn't rename its folder. Tests use made-up clients. *(26 Dec 2026, on building)* Names are compared whole, composed and without case (`foldName()`): the table's own index folds A to Z only, so two accented names that differ by case would have passed it. After the code said again ('AB_1 Smith (AB_1)') comes a count ('AB_1 Smith (AB_1 2)'); the name is shortened to keep the end, and a code longer than a person can type gets a count alone, so a name is always found. `folderOfClient(db, clientId)` reads the row. Each record made is audited on its client's history as `files.folder.record`, with the folder's name and never a path, as the deadlines made for a new client are; `ensureFolderRows(db, who, now)` does it as the app unless a person set it going.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/folders.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): record a folder for each client`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `b0dc278`, applied here as `aa3eedb` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.17a Read every code a folder's name could be, and share how the place is reached — 9e6f302
+  - Why: P11.18 goes through the place's top level and must not guess. Two clients' codes can stand the same at the start of a folder's name ('AB/1' and 'AB_1' both stand as 'AB_1'), and `codeOfFolder()` gave the first of them without saying there was another. Read one name at a time it also makes a pass over every code, which a practice's first scan would pay once for each folder it already has. P11.18 also needs the time limit and the system's own names that `location.ts` keeps to itself. Plan rule 2: with P11.18's own two files these would be a fourth and a fifth.
+  - Files: `src/main/files/names.ts`, `tests/main/files/names.test.ts`, `src/main/files/location.ts`
+  - Depends on: P11.17
+  - Acceptance: `folderCodeReader(codes)` is built once and reads any number of names: for a name it gives every code that fits at the longest length, one for an ordinary folder, more where two clients' codes stand the same in a name, none when no code fits. `codeOfFolder()` is the first of them, as before, so its tests pass unchanged. `ENQUIRIES_FOLDER` names the folder block 11C keeps at the top level. `location.ts` exports `within()` (the time limit on a share that doesn't answer), `codeOf()` and `isSystemName()` (what the operating system keeps in a folder or at a drive's root); what it does is unchanged, and its tests pass unchanged.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/names.test.ts tests/main/files/location.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): read every code a folder's name could be`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `d2b1acc`, applied here as `9e6f302` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.18 Make the folders on the disk, and adopt ones already there — fa8025c
+  - Why: 08 §5.1: a new folder starts with its sub-folders; the app recognises a folder by the code at the start of its name, so a renamed folder is still found. 08 §5.2: the app never moves or rewrites what a person put there.
+  - Files: `src/main/files/folders.ts`, `tests/main/files/make-folders.test.ts` (new), `tests/main/files/make-folders-refused.test.ts` (new)
+  - Depends on: P11.17a
+  - Acceptance: `makeFolders(db, root, now)` goes through the folders at the location's top level once. A folder whose name starts with a client's code is that client's: its row takes the name found, and `made_at` and `seen_at` are set. For a row still without a folder it makes the folder and its sub-folders (`SUB_FOLDERS`), then sets `made_at`. A row whose folder was made and is gone gets `missing_since` and is not made again by itself; `remakeFolder()` makes it again when a person asks. A top-level folder that matches no client is left alone and counted as not recognised, and `Enquiries` is left for block 11C. Nothing is ever renamed, moved or deleted. A failure on one folder is recorded and the rest carry on. *(26 Dec 2026, on building)* (1) The pass is asynchronous, makes a record first for any client without one, and never throws for what the disk does. It answers `{ reached: false }` and writes nothing when the top level can't be read or the practice's marker isn't in that same listing: an empty folder left where a drive was must not make every client's folder look gone. (2) The app doesn't guess. A folder under the record's own name is the client's before any code is read. Where more than one folder starts with one client's code and none has the record's name, none is taken and no third is made (`two_folders`); a folder whose code two clients' codes stand as (P11.17a) is nobody's. A link or a junction is never a folder, and a file or a link that has the name a folder would have is `in_the_way`. (3) A folder already there is given no sub-folders, and the record takes its name as that disk spells it; a name stored with its marks apart is not a new name. (4) What a pass finds (there, missing, back) is the record's state and is not audited (OD-147). A record that takes another name is audited on its client's history (`files.folder.adopt`, `files.folder.follow`), and one line records the folders a pass made or took (`files.folders.make`). The log gets counts and the system's codes only. (5) Records are written every hundred folders; the pass stops when the place stops answering or refuses ten folders one after another, and marks nothing missing for it. (6) `remakeFolder()` is P11.18a: this task's tests took two files (the size ratchet), which made its own a fourth.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/make-folders.test.ts tests/main/files/make-folders-refused.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): make client folders on the disk and adopt existing ones`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `3f74cd7`, applied here as `fa8025c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.18a Make a client's folder when a person asks — 0b45f01
+  - Why: P11.18: a folder that was made and has gone is not made again by a pass, and a folder a pass couldn't make waits an hour for the next; `remakeFolder()` makes it when a person asks (`files.makeFolder`, P11.38a). Split off P11.18 under rule 2: that task's tests took two files, and this one's are a fourth.
+  - Files: `src/main/files/folders.ts`, `tests/main/files/remake-folder.test.ts` (new)
+  - Depends on: P11.18
+  - Acceptance: `remakeFolder(db, root, clientId, actor, now)` reads the place's top level as a pass does and takes the same care. It makes the client's record if there is none. A folder that is there after all, under the record's name or as the one folder with the client's code, is taken and nothing is made. Otherwise the folder is made under the record's name with its sub-folders, whether it had gone or was never made. Each change it makes is audited as the person's act on the client's history: the record made (`files.folder.record`), the folder made, for the first time or again (`files.folder.make`), or the folder taken (`files.folder.adopt`, `files.folder.follow`, or `files.folder.find` for one found again under its own name). A record that needs no change is not written: a write with no audit entry is what the registry reports, and P11.38a's channel is audited. It is refused in words, and makes nothing, when the place can't be reached, when more than one folder starts with the client's code, when a file or a link has the name, and when the disk refuses; a client that isn't there is `not_found`. No channel calls it yet.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/remake-folder.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): make a client's folder when a person asks`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `6512010`, applied here as `0b45f01` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.18b Keep a folder's name within what a disk can hold — fe18a9a
+  - Why: Found on building P11.18. `clientFolderName()` keeps a name to 120 characters (P11.11), but a disk counts a name its own way: 255 bytes of UTF-8 on APFS, ext4 and most NAS shares, 255 UTF-16 units on NTFS, exFAT and HFS+. A long name in a script that takes three bytes a character passes 255 bytes well inside 120 characters. The build machine's disk refused a 120-character name in Bengali (322 bytes) and one in Chinese (346), so the client would have had no folder.
+  - Files: `src/main/files/names.ts`, `tests/main/files/names.test.ts`, `src/main/files/folders.ts`
+  - Depends on: P11.18a
+  - Acceptance: A client folder's name is at most 120 characters, at most 240 bytes as UTF-8, and at most 255 UTF-16 units with its marks stored apart, as HFS+ stores them. It is cut between whole characters as a person reads them (a letter with its marks, an emoji made of several parts) and never ends in a space or a dot. A name in Latin script comes out as before, so the existing tests pass unchanged. `folderNameWithEnd(start, end)` joins a name and its end within the same limits, the start giving way, and `folders.ts` uses it for a name that says its code again or counts. Tests: long made-up names in Bengali, Arabic, Chinese, Vietnamese and emoji, each made as a real folder on the build machine's disk.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/names.test.ts tests/main/files/folders.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `fix(files): keep a folder's name within what a disk can hold`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7d4b91a`, applied here as `fe18a9a` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.19 Give a new client its folder record, and keep clients and people that files point at — c6156e9
+  - Why: `src/main/records/clients/hooks.ts`: a domain that keeps something in step with a client listens for its changes, inside the change's transaction. `05_Schema.md` §4.3 rule 10: a key to `clients` or `users` without CASCADE needs its check, so that the refusal names the records in words.
+  - Files: `src/main/ipc/files.ts`, `tests/main/files/wiring.test.ts` (new), `src/main/files/folders.ts` (the two counts, so the handlers file holds no query of its own)
+  - Depends on: P11.18
+  - Acceptance: `registerFilesHandlers()` registers, with the switch on or off, a client delete check, `files.clientFiles` ("3 files in its client folder"), which counts the `client_files` rows of the client's folder, present, missing or sealed, and a person link check, `files.addedBy`, for `client_files.added_by`: both only count rows, and the refusal is in words whichever way a copy is switched. *(25 Dec 2026, on building P11.9)* A client whose folder holds no file's record is still deleted, and its folder's record goes with it (`file_folders.client_id` is CASCADE; the audit entry counts it among the records removed); the folder on the disk is left alone. With the switch on it also registers a client change listener, `files.folders`, that calls `ensureFolderRow()` for a client just created; with the switch off a new client gets no row. Tests cover both settings through the registry, and the delete of a client with an empty folder, with a present file and with only a missing file's record. *(26 Dec 2026, on building)* The listener is registered when the handlers are, as a job will be (P11.26): a copy's switch doesn't change while it runs. The person check reads "2 client files they added". A sealed file's stored document is named by `comms.documents` as well.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/wiring.test.ts tests/main/clients`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): give a new client its folder record`
+  - Documents in the same commit: `05_Schema.md` §7.4 and §7.5
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `6c1b9b3`, applied here as `c6156e9` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.19a Say what will be made when a folder that already has contents is chosen — 019060f
+  - Why: OD-159 (b), the owner on 26 Dec 2026: a pass makes a folder for every client it can't match by its code, also in a place that already holds folders. The question asked before such a folder is taken (P11.14b) says only that nothing in it is moved or changed. A practice whose own folders don't start with its clients' codes would then find a new folder beside each of them after the first scan, having been told nothing would change.
+  - Files: `src/main/ipc/files.ts`, `tests/main/files/choose-location.test.ts`, `tests/main/files/connect-location.test.ts`
+  - Depends on: P11.19
+  - Acceptance: The question asked when a partner chooses a folder that already has contents says, in the words the section already uses, that a folder whose name starts with a client's code becomes that client's, that every other client gets a new one, and that nothing already there is moved, renamed or deleted. It still tells a person whose folder holds anything else to choose an empty one. The question asked when a partner confirms a folder whose marker is lost says that a client with no folder there gets a new one, and the same about what is already there. The token, the roles and the refusals are unchanged. `02_AppFlow.md` §12.2 says what the questions say; `03_UI_Spec.md` §7.6 doesn't describe them and is unchanged.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/choose-location.test.ts tests/main/files/connect-location.test.ts tests/renderer/files`; `npm run smoke` with `AETERNA_CLIENT_FOLDERS=1`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): say what will be made when a folder with contents is chosen`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `3d06b14`, applied here as `019060f` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.20 Read a file's operating-system ID — bd3db56
+  - Why: 08 §5.2: a file renamed or moved outside the app keeps its record and its tags, found again by its file ID and, failing that, by its fingerprint.
+  - Files: `src/main/files/file-id.ts` (new), `tests/main/files/file-id.test.ts` (new)
+  - Depends on: P11.9b
+  - Acceptance: `fileIdOf(stats)` gives "`<device>:<file number>`" from `fs.stat` read with `bigint: true`, or null when the system gives no file number (0), as some shares do. The same file gives the same ID after a rename and after a move within its volume; a copy gives another. Tested on the build machine's own file system; what NTFS, APFS and a share give is A26's check on real PCs (`RELEASING.md` §3c).
+  - Verify: `npm run gate`; `npm test -- tests/main/files/file-id.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): read a file's operating-system ID`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `ed828fa`, applied here as `bd3db56` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.21 Walk a client folder without leaving it — 7699d1c
+  - Why: 08 §5.2; `04_TRD.md` §9.19 (target): the scan reads only what lies inside the location, never follows a link out of it, and passes over files that are not documents.
+  - Files: `src/main/files/walk.ts` (new), `tests/main/files/walk.test.ts` (new)
+  - Depends on: P11.20
+  - Acceptance: `walkFolder(dir)` yields each regular file under `dir`, asynchronously, with its path relative to `dir` (`/` between parts), size, modified time and file ID. It follows no symbolic link, junction or shortcut, and yields none. It passes over names starting with a dot or with `~$`, `Thumbs.db`, `desktop.ini`, files ending `.partial`, `.tmp` or `.crdownload`, and the marker file. It stops going deeper after 12 levels and counts what it left out. A folder that can't be read is reported and the walk carries on. Paths are normalised to NFC, so a name typed on a Mac and on Windows compares equal. *(26 Dec 2026, on building)* (1) A link is told by `lstat`, never by the folder's listing: a Windows listing calls every reparse point a link, and a file a server has deduplicated is one. A Windows shortcut (`.lnk`) is passed over and counted with the links; a Mac alias can't be told from a file without reading it and is given as the file it is (P11.37 never opens one). (2) Files ending `.part` and `.download` are passed over with the three named, and a folder is passed over by the same names as a file. (3) Each file comes with `relPath` (NFC) and `diskPath`, the same place as this disk spells it. Of two names in one folder that are the same in NFC one is given, and a name holding a backslash is left out (`05_Schema.md` §6.7.5); both are counted (`notIndexable`). (4) A read that fails, with any code, `ENOENT` among them, puts the place in `unread` and is never a file gone: a drive pulled out half way gives exactly that for every name. The walk stops after ten failed reads in a row, at 1,000 unread places, or at 250,000 files (`stopped`), and `walkFolder()`'s return value, which `filesUnder()` hands on, is the report. (5) A modified time no instant can hold is given as null (§6.7.5).
+  - Verify: `npm run gate`; `npm test -- tests/main/files/walk.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): walk a client folder`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5fc81eb`, applied here as `7699d1c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.22 Read and write the index's rows — 2f9e523
+  - Why: 08 §5.2. One module writes `client_files`, so that every rule about a file's record is in one place, as `documents.ts` is for stored documents.
+  - Files: `src/main/files/index-store.ts` (new), `tests/main/files/index-store.test.ts` (new)
+  - Depends on: P11.9b, P11.17
+  - Acceptance: Typed by the generated row types, never a hand-written row interface (`tests/main/row-types-ratchet.test.ts` stays at its count): `presentIn(folderId)`, `missingRows()`, `byFileId(id)`, `insertFound()`, `markSeen()`, `markChanged()` (new size and time, fingerprint cleared), `markMoved()` (new folder, path and name), `markMissing()` (with `missing_since`), `markBack()`, `setFingerprint()`. Each write sets `updated_at`; none deletes a row. A present row can't take a path another present row of its folder holds (the unique index), and the refusal is a plain error the scan records. *(26 Dec 2026, on building)* (1) The functions are those of `fileIndex(db, by)`, which prepares its statements once; `by` is who a change is by, and nobody for a scan. (2) Each write answers whether a row took it, and writes only to a record in the state it is for: a missing file is not seen, changed, moved or read, a present one is not back, and a sealed record takes nothing. (3) `insertFound()` takes the fingerprint, null for a file too large to read. `markChanged()`, `markMoved()` and `markBack()` take what the look at the file gave (size, time, ID), and `markSeen()` the ID; where a read gave no ID the one on record stays. A sighting and a fingerprint leave `updated_by` as it was. (4) The refusal is `IndexRefusal`, `place_taken` or `not_indexable`, with words that name no file; anything else the database refuses passes through as it is. (5) Nothing here is audited (OD-147).
+  - Verify: `npm run gate`; `npm test -- tests/main/files/index-store.test.ts tests/main/row-types-ratchet.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): read and write the index's rows`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `68e620c`, applied here as `2f9e523` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.23 Match what a scan finds to the index — 4e61577
+  - Why: 08 §5.2: a renamed or moved file keeps its record; a deleted one is shown as missing; nothing is erased.
+  - Files: `src/main/files/match.ts` (new), `tests/main/files/match.test.ts` (new)
+  - Depends on: P11.22, P11.21
+  - Acceptance: `matchFound(rows, found)` is a pure function over the index's rows and the files a walk found, across every folder at once, and gives what to write. In order: a file at a present row's own place with the same size and time is *seen*; with another size or time, *changed*; a file at a place the index doesn't know whose file ID is that of a row not found at its own place is that row, *moved*; failing that, a file whose fingerprint and size are those of a row that is missing or not found is that row, *moved* or *back*; otherwise *new*. A present row matched to nothing is *missing*. A sealed row is never matched or changed. Two rows are never matched to one file, nor two files to one row; when a file ID and a fingerprint point at different rows, the file ID wins. Tests cover a rename, a move between sub-folders, a move between two clients' folders, a delete, a file put back, a copy (a new row), and an edit in place. *(26 Dec 2026, from P11.21)* `found` carries, for each folder walked, the walk's files and what it could not look at: a row at or under an unread place, and every row of a folder whose walk stopped, is left as it is, neither seen nor missing. *(26 Dec 2026, on building)* (1) `matchFound(rows, found, options)` answers `seen`, `changed`, `moved`, `back`, `added`, `toRead`, `missing` and `held`. The scan calls it twice: `toRead` is the new files whose fingerprints it needs, and a present row not found that such a file could be (the same size) is `held`, not missing, until the file has been read. (2) **An ID is taken only with the row's size and time.** Some file systems give a deleted file's number to the next new file (ext4, behind many NAS shares), so an ID alone would hand a deleted file's record and tags to an unrelated file. A file renamed and edited between two scans is therefore one file missing and one new, on every disk; this changes the row's "the file ID wins" only in that the ID must come with the size and time. (3) The ID is asked of every file that is not seen, the one at a changed row's place among them, so a file renamed aside with another saved under its name, two files that swapped names and a file renamed over a deleted one each keep their own records; a row whose place holds another row's file is then not found. (4) A missing row's file found at its own place with its size and time is back without a read. (5) A fingerprint takes only a row known not to be at its place (not found in a walk that read its place, or missing), so a copy is always a new file. Among several rows it prefers one just not found, then one in the file's folder, then one with the file's name, then the last to go missing, then the oldest. (6) A row the scan could not look at is never missing; it can still be taken by ID, size and time, which say the file itself is now elsewhere. (7) A file over 200 MB is added without a fingerprint and never asked for. (8) For the scan (P11.24): `missing` is written before `moved` and `back`, since a place is held once among present rows, and a swap of two names needs one of the two parked first.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/match.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): match what a scan finds to the index`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `6aa740d`, applied here as `4e61577` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.24 Scan the location and record the run — fae912c
+  - Why: 08 §5.2: a full scan runs when the app opens and every hour. The scan reads files, so it must give way: everything in the main process shares one thread (`04_TRD.md` GAP-TRD-10).
+  - Files: `src/main/files/scan.ts` (new), `tests/main/files/scan.test.ts` (new), `tests/main/files/scan-gone.test.ts` (new)
+  - Depends on: P11.23, P11.18, P11.12
+  - Acceptance: `scanLocation(db, root, { cause, budgetMs, startedBy }, now)` makes and adopts the folders (P11.18), walks each client's folder, matches (P11.23) and writes the result in one transaction per folder, then records the run in `file_scans` with its counts and keeps the newest 200 runs. Fingerprints are read with `hashFile()` (`src/main/backup/crypto.ts`), one file at a time and never on the event loop's own time. A new file is recorded only once its fingerprint is known; when the budget runs out, the files not yet read are left for the next run and the run is recorded as not complete. Nothing is scanned unless the location is `ready`: an unreachable location marks nothing missing. Two scans never run at once; a second call waits for the first. A file larger than 200 MB is recorded without a fingerprint and matched by file ID alone. *(26 Dec 2026, from P11.21)* Before a folder's rows are marked missing the marker is read again, so a walk of a drive that went away half way marks nothing missing. A file is opened for its fingerprint by `diskPath`, its place as this disk spells it. *(26 Dec 2026, on building)* (1) **The marker is read three times over:** before anything else, again whenever a walk could not read something, and again before any record is marked missing. A place that is not ready answers `{ ran: false }`, makes nothing and records no run. (2) **It keeps little in memory.** Each folder is walked in turn, and its files that are where and as the index has them are settled at once, in that folder's one transaction: a sighting is written again only once it is a day old or the record has no ID, so a scan after nothing changed writes nothing. Only what is left (new, changed, moved, not found) is kept and matched across the folders, with the rows a found file's ID names in folders that were not walked. (3) **The other writes go in an order that keeps each place free before it is taken:** missing, then moved and back in one transaction, then changed, then new, each long list in parts of 2,000 with a pause between. Names passed round in a ring are written by taking one record out of its place first. A move refused because a record not yet settled holds the place is tried again after each write. (4) New files are matched and recorded after every 50 read, so a long first scan shows as it goes. New files are read first, then changed ones, then records an earlier run left without a fingerprint. `leftOver` counts every file not read, and a run is complete only with nothing left, no problem and no move waiting. (5) A file is read by its real path, refused unless it lies inside the place, within a limit set by its size, and its fingerprint is taken only if the file has the same size and time after the read: a file that changed, went, or was swapped for a link meanwhile is left for the next run. (6) The run's `problem` is in words that name no file: the place stopped answering; how many places could not be read; a folder with more files than are indexed; client folders that could not be made or matched; records that could not be written. A fault that is not the disk's stops the scan, and the run's record says it stopped. (7) Scanning only the folders named is P11.24a, split off under rule 2. The tests are in two files, `scan.test.ts` and `scan-gone.test.ts`.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/scan.test.ts tests/main/files/scan-gone.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): scan the location and record the run`
+  - Risk: medium: the first scan of a large existing folder tree reads every file once. Guard: the budget, the not-complete record and the scan's own tests on a tree of made-up files.
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `9cbd93b`, applied here as `fae912c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.24a Scan only the folders named — 45a0061
+  - Why: 08 §5.2: between scans the app listens for changes in the folders. A change is in one client's folder or two, and walking every folder for it would read the whole place again every few seconds (P11.27). Split off P11.24 on building it, under rule 2: `folders.ts` would have been that task's fourth code file.
+  - Files: `src/main/files/scan.ts`, `src/main/files/folders.ts`, `tests/main/files/scan-only.test.ts` (new)
+  - Depends on: P11.24
+  - Acceptance: `scanLocation()` takes `only`, the names of top-level folders, and walks those client folders the app has made or adopted and has not lost, compared as folder names are (`foldName()`), and no other. No folder is made or adopted then, and a name that is no client's folder is passed over. The records of the folders not walked are left exactly as they are. A file moved in from a folder that was not walked is followed by its ID, size and time (`byFileId()`); a record is never taken from such a folder by its fingerprint, since the file may be a copy. The marker is read as for any scan, and the run is recorded with its cause.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/scan-only.test.ts tests/main/files/scan.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): scan only the folders named`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `3742060`, applied here as `45a0061` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.24b Settle the files a scan reads lot by lot, against the records still open — bc48a24
+  - Why: Found on building P11.28c, by timing a first scan in the built app and then the scan's own work with the reading stood in for: twenty thousand new files in one client's folder took 51 seconds of the scan's own work and held the main process's one thread for up to 0.4 s at a time (5,000 files: 2.2 s; 10,000: 8.8 s), because after every fifty files read P11.24's scan matched every file still unread again. `04_TRD.md` GAP-TRD-10: everything in the main process shares one thread. A practice that points the app at folders it already has (OD-159 (b)) starts with such a scan.
+  - Files: `src/main/files/match.ts`, `tests/main/files/match-read.test.ts` (new)
+  - Depends on: P11.24a
+  - Acceptance: `openRecords()` takes what `matchFound()` was given and gave, and holds what it left open: the records held for a file of their size and the missing ones nothing took back, by content, with how many files of each size are still to be read. `settleRead()` settles a lot of files now read: one with an open record's content and size is that record, moved, or back for a missing one, chosen as `matchFound()` chooses (a record just not found before one long missing, then its own folder, then its own name); any other is new; a held record is missing once the last file of its size has been read and none was it, and stays held while one is unread or could not be read. Lot by lot it comes to what matching everything again after each lot gives, shown over made-up indexes and disks from a seed. Sixty thousand files settle in lots of fifty against twenty thousand held records in a fraction of a second. What `matchFound()` answers is unchanged.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/match-read.test.ts tests/main/files/match.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): settle files read later against the records still open`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `22b4365`, applied here as `bc48a24` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.24c Keep the scan's own work in line with the number of files — fbc41b6
+  - Why: As P11.24b: the scan's loop is what matched everything again after every fifty files, and it copied a folder's list of unread files once for each file in it.
+  - Files: `src/main/files/scan.ts`, `tests/main/files/scan-many.test.ts` (new)
+  - Depends on: P11.24b
+  - Acceptance: `scanLocation()` matches what is left across the folders once, then reads the new files fifty at a time and settles each lot with `settleRead()`. What a scan finds, counts and writes is as before: the scan's other tests pass unchanged. A file that can't be read is left for the next run, and a record it could be stays held. With the reading stood in for, a first scan of twenty thousand new files in one folder takes a few seconds of the scan's own work, measured before and after, and a test holds it under a loose limit that the earlier loop missed.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/client-folders`
+  - Commit: `fix(files): keep the scan's own work in line with the number of files`
+  - Documents in the same commit: `04_TRD.md` §9.19
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f168994`, applied here as `fbc41b6` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.25 Tell open screens that files changed — bddef1e
+  - Why: 08 §5.2: the app keeps a live index. A screen showing a client's files re-reads when a scan or an action changed them.
+  - Files: `src/shared/ipc/events.ts`, `src/main/files/scan.ts`, `tests/main/files/scan-events.test.ts` (new; `scan.test.ts` is near the size ratchet's 800 lines)
+  - Depends on: P11.24a
+  - Acceptance: The event `files.changed`, `{ clientIds: number[] | null, at }`, is declared in both places of `events.ts`, in a block for the files domain. A scan emits it once at its end when it wrote anything, with the clients whose rows changed, or `null` for more than 50. `tests/contract.test.ts` passes. *(26 Dec 2026, on building)* The scan is given `emit` by whoever runs it (the job, P11.26; Scan now, P11.28) and tells nobody without it. It names the clients of every folder a record was written in, the folder a file was moved away from among them though it was not walked, in order; a folder that is no client's adds nobody. A sighting written again is not told. A fingerprint read for a record left without one is, since it changes which files are shown as holding the same content. What was written before a fault stopped the scan is still told. `MOST_CLIENTS_NAMED` is 50.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/scan-events.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): tell open screens that files changed`
+  - Documents in the same commit: `04_TRD.md` §5.5
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `dc04023`, applied here as `bddef1e` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.26 Scan at start-up and every hour — 8d09550
+  - Why: 08 §5.2. A job, as every other background check is (`src/main/jobs.ts`), so that it stops with the data and never runs in tests.
+  - Files: `src/main/ipc/files.ts`, `tests/main/files/job.test.ts` (new)
+  - Depends on: P11.25, P11.19
+  - Acceptance: With the switch on, `registerFilesHandlers()` registers the job `files.scan`: first run 45 seconds after start-up, cause `startup`, then every 60 minutes, cause `hourly`, each with a budget of 60 seconds of reading. A run does nothing, and records nothing, while the location is not `ready`. A failing run is logged without any file name or path and the job carries on. With the switch off the job is not registered. *(26 Dec 2026, on building)* The first run after each start of the jobs is the start-up scan, so a start after the data was closed and opened again scans as a start-up does. The job gives the scan `emit` and this PC's name. It logs what a run wrote as counts in one line, and nothing for a run that wrote nothing; a problem in the scan's own words; and a run that failed by the fault's code or kind alone, never its words. `scanWhenReady()` is what Scan now will call too (P11.28).
+  - Verify: `npm run gate`; `npm test -- tests/main/files/job.test.ts tests/main/jobs.test.ts tests/main/log-leak.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): scan at start-up and every hour`
+  - Documents in the same commit: `04_TRD.md` §6.3, `02_AppFlow.md` §3.4
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `0bc0fb5`, applied here as `8d09550` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.27 Listen for changes between scans — 2c5a23f
+  - Why: 08 §5.2: between scans the app listens for changes in the folders; on a network share, where change notices are unreliable, the hourly scan and Scan now cover the gap. 08 §5.2: watching uses what Node already provides, so the index adds no package.
+  - Files: `src/main/files/watch.ts` (new), `src/main/ipc/files.ts`, `tests/main/files/watch.test.ts` (new)
+  - Depends on: P11.26
+  - Acceptance: `watchLocation(root, onChange)` uses `fs.watch` with `recursive`, and calls back with the top-level folder a change was in, once it has been quiet for two seconds, at most once every ten seconds for a folder. The job `files.watch` starts it when the location is `ready` and is on a local disk, and scans only the folders that changed (cause `change`, a budget of 20 seconds). On a network root (`dataRootKind`'s probe) it isn't started. An error from the watcher stops it and logs once; the hourly scan carries on. It stops with the jobs. With the switch off the job is not registered. *(26 Dec 2026, from P11.21)* A change to a name the walk passes over (`isPassedOver`) is not a change: a program's lock file or a half-written download starts no scan. *(26 Dec 2026, on building)* (1) `onChange` is given every top-level folder that changed since it was last called, so a file moved between two clients' folders is one scan of both (P11.24a) and is simply moved. (2) Changes that never pause are told after a minute all the same (`MOST_WAIT_MS`). A folder told less than ten seconds ago waits for the rest of them and keeps no other folder waiting. (3) The job looks a minute after each start and then every five minutes whether it should be listening. While it listens it asks only this PC's own file, never the place, so it keeps no drive awake; it stops when this PC no longer remembers the place. (4) After a failure it stops, logs once by the fault's code, and looks again at its next time; a second failure is not logged again. (5) A scan after a change holds the database as a job's run does and asks `mayRun` first; a change that comes during a scan is taken by the scan that follows. A scan that fails is logged by the fault's code alone. (6) Linux's recursive watch neither throws nor fails for a folder that is not there, so the job is given the system's watch and what tells a local disk from a share through `setWatchHost()` for its tests.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/watch.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): listen for changes between scans`
+  - Documents in the same commit: `04_TRD.md` §6.3
+  - Risk: medium: what `fs.watch` reports differs by platform. Guard: the hourly scan never depends on it, and A26 checks it on real PCs.
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `a884c2b`, applied here as `2c5a23f` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.28 Scan now: `files.scanNow` — ca157ac
+  - Why: 08 §5.2: a Scan now button covers a share's unreliable notices.
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access-matrix.test.ts`
+  - Depends on: P11.26
+  - Acceptance: `files.scanNow` (write, staff, not audited, allowed while read-only: it records what the disk holds and changes no client record) runs `scanLocation()` with cause `manual` and a budget of ten minutes, and answers the run's counts and whether it was complete. It is refused with the state's own words while the location is not `ready`. `fileLocation.get` now answers the last run. *No client data*: the answer holds counts only. `unavailable` while the switch is off. *(26 Dec 2026, on building)* The answer is the run as its record holds it (`FileScanSummary`, the shape `fileLocation.get` gives as the last scan, which it has answered since P11.14). The hourly job, the listening job and this channel start a scan through one function, `scanWhenReady()`, which now says where the place stands when it is not ready; the refusal (`conflict`) has words for each of the four states, with what to do and never the path. A scan already running is waited for. A scan that stops on a fault answers `internal` in the app's own words and logs the fault's code alone, since the registry's own line for an unexpected error holds its words, which can hold a path. A write stays open while read-only only through `01_PRD.md` §6.3's table, P1.55's pinned list in `tests/main/licence/handlers.test.ts` and the `licence.ts` header, changed together (OD-6 (b)); this task's three code files are the contract, the handler and the access matrix, so it declares the channel without the flag and the channel is refused `read_only` for the length of one commit. P11.28a flags and pins it with its behaviour tests, as P8.14a did for HMRC's Disconnect, and P11.28b names it in the header. The button that calls it is P11.28c: P11.16 and `02_AppFlow.md` §12.2 leave the button to this task, and no task held the section's files.
+  - Verify: `npm run gate`; `npm test -- tests/main/access-matrix.test.ts tests/main/malformed-input.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add Scan now`
+  - Documents in the same commit: `02_AppFlow.md` §12.2
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `bfd4a10`, applied here as `ca157ac` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.28a Test Scan now and keep it open while read-only — 0e20f4b
+  - Why: P11.28's acceptance (allowed while read-only: a scan records what the disk holds and changes no client's record); `01_PRD.md` §6.3 (*Pinned (P1.55)*: a flag added changes the table, the pinned list and the `licence.ts` header in the same task), OD-6 (b). And the handler has rules that a wrong edit would break without a sign: who may ask, what is refused and in which words, what the log holds, how long it reads. Split off P11.28 on building it, under rule 2, as P8.14a was from P8.14: the flag's pinned list and the test file would have been that task's fourth and fifth code files.
+  - Files: `tests/main/files/scan-now.test.ts` (new), `src/shared/contracts/files.ts` (the flag), `tests/main/licence/handlers.test.ts`; `docs/01_PRD.md` §6.3 — the document edit is not a code file
+  - Depends on: P11.28, P1.55
+  - Acceptance: `files.scanNow` is flagged `allowWhenReadOnly`, added to P1.55's pinned list in a row of its own and listed in `01_PRD.md` §6.3's table, which also says that the scan's two jobs run while read-only; every other write of the files domain stays refused. Through the registry, on a real database and made-up files in a scratch place: a member of staff, a manager and a partner each scan, and each run records the cause `manual` and who asked; the answer is the run's counts and names no client, no file and no path; the scan reads for ten minutes, shown with a stood-in clock; `files.changed` is sent, and `fileLocation.get` then gives the same run as the last scan; the log holds counts only; nothing is audited for what a scan finds; it is allowed while the app is read-only, where another write of the domain is refused; it is refused to someone signed out; in each of the four states that are not `ready` it is refused in that state's words, with no run recorded, no folder made and nothing marked missing; when the place goes between the look at it and the scan, the refusal is the out-of-reach one; with the switch off it answers `unavailable` and looks at nothing; a fault is answered in the app's words with only its code in the log. The firm's guides (`docs/ADMIN-GUIDE.md` §5, `tools/licence-generator/README.md`) say nothing of client folders until the switch is on: P11.67 adds the scan to their lists.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/scan-now.test.ts tests/main/licence/handlers.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): keep Scan now open while read-only, and test it`
+  - Documents in the same commit: `01_PRD.md` §6.3; `02_AppFlow.md` §12.2; `04_TRD.md` §9.19
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `9a010a3`, applied here as `0e20f4b` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.28b Name the scan in the `licence.ts` header's read-only list — b3553ec
+  - Why: `01_PRD.md` §6.3 (*Pinned (P1.55)*: a flag added changes the table, the pinned list and the `licence.ts` header in the same task), OD-6 (b). Split from P11.28a, whose three code files are the handler's tests, the flag and the pinned list (as P8.14b was from P8.14a).
+  - Files: `src/shared/contracts/licence.ts` (the header comment only)
+  - Depends on: P11.28a
+  - Acceptance: the header's list of what stays open while read-only names scanning the client folders (`files.scanNow`), as `01_PRD.md` §6.3 says after P11.28a; no code changes.
+  - Verify: `npm run gate`
+  - Branch: `feat/client-folders`
+  - Commit: `docs(licence): name the scan in the header's read-only list`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f3ece00`, applied here as `b3553ec` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.28ba Point the Semgrep test at the licence file's re-export line again — 2ecceac
+  - Why: Found by the *Full check* before the merge (its first run, on `1e8b796`): `tests/tools/semgrep.test.ts` (P1.16o) pins, for the eight contract files Semgrep parses in part, the line that re-exports types, and reads it from the file itself. P11.28b's five lines in the header of `src/shared/contracts/licence.ts` moved that line from 60 to 65, so the test read a comment where it expected the re-export. That test reads the source from the disk, so it was not among the commit's related tests (190 files ran).
+  - Files: `tests/tools/semgrep.test.ts`
+  - Depends on: P11.28b
+  - Acceptance: the test names line 65 of `src/shared/contracts/licence.ts`, which is its `export type *` line; the other seven files' lines are as they were, each still its re-export. `npm run semgrep` passed on `1e8b796` as it was: the scan reads the file itself and was never wrong.
+  - Verify: `npm run gate`; `npm test -- tests/tools`
+  - Branch: `feat/client-folders`
+  - Commit: `test(tools): point the Semgrep test at the licence file's re-export line`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `0a9cdbc`, applied here as `2ecceac` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.28c The Scan now button in Settings → Client folders — ff99e44
+  - Why: `02_AppFlow.md` §12.2 and P11.16 give the `ready` state a **Scan now** button once P11.28 gives it its channel, 08 §5.2 names the button as what covers a share's unreliable notices, and P11.66's flow presses it; no task held the section's files. `HANDOVER.md` (pass 372's notes) asks that the section read the place again on `files.changed` and that *The last scan* be looked at with figures.
+  - Files: `src/renderer/src/screens/settings/useClientFoldersSection.ts`, `src/renderer/src/screens/settings/ClientFoldersSectionView.tsx`, `tests/renderer/files/client-folders-section.test.tsx`
+  - Depends on: P11.28a
+  - Acceptance: With the place ready on this PC, everyone signed in sees **Scan now**, first in the state's row of steps; it is a plain button, not a `WriteButton`, since the scan stays open while the app is read-only. While a scan this window asked for runs, the button is busy and a line under the row says the folders are being looked through and that work can go on; a person who leaves the section and comes back still sees it busy. When it ends, a toast says so with the counts that aren't nought (added, changed, moved, missing, found again), says when files are left to read, or gives the scan's own sentence when it ended with a problem, and the place is read again so *The last scan* shows the run to managers and partners. A refusal is shown under the row in the main process's words until the next try, with no toast. The section reads the place again whenever `files.changed` arrives. The view calls nothing; the hook holds the call, the busy state and the toast's words. Staff still see no path and no *The last scan*.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files/client-folders-section.test.tsx`; `npm run smoke`; the section looked at in the built app with the switch on, ready, with a last scan
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the Scan now button to Settings → Client folders`
+  - Documents in the same commit: `02_AppFlow.md` §12.2; `03_UI_Spec.md` §7.6
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `969b53d`, applied here as `ff99e44` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.29 Write the tag tables' migration, 1302, and the tag value lists — 36c050f
+  - Why: OD-147; 08 §5.3: tags live in the database; a tag has a name, a colour and an optional parent; a file can carry any number; the category, the tax year and the source are offered ready-made. *(27 Dec 2026)* Re-cut on building, as P11.9 was. The row filed by P11.6 listed the migration at once and described it afterwards, but a table that is in the schema and not in the dictionary, or whose CHECK list has no shared counterpart, fails tests the pre-commit hook runs, and `tests/main/files/tables.test.ts` counted the tables the whole range makes. So this task writes the migration and the lists without applying them and makes that test count what 1301 makes; P11.29a gives the Data explorer the link a tag on a file needs; P11.29b applies and describes the tables in one task; P11.29c tests what they hold. `tests/main/migrate.test.ts`, which the filed row named, is held at its length (`tests/repo/size-ratchet.test.ts`) and needs no change.
+  - Files: `src/main/db/migrations/1300_files/1302_file_tags.ts` (new), `src/shared/domain/files.ts`, `tests/main/files/tables.test.ts`
+  - Depends on: P11.9b
+  - Acceptance: `{ id: '1302_file_tags', up(db) }` creates `file_tags` and `client_file_tags` as `05_Schema.md` §6.7.7 and §6.7.8 give them: STRICT, each value list written out in the migration, every foreign key with an index led by it, and each table's own pair of instant triggers (`instantTriggers()`, OD-9). A tag's name is 1 to 60 characters with no space at either end, and is held once under its parent whatever the case of its letters; a tag is never its own parent. Each ready-made kind has one tag with no parent (`file_tags_ready_made`, added on building: the code finds `Tax year` by its kind, never by its name). A link goes with its file's record and with its tag (CASCADE); a tag with tags under it can't be deleted (no CASCADE on `parent_id`). The migration seeds the ready-made tags, written out: `Category`, `Tax year` and `Source`; under `Category` the ten sub-folder names of P11.11 without `Incoming`; under `Source`, `Email`, `WhatsApp` and `Scan`. The folder's `index.ts` does not list the migration yet, so the schema is unchanged. `src/shared/domain/files.ts` exports `FILE_TAG_KINDS` (`custom`, `category`, `tax_year`, `source`) and `FILE_TAG_COLOURS` (`neutral`, `accent`, `success`, `warning`, `danger`, `info`) with their types and labels. `tables.test.ts` holds that the range starts with 1301 and counts the tables 1301 makes, so a later migration of the range doesn't fail it.
+  - Verify: `npm run typecheck`, `npm run lint`; `npm test -- tests/main/files/tables.test.ts`; the migration is applied in P11.29b and tested in P11.29c
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): write the tag tables' migration and the tag value lists`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `2fada08`, applied here as `36c050f` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.29a Let a table belong to a client through two others in the data dictionary — eba8857
+  - Why: `05_Schema.md` §6.7.8: a tag on a file belongs to the file's client, and a file's record names its folder, not its client (`client_file_tags.file_id` → `client_files.folder_id` → `file_folders.client_id`). The dictionary's `via` link takes one step (`ClientLink`, `src/shared/contracts/import-dictionary.ts`), so the Data explorer could not keep a member of staff to their own clients' rows of such a table. *(27 Dec 2026)* Filed on building P11.29; what was filed under this number, describing the tables, is P11.29b's now.
+  - Files: `src/shared/contracts/import-dictionary.ts`, `src/main/import/explorer.ts`, `tests/main/import/explorer.test.ts`
+  - Depends on: P11.29
+  - Acceptance: A `via` link takes an optional `through` (`table`, `key`, `clientColumn`): the parent's `clientColumn` then names the row of `through.table` that holds the client's id. `clientScope()` follows it, for one client and for a member of staff's clients; a link without `through` reads exactly as before. The dictionary's test holds that a `through` names columns that exist. No described table uses the link until P11.29b, so the explorer's test shows it on a made-up table of links to files, a temporary table in the test's own database: a partner sees every row, a member of staff only the rows of files in their own clients' folders, one client's rows are that client's, and a row whose file is in no client's folder is seen by nobody who is limited to their clients.
+  - Verify: `npm run gate`; `npm test -- tests/main/import/explorer.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(import): let a table belong to a client through two others`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8a6685e`, applied here as `eba8857` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.29b Apply migration 1302: list it, describe the tag tables and tie their lists to the CHECKs — 1a0bc89
+  - Why: `CLAUDE.md` (*Schema changes only through migrations*): a schema change is described in `05_Schema.md` and the import dictionary in the same task. `05_Schema.md` §4.3 rules 9, 11 and 12; `tests/main/schema-enums.test.ts` (P1.27, GAP-SC-02) fails for a CHECK list with no counterpart. A tag's colour is one of the design system's six tones, so every tag is readable in all eight palettes, Day and Night (`03_UI_Spec.md` §2.7; `tones.ts`). *(27 Dec 2026)* Re-cut on building P11.29: this is what was filed as P11.29a and P11.29b, with the listing that applies the migration.
+  - Files: `src/main/db/migrations/1300_files/index.ts`, `src/shared/contracts/import-dictionary.ts`, `tests/main/schema-enums.test.ts`; `src/main/db/schema.generated.ts` (regenerated); `docs/05_Schema.md`, which is not a code file
+  - Depends on: P11.29a
+  - Acceptance: The folder's `index.ts` lists `1302_file_tags`, so it applies: this is the task that changes the schema. The dictionary describes `file_tags` (everyone; the practice's own list, no client) and `client_file_tags` (belongs to a client through its file and the file's folder; staff see their own clients' rows) under *Communications and documents*, adding no line over 250 characters. `schema-enums.test.ts` lists `file_tags.kind` and `file_tags.colour` under `SHARED`, so each CHECK allows exactly the shared values. `schema.generated.ts` is regenerated. `05_Schema.md`: §4.1's *files* row gains 1302; §6.7.7 and §6.7.8 lose "(target, P11.29)" and say what was built; the sections that list keys, cascades and counts are today's. The tests of P11.9a pass.
+  - Verify: `npm run gate`; `npm test -- tests/main/migrate.test.ts tests/main/migration-rules.test.ts tests/main/schema.test.ts tests/main/schema-fk-index.test.ts tests/main/schema-enums.test.ts tests/main/schema-generated.test.ts tests/main/import/explorer.test.ts tests/docs tests/repo/size-ratchet.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the tag tables`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `051195d`, applied here as `1a0bc89` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.29c Test what the tag tables hold — 0349fe3
+  - Why: The rules a migration's CHECKs, keys and triggers hold are tested where the table is made, and the files domain's tables have test files of their own (P11.9b). *(27 Dec 2026)* Filed on building P11.29.
+  - Files: `tests/main/files/tag-tables.test.ts` (new)
+  - Depends on: P11.29b
+  - Acceptance: The test holds: `1302_file_tags` follows 1301 in the range; two STRICT tables and no change to a table that was there; each table's pair of instant triggers over every time it holds; the ready-made tags exactly as seeded, and `Category`'s equal to the sub-folders a client's folder starts with, without `Incoming` (`SUB_FOLDERS`), so a sub-folder renamed later shows here; for a tag, its kinds and colours, the names it refuses (blank, a space at either end, 61 characters) and takes (60, counted in characters), one name under a parent whatever the case and the same name free under another, never its own parent, one tag with no parent for each ready-made kind, kept while it has tags under it, and the people who made and changed it cleared when they go; for a link, one for a file and a tag, that it goes with its file's record and with its tag, that a file's record and a tag stay when a link goes, and who added it; and that the Data explorer keeps a member of staff to the links on their own clients' files. Made-up clients, people and names only.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/tag-tables.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): hold what the tag tables take and refuse`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `36a0b10`, applied here as `0349fe3` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.30 Keep the tags: list, add, change and remove — 29886c0
+  - Why: 08 §5.3. Removing a tag never removes a file.
+  - Files: `src/main/files/tags.ts` (new), `tests/main/files/tags.test.ts` (new)
+  - Depends on: P11.29c
+  - Acceptance: `listTags(db)` gives the tags as a tree with how many files carry each. `saveTag()` adds a tag or changes its name, colour or parent: a name is 1 to 60 characters and unique under its parent; a parent can't be the tag itself or one of its children, and a tag is at most three levels deep. A ready-made tag keeps its name, kind and parent; only its colour changes. `removeTag()` (managers and partners) removes a custom tag and its links, never a file, and is refused for a ready-made tag and for a tag that has children. `setTags(fileIds, add, remove)` adds and removes links and is the same whether a file is present, missing or sealed. Every change is audited (`files.tag.save`, `files.tag.remove`), a link change as one entry with its counts.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/tags.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): keep the tags`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `3ebe653`, applied here as `29886c0` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.30a Derive the tags store's row type from the generated schema — ea2c652
+  - Why: `CLAUDE.md` (*Types follow the schema*). `tests/main/row-types-ratchet.test.ts` (P1.29, GAP-SC-01) holds the hand-written row interfaces under `src/main` at 61, and P11.30 wrote a sixty-second, `interface TagRow` in `src/main/files/tags.ts`. That test reads the source from the disk, so no commit's hook ran it, and the branch's first *Full check* failed on it (27 Dec 2026, on `ff3f94a`). Filed then.
+  - Files: `src/main/files/tags.ts`
+  - Depends on: P11.30
+  - Acceptance: `TagRow` is the columns of the generated `FileTagsRow` that the rules read, with its colour and kind narrowed to the shared lists; no interface named `…Row` is left in the file; `tests/main/row-types-ratchet.test.ts` passes at 61; the tags' tests pass unchanged.
+  - Verify: `npm run gate`; `npm test -- tests/main/row-types-ratchet.test.ts tests/main/files`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(files): derive the tag row type from the generated schema`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `bb88dce`, applied here as `ea2c652` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.31 The tag list's channel: `fileTags.list` — 2077174
+  - Why: 08 §5.3. Tags are the practice's own list, the same for every client. *(27 Dec 2026)* Re-cut on building. The list comes with how many files carry each tag, and those counts are figures drawn from clients' files, kept to the files of the clients the person may see (P11.30). By the access matrix's own definition (`tests/helpers/access.ts`) that makes the channel client-scoped, not *no client data* as the row filed by P11.6 said, and a client-scoped channel is declared, handled and proved in one task. So this task takes the list alone, P11.31a the two channels that change it, and P11.31b their behaviour through the registry.
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access/files.test.ts` (new)
+  - Depends on: P11.30
+  - Acceptance: `fileTags.list` (read, anyone signed in) is declared and handled, and answers `unavailable` while the switch is off. A fixture proves it client-scoped (`proveClientScoping()`): a member of staff the client isn't assigned to gets the same list with none of that client's files counted, and the member of staff it is assigned to, a manager and a partner get it with them. The fixtures of the files domain's later client-scoped channels join this file.
+  - Verify: `npm run gate`; `npm test -- tests/main/access/files.test.ts tests/main/access-matrix.test.ts tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the tag list's channel`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `445a042`, applied here as `2077174` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.31a The channels that change the tag list: `fileTags.save`, `fileTags.remove` — a1695bb
+  - Why: 08 §5.3; `02_AppFlow.md` §13.12 (*Manage tags*). Neither names a client or a file: a tag belongs to the practice, and what `fileTags.remove` answers is a count for a manager or a partner, who see every client. Split from P11.31 under plan rule 2 *(27 Dec 2026)*.
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access-matrix.test.ts`
+  - Depends on: P11.31
+  - Acceptance: `fileTags.save` (write, anyone signed in) and `fileTags.remove` (write, managers and partners) are declared, handled and classified *no client data*. Each refuses while the switch is off and while read-only, as other writes do, and each change is audited (P11.30). Malformed input is refused as `invalid`.
+  - Verify: `npm run gate`; `npm test -- tests/main/access-matrix.test.ts tests/main/malformed-input.test.ts tests/contract.test.ts tests/main/licence/handlers.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the channels that change the tag list`
+  - Documents in the same commit: `02_AppFlow.md` §13.12
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `b5585c0`, applied here as `a1695bb` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.31b Test the tag channels through the registry — 45b5bc2
+  - Why: The three channels' own behaviour (who is served, what is refused while the switch is off, while read-only and signed out, and what malformed input is answered) is a fourth code file for either task above. Split from P11.31 under plan rule 2 *(27 Dec 2026)*.
+  - Files: `tests/main/files/tag-channels.test.ts` (new)
+  - Depends on: P11.31a
+  - Acceptance: Through the registry, with the real handlers and a real database: anyone signed in gets the list; anyone signed in adds and changes a tag and the change is audited; a member of staff is refused removing one, a manager and a partner are not; with the switch off all three answer `unavailable` and write nothing; while read-only the list is served and the two writes are refused `read_only`; signed out, all three are refused; malformed input to either write is answered `invalid` and never `internal`; a tag that is not there is `not_found`; a name that is taken is a `conflict` that names the field.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/tag-channels.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): hold the tag channels through the registry`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7bc9f79`, applied here as `45b5bc2` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.32 Offer tax-year tags ready-made — a9d8b21
+  - Why: 08 §5.3: the tax year is offered ready-made.
+  - Files: `src/shared/domain/files.ts`, `src/main/files/tags.ts`, `tests/main/files/tags.test.ts`
+  - Depends on: P11.30
+  - Acceptance: `taxYearsOffered(today)` gives the tax year in progress and the six before it, as "2026-27", from the date in the practice's time zone (`src/shared/domain/dates.ts`). `taxYearTag(db, label)` gives that year's tag under `Tax year`, making it the first time it is used; a label that isn't a tax year is refused. Tests fix the date, so they pass on any day.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/tags.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): offer tax-year tags ready-made`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `3f5b231`, applied here as `a9d8b21` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.33 List a client's files — a450b3c
+  - Why: 08 §5.3: each client's file has a Files tab that shows that client's folder. 08 §5.4: a duplicate notice when the same content is already filed.
+  - Files: `src/main/files/listing.ts` (new), `tests/main/files/listing.test.ts` (new), `src/shared/contracts/files.ts` (the answer's shape, `ClientFiles`)
+  - Depends on: P11.30, P11.22
+  - Acceptance: `listClientFiles(db, actor, clientId, deps)` checks access to the client (`assertClientAccess`) and answers the location's state, the client's folder (its name, its path on this PC when the location is `ready`, whether it is made or missing), its sub-folders, and each file of the index: name, sub-folder, size, modified time, state (present, missing, sealed), source, note, tags, who added it and when, when it went missing, whether it opens in its own program (`opensDirectly`), and how many other files hold the same content, under this client and, as a count only, under clients the person may not see. Nothing is read from the disk here. Staff are refused a client that isn't theirs.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/listing.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): list a client's files`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `6e76aac`, applied here as `a450b3c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.34 The channel `files.list` — 0fc6c38
+  - Why: The access matrix (GAP-SC-09, P1.47a): a client-scoped channel is declared, handled and proved in one task.
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access/files.test.ts`
+  - Depends on: P11.33
+  - Acceptance: `files.list` (read, staff) takes `{ clientId }` and answers `ClientFiles`. The fixture proves it client-scoped with `proveClientScoping()`: a member of staff the client isn't assigned to is refused; the one it is, a manager and a partner each see the client's file. The fixture sets the switch on (`setFilesSwitches`) and uses a made-up location in a temporary folder. `unavailable` while the switch is off.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/main/access-matrix.test.ts tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the files.list channel`
+  - Documents in the same commit: `02_AppFlow.md` §11.17
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `d3defa4`, applied here as `0fc6c38` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.34a Let the index record what a person does to a file — a9ffa13
+  - Why: `05_Schema.md` §6.7.5: one module writes `client_files` (`fileIndex()`, P11.22). The actions that follow add a file, change a note, keep a sealed file's name and note in step with its stored document, and forget a missing file's record (P11.35, P11.39, P11.43), and each needs its write there. Split from P11.35 under plan rule 2: the store and its test are two code files, and P11.35 has three of its own.
+  - Files: `src/main/files/index-store.ts`, `tests/main/files/index-store.test.ts`
+  - Depends on: P11.22
+  - Acceptance: `fileIndex(db, by)` gains `insertAdded(place, facts, sha256, source, now)` (a present record with where the file came from, added by the person the index is opened for), `setNote(id, note, now)` (a present or a missing file's note, never a sealed one's), `followDocument(id, fileName, note, now)` (a sealed file's name and note as its stored document has them; the folders of its place stay) and `forget(id)` (removes a missing file's record and the tags it carried; nothing that is present or sealed). Each answers whether a row took it, and a place or a name the table refuses comes back as an `IndexRefusal`. Nothing here is audited: the action that calls it is.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/index-store.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): let the index record what a person does to a file`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `513fae8`, applied here as `a9ffa13` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.34b Find a client's files on the disk, and put a file in place without replacing one — 93f40ae
+  - Why: `04_TRD.md` §9.19 (*Inside the place*): every path the files domain opens, moves or writes is built from this PC's place, the folder's name and the record's place, and checked to lie inside the place. Adding, opening, renaming and moving a file (P11.35, P11.37, P11.39, P11.40) need the same few things of the disk, so they are written once. Split from P11.35 under plan rule 2.
+  - Files: `src/main/files/place.ts` (new), `tests/main/files/place.test.ts` (new)
+  - Depends on: P11.18, P11.21
+  - Acceptance: `folderOnDisk()` gives a client's folder by its record, straight under the place's real path and a real folder, and refuses in words one never made, one that has gone ("Make the folder again first"), a file or a link in its place, and a place that can't be read. `subFolderName()` takes one part of a path that the scan would index; `subFolderOnDisk()` gives that sub-folder as the folder spells it, makes again one a new folder starts with, and refuses any other that isn't there. `namesIn()` and `freeName()` give 'name (2).pdf' for a taken name, however its letters are written. `placeNew()` gives a file the app has just written its name by a hard link, which never replaces a file, and by a look and a rename on a disk with none; `moveTo()` renames a file that is already in a folder after looking for the name. `fileOnDisk()` finds the file a record names part by part, by the disk's own spelling where a name is stored in another form, follows no link, and says whether the file is there, gone or not a file. `factsOf()` gives a file's size, time and ID. No refusal holds a path. A brief lock by another program is waited out.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/place.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): find a client's files on the disk and put a file in place`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5f9e4db`, applied here as `93f40ae` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.34c Record a file the moment it has its name — 024ab12
+  - Why: 08 §5.2: a change in a folder starts a scan of it (P11.27). A file the app puts in a folder is in the folder from the moment it has its name. If the app then waits for anything before it writes the file's record (removing the working name can take a second while a virus scanner holds it), that scan can find the file first and record it as found in the folder, added by nobody, and the app's own record is then refused its place. Found while writing P11.35, before `placeNew()` had a caller. Split under plan rule 2: P11.35 has three code files of its own.
+  - Files: `src/main/files/place.ts`, `tests/main/files/place.test.ts`
+  - Depends on: P11.34b
+  - Acceptance: `placeNew(working, to, deps, record)` runs `record` once the file has its name and before it waits for anything else: with both names there when the name was taken by a hard link, and with the working name gone when it was taken by a rename. It runs nothing for a taken name. If `record` throws, the name is given up again (the link removed, or the rename undone), the working file is left for the caller, and the fault is passed on.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/place.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `fix(files): record a placed file before anything else is waited for`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `db81402`, applied here as `024ab12` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.35 Copy chosen files into a client's folder — b32b2e4
+  - Why: 08 §5.4: add a file. The file is copied in, never moved, as a stored document is today; it stays a plain file.
+  - Files: `src/main/files/add.ts` (new), `tests/main/files/add.test.ts` (new), `src/shared/contracts/files.ts` (the answer's shape, `AddFilesResult`)
+  - Depends on: P11.33, P11.34a, P11.34c
+  - Acceptance: `addFiles(db, actor, { clientId, subFolder }, sources, source, deps, now)` copies each source into the client's folder, in the sub-folder given or `General`: written under a `.partial` name, made durable, then renamed into place, so a half-written file is never indexed; a name already taken gets a number, "name (2).pdf". A source is skipped, with why, when it can't be found, is not a regular file, is larger than 200 MB (`MAX_DOCUMENT_BYTES`), lies inside the app's data or is already inside this client's folder. Each copy gets its index row at once (source `app`, who added it, its file ID and fingerprint) and an audit entry (`files.add`). The answer lists what was added, what was skipped and, for each added file, how many files already hold the same content. The sub-folder must be one the folder has or one of `SUB_FOLDERS`; a name that would leave the folder is refused. A missing folder is refused with "Make the folder again first".
+  - Verify: `npm run gate`; `npm test -- tests/main/files/add.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): copy chosen files into a client's folder`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `1bcf1f0`, applied here as `b32b2e4` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.36 The channel `files.add` — 3587cbd
+  - Why: `04_TRD.md` §5.8: the files come only from the main process's own dialog. The access matrix (P1.47a).
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access/files.test.ts`
+  - Depends on: P11.35
+  - Acceptance: `files.add` (write, staff) takes `{ clientId, subFolder? }`, shows the file dialog (`commsPlatform().chooseDocuments`) and hands what was chosen to `addFiles()`; a cancelled dialog answers `cancelled`. A request that carries `paths` is refused before the dialog is shown. Proved client-scoped; the outsider is refused before any dialog. `unavailable` while the switch is off. *(26 Dec 2026, from P11.25)* It sends `files.changed` for the client when it added anything, as every later channel that changes a file's record does (rename, move, tag, note, seal, unseal, forget): the event is for a scan or an action.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the files.add channel`
+  - Documents in the same commit: `02_AppFlow.md` §11.17, `04_TRD.md` §5.8
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f065350`, applied here as `3587cbd` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.36a Test the channel `files.add` through the registry — 8539dd1
+  - Why: P11.36's three code files are the contract, the handler and the fixture (plan rule 2). What the channel does beyond keeping staff to their clients is held here, through the registry, as `tag-channels.test.ts` holds the tag channels (P11.31b).
+  - Files: `tests/main/files/add-channel.test.ts` (new)
+  - Depends on: P11.36
+  - Acceptance: With the real handlers, a real database, real files in a scratch place and a stand-in for the file dialog: the chosen files are copied in and recorded as added through the app by the person, the dialog's title names the client, and `files.changed` is sent once for the client; nothing is sent, and nothing changes, when the dialog is closed or every file is skipped; a file inside the app's own data is skipped; a request that carries `paths` is refused before the dialog is shown, and so are a client the person may not see (before the place is looked at), a sub-folder that can't be one or that the folder doesn't have, a folder never made, and a place that is not ready on this PC, in words that hold no path; more than 500 chosen files are refused; the channel is refused while the app is read-only, is `unavailable` with the switch off and `unauthenticated` signed out.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/add-channel.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): hold the files.add channel through the registry`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `2d9c22a`, applied here as `8539dd1` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.37 Open a file where it is, show it, and open the folder — 9760349
+  - Why: 08 §5.4: open a file in its own program, show it in Finder or File Explorer; a file is opened where it is, so edits are kept. 08 §5.4: a screen never sends a file path; it names a file by its record, and the main process works out the path and checks that it lies inside the location.
+  - Files: `src/main/files/open.ts` (new), `tests/main/files/open.test.ts` (new), `src/shared/contracts/files.ts` (the answer's shape, `OpenFileResult`)
+  - Depends on: P11.33, P11.34b
+  - Acceptance: `openFile()`, `showFile()` and `openClientFolder()` take a record id or a client id, never a path. The path is built from this PC's location, the folder's name and the row's relative path, taken by its real path and refused unless it lies inside the location (`isInside`), so a link placed in a folder can't lead the app out. A present file of a type that opens (`opensDirectly`, the list stored documents use) is opened in its own program where it is; any other type is shown in its folder instead, so opening a file can never start software. A missing file answers `not_found`, "… is missing from the client's folder. It may have been moved or deleted outside the app." A sealed file is handed to the documents store, which opens its read-only copy as today. Nothing here marks, copies or changes a file. *(26 Dec 2026, from P11.21)* (1) A Mac alias is a regular file the walk can't tell from any other, and macOS follows one to its target whatever its name ends in: before a file is opened its first bytes are read, and one that starts as an alias does (`book`, four zero bytes, `mark`; to be confirmed on a Mac, A26) is shown in its folder, never opened. (2) The index keeps a place in NFC. On a disk that tells NFC from NFD (NTFS, a Linux share) a file named in NFD is not found under its NFC name, so a place that isn't found as written is looked for part by part in its folder's listing, by the name that is the same in NFC.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/open.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): open a file where it is`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `cbedf87`, applied here as `9760349` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.38 The channels `files.open`, `files.show` and `files.openFolder` — 343f558
+  - Why: The access matrix (P1.47a).
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access/files.test.ts`
+  - Depends on: P11.37
+  - Acceptance: `files.open` and `files.show` (read, staff) take `{ id }`; `files.openFolder` (read, staff) takes `{ clientId, subFolder? }`. Each is proved client-scoped: the outsider is refused and nothing is opened. Explorer and the programs are stand-ins in the tests. `unavailable` while the switch is off.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the open, show and open-folder channels`
+  - Documents in the same commit: `02_AppFlow.md` §11.17
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `c74c9ae`, applied here as `343f558` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.38a Make a client's folder when asked: `files.makeFolder` — dad18c7
+  - Why: 08 §5.1. A folder is made by the scan; a person looking at a client whose folder isn't made yet, or was deleted, must not have to wait an hour (P11.18's `remakeFolder()`).
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access/files.test.ts`
+  - Depends on: P11.38
+  - Acceptance: `files.makeFolder` (write, staff) takes `{ clientId }`, makes the client's folder record if there is none, and makes the folder and its sub-folders on the disk now, or again if it was made and is gone; a folder already there is adopted. It is refused while the location is not `ready`. Audited (`files.folder.make`). Proved client-scoped. `unavailable` while the switch is off. *(26 Dec 2026, on building P11.18a)* `remakeFolder()` audits what it changed: `files.folder.make` for a folder made, and `files.folder.adopt`, `files.folder.follow` or `files.folder.find` for one that was there after all. It writes nothing when the folder is there and the record says so, so that call leaves no entry and needs none.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): make a client's folder when asked`
+  - Documents in the same commit: `02_AppFlow.md` §11.17
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `477e413`, applied here as `dad18c7` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.38b Test the opening and make-folder channels through the registry — 89b1eb1
+  - Why: P11.38's and P11.38a's three code files each are the contract, the handlers and the fixtures (plan rule 2). What the four channels do beyond keeping staff to their clients is held here, through the registry, as `add-channel.test.ts` holds `files.add` (P11.36a).
+  - Files: `tests/main/files/open-channels.test.ts` (new)
+  - Depends on: P11.38a
+  - Acceptance: With the real handlers, a real database, real files in a scratch place and a stand-in for what opens a file: a document is opened where it is, and a program's file is shown in its folder instead; nothing is written and no path reaches the log; the three opening channels are served while the app is read-only; a file of another's client, a file that has gone and a request that names none are refused; a sealed file is opened and shown by the documents store with no place chosen; a client's folder or one of its sub-folders is opened. `files.makeFolder` makes the folder and its record, audited as the person's act, sends `files.changed`, and answers what `files.list` then says of the folder; it makes again a folder that has gone, writes nothing for a folder that is there, and is refused for another's client before the place is looked at, while the app is read-only, and when something else has the folder's name. Each of the four is refused, in words that hold no path, on a place that has lost its marker (nothing opened, nothing made) and on one that has gone; each is `unavailable` with the switch off and `unauthenticated` signed out.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/open-channels.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): hold the opening and make-folder channels through the registry`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `6eef17b`, applied here as `89b1eb1` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.39 Rename a file and keep a note on it — 5a0da99
+  - Why: 08 §5.4: rename it.
+  - Files: `src/main/files/change.ts` (new), `tests/main/files/change.test.ts` (new), `src/shared/contracts/files.ts` (the answer's shape, `UpdatedFile`)
+  - Depends on: P11.37, P11.34a, P11.34b
+  - Acceptance: `updateFile(db, actor, { id, values })` changes a present file's name (made safe as `safeFileName` does, its extension kept unless the person typed another, refused when the name is taken on the disk or in the index) and its note (at most 2,000 characters). The file is renamed on the disk first and the row in the same transaction; if the row can't be written the file is renamed back. A missing file's name can't be changed; its note can. A sealed file is changed through `documents.update`, as today. Audited (`files.update`) with the old and new name.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/change.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): rename a file and keep a note on it`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `335be7e`, applied here as `5a0da99` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.39a One helper for the names taken in a sub-folder — 2e3026d
+  - Why: Adding files (P11.35) works out which names a sub-folder has taken: what the disk holds there, and what the index still has there. Moving files (P11.40) needs the same set, and so will putting a sealed file back in its folder (P11.45). It is worked out one way, in `place.ts`, as the module's other helpers are.
+  - Files: `src/main/files/place.ts`, `src/main/files/add.ts`, `tests/main/files/place.test.ts`
+  - Depends on: P11.35
+  - Acceptance: `takenIn(db, folderId, sub, deps)` gives the folded names taken in a sub-folder of a client's folder: every name the sub-folder holds on the disk, and the name of every present record of that folder whose place is in the sub-folder. A missing record, a record in another sub-folder (one whose name only starts the same included), at the top of the folder, or in another client's folder takes no name. `addFiles()` uses it, and its tests pass unchanged.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/place.test.ts tests/main/files/add.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(files): keep the names a sub-folder has taken in one helper`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `1709050`, applied here as `2e3026d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.40 Move files between sub-folders, or to another client — 86b334d
+  - Why: 08 §5.4: move it between sub-folders. 08 §13 (a message filed under the wrong client): any filing can be moved to another client, and the move is audited.
+  - Files: `src/main/files/change.ts`, `tests/main/files/move.test.ts` (new; `change.test.ts` would pass 800 lines with it), `src/shared/contracts/files.ts` (the answer's shapes)
+  - Depends on: P11.39, P11.39a
+  - Acceptance: `moveFiles(db, actor, { ids, subFolder, clientId? })` moves present files into a sub-folder of their own client's folder, or, with `clientId`, of another client's whom the person may also see. A name taken at the destination gets a number. Each file is moved on the disk and its row in one transaction, undone together on a failure; a file that can't be moved is reported and the rest carry on. A move within one volume keeps the file ID; across volumes the row keeps its fingerprint. Tags, the note and who added the file go with it. Each move is audited (`files.move`), naming both clients when the client changes.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/change.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): move files between sub-folders or clients`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `21000f0`, applied here as `86b334d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.40a Hold one name for two files added together that differ only by the case of their letters — fef1654
+  - Why: `04_TRD.md` §9.19 (*Inside the place*): on a disk that tells 'a.pdf' from 'A.pdf' the app still gives the second file a number, so the folder reads the same on every PC. `addFiles()` does so for two files added in one request, by remembering each name it gives; no test held it (found by a wrong edit while P11.40 was tested: the line could go and every test passed).
+  - Files: `tests/main/files/add.test.ts`
+  - Depends on: P11.35
+  - Acceptance: A test adds 'report.pdf' and 'REPORT.PDF' in one request and sees the second filed as 'REPORT (2).PDF'. It fails when `addFiles()` stops remembering the names it has given.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/add.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): hold one name for two files added together that differ only by case`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7ca8b15`, applied here as `fef1654` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.41 The channels `files.update` and `files.move` — 9d309d5
+  - Why: The access matrix (P1.47a).
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access/files.test.ts`
+  - Depends on: P11.40
+  - Acceptance: `files.update` (write, staff) takes `{ id, values: { fileName?, note? } }`; `files.move` (write, staff) takes `{ ids, subFolder, clientId? }` with at most 500 ids. Both are proved client-scoped; a move to a client the person may not see is refused whole, with nothing moved. `unavailable` while the switch is off.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the update and move channels`
+  - Documents in the same commit: `02_AppFlow.md` §13.12
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `765c7f6`, applied here as `9d309d5` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.41a Test the channels `files.update` and `files.move` through the registry — abe43f7
+  - Why: P11.41's three code files are the contract, the handlers and the fixtures (plan rule 2). What the two channels do beyond keeping staff to their clients is held here, through the registry, as `open-channels.test.ts` holds the opening channels (P11.38b).
+  - Files: `tests/main/files/change-channels.test.ts` (new)
+  - Depends on: P11.41
+  - Acceptance: With the real handlers, a real database and real files in a scratch place: `files.update` renames a file and keeps its note, written at the app's own time by the person, audited on the client's history, sends `files.changed` once, and the list then shows what it answered; a note alone is kept with no place chosen, and a new name is then refused in words that hold no path; a name that can't be used and one that is taken are refused beside the name's field with nothing sent; a file of another's client, a record that doesn't exist and a request it can't read are refused; a sealed file is renamed through the documents store with no place chosen. `files.move` moves files within a client's folder and tells open screens once; a move to another client is on both histories and `files.changed` names both clients, in order; nothing is sent when no file moved; a client or a file that isn't theirs, no ids, 501 ids, and a sub-folder the folder doesn't have refuse the whole request with nothing moved; so does a place that has lost its marker. Both are refused while the app is read-only, `unavailable` with the switch off and `unauthenticated` signed out.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/change-channels.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): hold the update and move channels through the registry`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `c2be422`, applied here as `abe43f7` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.42 Tag files: the channel `files.tag` — 3207483
+  - Why: 08 §5.3, §5.4: tag it; bulk tagging.
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access/files.test.ts`
+  - Depends on: P11.40, P11.32
+  - Acceptance: `files.tag` (write, staff) takes `{ ids, add, remove, taxYears? }` with at most 500 ids and calls `setTags()`; a tax year in `taxYears` is turned into its tag first (P11.32). Every file must belong to a client the person may see, or the whole request is refused. An unknown tag is refused. Proved client-scoped. `unavailable` while the switch is off.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the files.tag channel`
+  - Documents in the same commit: `02_AppFlow.md` §13.12
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `3109f02`, applied here as `3207483` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.42a Test the channel `files.tag` through the registry — 1812bf3
+  - Why: P11.42's three code files are the contract, the handler and the fixture (plan rule 2). What the channel does beyond keeping staff to their clients is held here, through the registry.
+  - Files: `tests/main/files/tag-files-channel.test.ts` (new)
+  - Depends on: P11.42
+  - Acceptance: With the real handlers and a real database: tags are put on files and taken off them in one go, at the app's own time and by the person, audited on the client's history, with `files.changed` sent once; a list sent as nothing is none; files of two clients tagged together tell open screens of both; a missing file is tagged as any other; a tax year is turned into its tag, made the first time and the same tag after; nothing is written and nobody is told when every file already stands as asked; a file of another's client or an unknown file refuses the whole request; an unknown tag, a heading, or a tag both put on and taken off refuses it too, and a tax year named with it is not made; a request it can't read is refused beside what is wrong with it (`ids`, `add`, `remove`, `taxYears`), 501 files and 21 tax years among them; refused while the app is read-only, `unavailable` with the switch off and `unauthenticated` signed out.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/tag-files-channel.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): hold the files.tag channel through the registry`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5b728bc`, applied here as `1812bf3` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.43 Forget the record of a file that is gone — 1ae1ea7
+  - Why: 08 §5.2: a file deleted outside the app is shown as missing, and its history is not erased. A record that will never come back still has to be removable, by the same person who may delete a stored document.
+  - Files: `src/main/files/change.ts`, `tests/main/files/forget.test.ts` (new; a test file of its own, as P11.40's is)
+  - Depends on: P11.40
+  - Acceptance: `forgetFile(db, actor, { id })` removes the index row and its tag links of a file whose state is `missing`, for a partner only (`requirePartnerToDelete`), audited (`files.forget`) with the row as it was. A present or sealed file is refused: the app deletes no file from a client's folder; that is done in Finder or File Explorer.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/change.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): forget the record of a file that is gone`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `19424b8`, applied here as `1ae1ea7` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.43a The channel `files.forget` — f975809
+  - Why: The access matrix (P1.47a). Split from P11.43 under plan rule 2.
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access/files.test.ts`
+  - Depends on: P11.43
+  - Acceptance: `files.forget` (write, partners) takes `{ id }`. Proved client-scoped; staff and managers are refused `forbidden`. `unavailable` while the switch is off.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the files.forget channel`
+  - Documents in the same commit: `02_AppFlow.md` §13.12
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `52c64d6`, applied here as `f975809` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.43c Test the channel `files.forget` through the registry — be8db90
+  - Why: P11.43a's three code files are the contract, the handler and the fixture (plan rule 2). What the channel does beyond refusing everyone but a partner is held here, through the registry.
+  - Files: `tests/main/files/forget-channel.test.ts` (new)
+  - Depends on: P11.43a
+  - Acceptance: With the real handlers and a real database, and no place chosen: a partner's request removes a missing file's record, at the app's own time, audited on the client's history, with `files.changed` sent for the client, and the list no longer has the file; a member of staff and a manager are refused `forbidden` with nothing removed and nothing sent; a file in the folder, a record that doesn't exist and a request it can't read are refused; refused while the app is read-only, `unavailable` with the switch off and `unauthenticated` signed out.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/forget-channel.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): hold the files.forget channel through the registry`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `71abeaf`, applied here as `be8db90` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.43b Ask the disk again before a scan calls a file missing or moved — d2f1156
+  - Why: 08 §5.2 and `04_TRD.md` §9.19 (*The scan*): a record the scan could not look at is never missing. The scan reads a folder's records after it has walked the folder, so a record written between the two (a file the app added, renamed or moved while the scan was walking, on this PC or another) is judged from a walk that is older than the record: a file just added would be called missing, and one just moved would be moved back in the index, until the next scan put it right. Found while writing P11.35.
+  - Files: `src/main/files/scan.ts`, `tests/main/files/scan-meanwhile.test.ts` (new)
+  - Depends on: P11.34b, P11.24
+  - Acceptance: Before a record is marked missing the scan asks the disk for the file at the record's place (`fileOnDisk()`), and leaves the record as it is when a file is there. Before a record is moved or brought back to a place, the scan asks the disk for the file at that place, and leaves the record as it is when none is there. A record left this way is settled by the next scan. A test adds a file, and moves one, between a scan's walk and its writes, and sees neither called missing nor moved back; the scan's other tests pass unchanged, and `scan-many.test.ts` stays within its limits. *(27 Dec 2026, on building it)* The disk is asked with one `lstat` of the place, not with `fileOnDisk()`, which lists the folder for every name it doesn't find: after a folder of files is deleted the scan asks thousands. A record is still called missing when the walk itself saw a file at its place under another spelling of the name, since on a disk that keeps one file for 'A.pdf' and 'a.pdf' the file shown there is another record's; and it is left as it is when the disk gives no answer. For a move or a bring-back the question is whether a file is still where the walk found one, under the spelling the walk read.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/client-folders`
+  - Commit: `fix(files): ask the disk again before a scan calls a file missing or moved`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `16c3850`, applied here as `d2f1156` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.44 Take a file into the encrypted store to be sealed — 3064cbc
+  - Why: OD-147; 08 §5.5: any file a person seals is kept encrypted inside the app's data folder, as every document is today; sealing moves a file from its folder into the store and is written to the audit log. *(27 Dec 2026)* Re-cut on building, under plan rule 2. The row filed by P11.6 gave sealing three code files, `documents.ts`, `seal.ts` and `seal.test.ts`. But one module writes `client_files` (`index-store.ts`, `05_Schema.md` §6.7.5), so the index's own writes are a fourth, and the store's step has tests of its own. So this task is the store's step, P11.44a the index's writes, and P11.44b `sealFiles()`, which keeps the row's risk and guard.
+  - Files: `src/main/records/comms/documents.ts`, `tests/main/comms/sealed-store.test.ts` (new)
+  - Depends on: P11.40
+  - Acceptance: `documents.ts` exports `storeSealedFile(db, actor, { clientId, source, fileName }, deps)`, which encrypts a file from a path into the documents store as `addDocuments()` stores a chosen file. The two share their steps (`whyNotStored()`, `writeStored()`, `recordStored()`): the same refusals in the same words, the same keys, working name, place, size limit, record and audit entry (`documents.add`), and the `documents` table keeps one writer. Because the file itself is to be removed, the copy is never kept plain (`unavailable` with no key), is read back whole under its working name and must come to the fingerprint and size that were read before it is given its place ("The encrypted copy didn’t read back as the file, so it wasn’t kept. Try again."), its folder is synced where the system lets a folder be synced, and its place is held inside the store by its real path. The call records nothing: it answers the document's name, the fingerprint and size of what was read, `record(category, note, now)`, which writes the document's record and audit entry inside the caller's own transaction, and `discard()`, which removes the copy. A failure leaves nothing in the store. `documents.ts` stays under 800 lines.
+  - Verify: `npm run gate`; `npm test -- tests/main/comms/sealed-store.test.ts tests/main/comms/documents.test.ts tests/repo/size-ratchet.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): take a file into the encrypted store to be sealed`
+  - Documents in the same commit: `04_TRD.md` §9.19
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `811e019`, applied here as `3064cbc` with `git am`. It met a line this repository had changed, and was put in by hand there: both changes stand. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.44a Let the index seal a file's record, unseal it, and record a stored document — ea80a22
+  - Why: `05_Schema.md` §6.7.5: one module writes `client_files` (`fileIndex()`, P11.22). Sealing, unsealing, the stored documents that have no record yet and an identity document sealed from the start (P11.44b, P11.45a, P11.47, P11.48) each need a write there. Split from P11.44 under plan rule 2 (27 Dec 2026).
+  - Files: `src/main/files/index-store.ts`, `tests/main/files/index-sealed.test.ts` (new: `index-store.test.ts` is 573 lines, and these tests would take it to the edge of the 800 a code file may have)
+  - Depends on: P11.44
+  - Acceptance: `fileIndex(db, by)` gains `markSealed(id, { documentId, fileName, size, sha256 }, now)` (a present record, or one a scan has just called missing, becomes `sealed` with the stored document it became, that document's name, and the fingerprint and size that were sealed; its place keeps its folders, and its operating-system ID goes with the file), `markUnsealed(id, place, facts, sha256, now)` (a sealed record becomes `present` at the place its file now has, with what a look at that file gave, and names no document) and `insertSealed(folderId, document, source, now)` (a sealed record for a stored document that has none, at the top of its client's folder, added when and by whom the document was stored). Each answers whether a row took it; a place or a name the table refuses comes back as an `IndexRefusal`. Nothing here is audited: the action that calls it is.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/index-sealed.test.ts tests/main/files/index-store.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): let the index seal and unseal a file's record`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `19a3ea0`, applied here as `ea80a22` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.44b Seal a file: move it from its folder into the encrypted store — 36edb99
+  - Why: OD-147; 08 §5.5: sealing moves a file from its folder into the store and is written to the audit log. This is the row P11.6 filed as P11.44, with what P11.44 and P11.44a now hold taken out (27 Dec 2026).
+  - Files: `src/main/files/seal.ts` (new), `tests/main/files/seal.test.ts` (new), `src/shared/contracts/files.ts` (the answer's shape, `SealFilesResult`)
+  - Depends on: P11.44a
+  - Acceptance: `sealFiles(db, actor, { ids, category? }, deps, now)` takes at most 200 files, each of a client the person may see, and each present file in turn: finds it where its record says; stores it sealed (`storeSealedFile()`, which reads the encrypted copy back and compares its fingerprint with what was read from the plain file); puts the plain file aside in its own folder under a working name the scan passes over; holds what was put aside to be the file that was encrypted (the system's ID where the disk gives one, the size that was read, the time it had when first looked at); writes the document's record and the index row, `sealed` with its `document_id`, in one change that is on the disk before it returns; and only then removes the plain file. The plain file goes only after the encrypted copy has read back with the same fingerprint. If any step before the records fails, the plain file has its own name, the encrypted copy is removed, nothing is recorded, and the file is reported with why. If the plain file can't be removed once the records are written, it is given its name back and the answer says it is still there. With no `category`, a file is stored under its sub-folder's (`identity` for a folder a person named Identity, `general` otherwise). Tags, the note and who added the file stay on the row. Audited (`files.seal`) for each file.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/seal.test.ts tests/main/comms/sealed-store.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): seal a file into the encrypted store`
+  - Risk: medium: the one place the app removes a file from a client's folder. Guard: the plain file goes only after the encrypted copy has read back with the same fingerprint, and the test fails each step in turn.
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `02c373a`, applied here as `36edb99` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.45 Take a stored document out of the encrypted store to be unsealed — 68d104b
+  - Why: 08 §5.5: unsealing moves a file out of the store. `documents.ts` is the one writer of `documents` (04_TRD §9.19), so the store's side of unsealing is its own: this is that half of the row P11.6 filed as P11.45, and P11.45a is the folder's half (27 Dec 2026).
+  - Files: `src/main/records/comms/documents.ts`, `tests/main/comms/sealed-store.test.ts`
+  - Depends on: P11.44b
+  - Acceptance: `documents.ts` exports `releaseSealedFile(db, actor, id, { documentsRoot })`, for someone who may see the document's client. The call changes nothing: it answers the document's name, category, note and size, and three steps for the files domain to take in order. `writeTo(target)` writes the document out plain to a path that must not exist yet (a name that is taken is refused, and that file is left as it was), syncs it, reads it back, and holds it to what was written and to the size on the document's record; a failure leaves nothing there, and a stored file that was changed or cut short is refused in words. `release(now)` removes the document's record with its audit entry (`documents.release`, the record as it was), inside the caller's own change; a record that went meanwhile is refused and nothing is written. `discard()` removes the encrypted file, and does not fail the caller when the disk won't let it go. A document stored plain, while the database had no key, is copied out as it is and held to the same. `syncFolder()` is exported for the files domain to make the file's new name durable before the encrypted file goes.
+  - Verify: `npm run gate`; `npm test -- tests/main/comms/sealed-store.test.ts tests/main/comms/documents.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): take a stored document out of the encrypted store to be unsealed`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5d685e6`, applied here as `68d104b` with `git am`. It met a line this repository had changed, and was put in by hand there: both changes stand. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.45a Unseal a file: move it out of the store into the client's folder — 1629de2
+  - Why: 08 §5.5: unsealing moves a file out and needs a manager or partner; it is written to the audit log. Split from P11.45 under plan rule 2 (27 Dec 2026): the store's side and its tests are P11.45's two files, and this is the files domain's side with its own.
+  - Files: `src/main/files/seal.ts`, `tests/main/files/unseal.test.ts` (new), `src/shared/contracts/files.ts` (the answer's shape, `UnsealFilesResult`)
+  - Depends on: P11.45
+  - Acceptance: `unsealFiles(db, actor, { ids, subFolder, confirmIdentity? }, deps, now)` needs a manager or a partner (`requireRole`) and takes at most 200 files, each of a client the person may see. Every folder the files are to go into is found before any file is written. Each sealed file is written out plain by the store (`releaseSealedFile()`) under a working name in the sub-folder given, is given its document's name there, numbered if the name is taken, and in one change that is on the disk before it returns its row is set back to `present` with its new place, size, time, file ID and fingerprint, and the document's record is removed. The sub-folder is then synced, and only then is the encrypted file removed. An identity document asks for the request's `confirmIdentity`: without it the file is refused with "This is an identity document. Unsealing it puts a plain copy in the client's folder." A document stays sealed, with why, when another record of the app's names it (found by the schema's foreign keys), when its name is one a client's folder doesn't keep, and when its content is not what was sealed, by the fingerprint on its record. On a failure the document stays sealed and nothing is left in the folder; if a plain copy can't be taken out again, the answer says so. Tags and who added the file stay on the row, and the note is the document's. Audited (`files.unseal`) for each file.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/unseal.test.ts tests/main/files/seal.test.ts tests/main/comms/sealed-store.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): unseal a file into the client's folder`
+  - Risk: medium: the encrypted file is the only copy of a sealed document. Guard: it goes only after the plain file has read back as what was written, has its name in the folder and is recorded; the test fails each step in turn.
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `463fcb6`, applied here as `1629de2` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.46 The channels `files.seal` and `files.unseal` — c147d87
+  - Why: The access matrix (P1.47a).
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access/files.test.ts`
+  - Depends on: P11.45a
+  - Acceptance: `files.seal` (write, staff) takes `{ ids, category? }`; `files.unseal` (write, managers and partners) takes `{ ids, subFolder, confirmIdentity? }`; at most 200 ids each. Both are proved client-scoped; staff are refused `files.unseal` as `forbidden`. `unavailable` while the switch is off. Each sends `files.changed` for the clients whose files it sealed or unsealed. Neither is flagged to stay open while the app is read-only. What each does through the registry is held by P11.46a.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the seal and unseal channels`
+  - Documents in the same commit: `02_AppFlow.md` §13.12
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `d7511cd`, applied here as `c147d87` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.46a Test the channels `files.seal` and `files.unseal` through the registry — 6936b07
+  - Why: P11.46's three code files are the contract, the handlers and the fixtures (plan rule 2). What the two channels do beyond keeping staff to their clients is held here, through the registry, as `change-channels.test.ts` holds the channels that change a file (P11.41a). *(27 Dec 2026)*
+  - Files: `tests/main/files/seal-channels.test.ts` (new)
+  - Depends on: P11.46
+  - Acceptance: With the real handlers, a real database, real files in a scratch place and the app's own encryption: `files.seal` moves files into the encrypted store, each under its sub-folder's category or the one named, written at the app's own time by the person, audited on the client's history, sends `files.changed` once for the clients whose files were sealed and nothing when every file stayed, and the list then shows them sealed; a file of another's client, a record that doesn't exist and a request it can't read are refused as a whole with nothing sealed; while the place can't be used it is refused in words that hold no path. `files.unseal` puts sealed files back in the sub-folder asked for, for a manager or a partner, on the client's history, and names both clients in one event when files of two were unsealed; a member of staff is refused for their own client's file; an identity document stays sealed, with no event, until `confirmIdentity`; a request it can't read, and a place that can't be used, leave every file sealed. Both are refused `read_only` while the app is read-only, `unavailable` while client folders are switched off, and `unauthenticated` for anyone signed out.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/seal-channels.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): hold the seal and unseal channels through the registry`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `3f23a64`, applied here as `6936b07` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.46b Audit a document the app makes under its own action — c0c39be
+  - Why: P11.47 marks a stored document's record in the index as added in the app or as made by the app, "told by its audit entry's action", and both were audited as `documents.add`. `documents.ts` is the one place that knows which a document is. No practice uses the app yet (OD-113), so no history has to be read the old way. Filed on building P11.47 *(27 Dec 2026)*.
+  - Files: `src/main/records/comms/documents.ts`, `tests/main/comms/sealed-store.test.ts`
+  - Depends on: P11.46a
+  - Acceptance: `storeGeneratedDocument()` audits the document it stores as `documents.generate` (`GENERATED_ACTION`, exported), with the same words and the same record as before. A document a person chooses in the file dialog, and one a person seals, are audited as `documents.add`, as before.
+  - Verify: `npm run gate`; `npm test -- tests/main/comms`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): audit a document the app makes under its own action`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `70e4a8f`, applied here as `c0c39be` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.47 Show every stored document in the index as sealed — f588240
+  - Why: 08 §5.5: identity documents, and any file a person seals, are in the store. Documents stored before the switch are there too, and so are the files the app makes itself (an HMRC receipt, `storeGeneratedDocument`). They stay sealed; the Files tab must still list them, and tags must work on them.
+  - Files: `src/main/files/sealed-index.ts` (new), `src/main/files/listing.ts`, `tests/main/files/sealed-index.test.ts` (new)
+  - Depends on: P11.44b, P11.46b
+  - Acceptance: `reconcileSealed(db, clientId?, now?, touched?)` gives every `documents` row that has no index row one in state `sealed`, at the top of its client's folder, with its `document_id`, name, size and note, who added it and when, and source `app` (or `generated` for a file the app made, told by the newest audit entry that says a document of its id was stored); a sealed row whose document was renamed or given another note since takes the document's; it changes nothing else and removes nothing, begins no change where the index already agrees, and reads no disk. A client with documents and no folder's record is given the record. A name the index can't hold leaves that one row as it was. `listClientFiles()` calls it for its client before it reads, once the person is known to see the client; the full scan calls it for all (P11.47a). Nothing is moved out of the store by itself: a document stored before the switch stays sealed until a manager or partner unseals it.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/sealed-index.test.ts tests/main/files/listing.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): show every stored document in the index as sealed`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f5f35cf`, applied here as `f588240` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.47a Bring the index into line with the store at a full scan, and at the app's own time for a list — 048a478
+  - Why: P11.47's three code files are the module, the list and their test (plan rule 2). The full scan's call is `scan.ts`'s, and the time the list writes at is the handler's to give (`ctx.now()`), as every write's is. *(27 Dec 2026)*
+  - Files: `src/main/files/scan.ts`, `src/main/ipc/files.ts`, `tests/main/files/scan-sealed.test.ts` (new)
+  - Depends on: P11.47
+  - Acceptance: A full scan calls `reconcileSealed()` for every client once the folders are made, and `files.changed` then names the clients whose stored documents were given a record or whose records took a new name; a scan of the folders a change was noticed in does not. A place that is not ready runs no scan and reconciles nothing. `files.list` passes the registry's clock, so a record a list makes is written at the app's own time.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/scan-sealed.test.ts tests/main/files/scan.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): bring the index into line with the store at a full scan`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f64bada`, applied here as `048a478` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.47b Ask the store's two questions of one client by that client's documents — fc1199d
+  - Why: Measured by hand on 27 Dec 2026, with 20,000 stored documents for 200 clients: the check a list makes for one client took about 3.4 ms with nothing to do. Each question was written as one of every client's with a client let through (`? IS NULL OR d.client_id = ?`), and the database then reads `documents` or `client_files` whole, so what a list cost grew with the practice's documents. `04_TRD.md` §9.19 called them "two indexed questions"; asked of one client they were not. *(27 Dec 2026)*
+  - Files: `src/main/files/sealed-index.ts`, `tests/main/files/sealed-index.test.ts`
+  - Depends on: P11.47a
+  - Acceptance: Asked of one client, each of `reconcileSealed()`'s two questions starts from that client's documents by `documents_client`, finds each one's record by `client_files_document` and reads no table whole. Asked of every client they take no client. What is added, followed and refused does not change.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/sealed-index.test.ts tests/main/files/scan-sealed.test.ts tests/main/files/listing.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(files): check one client's stored documents by their index`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `3e270b5`, applied here as `fc1199d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.48 Store an identity document sealed from the start — dc81cfd
+  - Why: 08 §5.5: identity documents are kept encrypted; a new folder has no Identity sub-folder (08 §5.1), so an identity document never lies in the open.
+  - Files: `src/main/files/add.ts`, `src/shared/contracts/files.ts` (`AddedFile.subFolder` may be null), `tests/main/files/add-sealed.test.ts` (new)
+  - Depends on: P11.46
+  - Acceptance: `addSealedFiles(db, actor, { clientId, sealAs }, sources, source, deps, now)` takes `sealAs`, a document category, and at most 500 files. Each is looked at as an added file is (skipped, with why, when it can't be found, is a folder or a link, is over 200 MB, is part of the app's own data, or has a name a folder doesn't keep), then stored straight into the encrypted store (`storeSealedFile()`) and indexed as `sealed` at the top of the client's folder, in one change with its document and its audit entry (`files.add`): no plain copy is written to the client's folder at any moment, so no place has to be ready. A file that can't be stored or recorded leaves nothing in the store. The answer is an add's: each file with the name its document has, no sub-folder, and where the same content was already filed. `files.add` takes `sealAs` in P11.48a; `sealAs: 'identity'` is how the tab's Add offers *Identity document (sealed)*. A file found by a scan in a folder a person named *Identity* is indexed like any other; the tab marks it with "Identity documents belong in the sealed store" and offers **Seal** (P11.49 onward).
+  - Verify: `npm run gate`; `npm test -- tests/main/files/add-sealed.test.ts tests/main/files/add.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): store an identity document sealed from the start`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `18c61a2`, applied here as `dc81cfd` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.48a `files.add` takes `sealAs` — a18428b
+  - Why: P11.48's three code files are the module, the contract's answer and their test (plan rule 2). The channel's request, its handler and what it does through the registry are these. *(27 Dec 2026)*
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/files/add-channel.test.ts`
+  - Depends on: P11.48
+  - Acceptance: `files.add` takes `{ clientId, subFolder?, sealAs? }`. With `sealAs` the chosen files are added sealed (`addSealedFiles()`), with no place needed on this PC, under the dialog's title "Add sealed files for {client}", and `files.changed` is sent once when any was added. `sealAs` with a `subFolder` is refused beside `subFolder`; a category that is not the documents', a client that isn't theirs and a request that carries `paths` are refused before the dialog is shown. `sealAs` and `subFolder` sent as null are as if not sent. Read-only and the switch refuse it as before.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/add-channel.test.ts tests/main/access tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): let the add channel store files sealed`
+  - Documents in the same commit: `02_AppFlow.md` §11.17
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `1238dea`, applied here as `a18428b` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.49 The client file's Files tab — 2c93df3
+  - Why: 08 §5.3: each client's file has a Files tab that shows that client's folder. `03_UI_Spec.md` §7.1 (OD-2 strict): a hook holds the calls, a view draws them.
+  - Files: `src/renderer/src/screens/files/ClientFilesTab.tsx` (new), `src/renderer/src/screens/files/useClientFilesTab.ts` (new), `src/renderer/src/screens/files/ClientFilesTabView.tsx` (new)
+  - Depends on: P11.48, P11.42, P11.38a
+  - Acceptance: The tab lists the client's files in a `GlassTable`: name, folder, tags, size, modified, added by, with a row's **Open** and **Show in folder**, and above it **Add files** (with the sub-folder, or *Identity document (sealed)*) and **Open the folder**. A sealed file shows a lock and "Sealed"; it opens as a read-only copy, as stored documents do today. States, each in words with its one action: client folders have no place yet (partners: **Open Settings**); this PC isn't connected; the place can't be reached (**Try again**); the folder isn't made yet or is missing (**Make the folder**); no files yet (**Add files**); loading; an error (`ClientProblem`, "The files"). The view calls nothing. Sizes and dates use `lib/format.ts`.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the client file's Files tab`
+  - Documents in the same commit: `02_AppFlow.md` §11.17, `03_UI_Spec.md` §7.6
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `73f94e1`, applied here as `2c93df3` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.49a Show the Files tab in place of Documents behind the switch, and test it — 09bcbe3
+  - Why: The tab registry is the clients domain's (`DOMAINS.md`). With the switch off the Documents tab must be exactly today's. Split from P11.49 under plan rule 2.
+  - Files: `src/renderer/src/screens/clients/clientFileTabs.ts`, `tests/renderer/files/client-files-tab.test.tsx` (new)
+  - Depends on: P11.49
+  - Acceptance: `clientFileTabsFor(switches)` gives today's twelve tabs with the switch off; with it on, the tab whose id is `documents` is titled "Files" and draws `ClientFilesTab`, its id unchanged so that every link to it still works. `CLIENT_FILE_TABS` is `clientFileTabsFor(currentSwitches())` (P11.8c). The test draws the tab in each state of P11.49 against a stand-in API. `tests/renderer/slots.test.tsx` passes.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files tests/renderer/slots.test.tsx tests/renderer/clients`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): show the Files tab behind the switch`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `86e59cc`, applied here as `09bcbe3` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.49b Read a client's files again once the place is chosen, and three things the first look showed — aa2b0e1
+  - Why: found by P11.49a's look at the tab in the built app (29 Dec 2026). After a partner chose the place in Settings, a client's Files tab still said "Client folders have no place yet" for up to 15 seconds: the page keeps a read that long (`App.tsx`), and choosing, connecting and scanning marked only `fileLocation.get` stale. In the tab, the list for where new files go cut off "Identity document (sealed)", and a small file's size ("16 bytes") and a date each broke over two lines.
+  - Files: `src/renderer/src/screens/settings/useClientFoldersSection.ts`, `src/renderer/src/screens/files/ClientFilesTabView.tsx`, `tests/renderer/files/client-folders-section.test.tsx`
+  - Depends on: P11.49a
+  - Change: `FILE_LOCATION_QUERIES` names `files.list` too, so choosing the place, connecting this PC and a scan asked for in Settings each make every client's list of files be read again. In the tab's view the list for where new files go is wide enough for its longest entry, and a size and a date stay on one line.
+  - Acceptance: the Settings test holds that `files.list` is among the reads made stale by choosing, by connecting and by Scan now; the look in the built app shows the tab right straight after the place is chosen, the whole of "Identity document (sealed)", and no size or date on two lines.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`; `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the tab
+  - Branch: `feat/client-folders`
+  - Commit: `fix(files): read a client's files again once the place is chosen`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `6bf2a6c`, applied here as `aa2b0e1` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.50 The file dialog: rename, note and move — efc32aa
+  - Why: 08 §5.4: rename it, move it between sub-folders.
+  - Files: `src/renderer/src/screens/files/FileDialog.tsx` (new), `src/renderer/src/screens/files/useFileDialog.ts` (new), `src/renderer/src/screens/files/FileDialogView.tsx` (new)
+  - Depends on: P11.49a
+  - Acceptance: A dialog for one file with its name, its note and its folder (the client's sub-folders), and, for a manager or partner who chooses it, *Move to another client* with a client search. **Save** calls `files.update` and, when the folder or client changed, `files.move`; a refusal shows beside its field in the main process's words. A missing file shows only the note. Keyboard: Enter saves, Escape closes, focus returns to the row.
+  - Verify: `npm run gate`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the file dialog`
+  - Documents in the same commit: `02_AppFlow.md` §13.12
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `e078054`, applied here as `efc32aa` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.50a Open the file dialog from the tab, and test it — c5a29dd
+  - Why: Split from P11.50 under plan rule 2.
+  - Files: `src/renderer/src/screens/files/ClientFilesTab.tsx`, `src/renderer/src/screens/files/useClientFilesTab.ts`, `src/renderer/src/screens/files/ClientFilesTabView.tsx` (*(29 Dec 2026)* the view was not in this row as filed: the row's **Change** is drawn there, so the test moved to P11.50b under plan rule 2)
+  - Depends on: P11.50
+  - Acceptance: A row's **Change** opens the dialog in the tab's dialog slot, as `ClientDocumentsTab` does; saving closes it and re-reads the list. P11.50b's test covers a rename, a note, a move, a taken name refused, and a missing file.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): open the file dialog from the tab`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5754a09`, applied here as `c5a29dd` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.50b Test the file dialog from the tab, and close it quietly when nothing was changed — d1a636e
+  - Why: split from P11.50a under plan rule 2: the row's **Change** is drawn by the tab's view, which made P11.50a's third code file. Found while writing the test: **Save** with nothing changed said "File saved".
+  - Files: `tests/renderer/files/file-dialog.test.tsx` (new), `src/renderer/src/screens/files/useFileDialog.ts`
+  - Depends on: P11.50a
+  - Acceptance: The test opens the dialog from a row's **Change** against a stand-in API and covers a rename, a note, a move within the client, a rename with a move (the name first), a taken name refused beside its field, a file that stayed said beside the folder, a move to another client with that client's own folders, a missing file (its note alone) and a sealed one (no folder), the keyboard (Enter saves, Escape closes) and the list read again. **Save** with nothing changed closes the dialog, calls nothing and says nothing.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): cover the file dialog from the tab`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `43f564d`, applied here as `d1a636e` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.51 The tag picker — 6763be7
+  - Why: 08 §5.3: a file can carry any number of tags; the category, the tax year and the source are offered ready-made.
+  - Files: `src/renderer/src/screens/files/TagPicker.tsx` (new), `src/renderer/src/screens/files/useTagPicker.ts` (new), `src/renderer/src/screens/files/TagPickerView.tsx` (new)
+  - Depends on: P11.49a
+  - Acceptance: A popover for one file or many: the tags as a tree with a tick box each (mixed when only some of the chosen files carry a tag), a search box, the tax years of P11.32, and **New tag** (name, colour from the six tones, parent). **Apply** calls `files.tag` once. A tag is drawn as a `GlassBadge` in its tone with its name in text, never by colour alone. Keyboard: arrows move, Space ticks, Enter applies.
+  - Verify: `npm run gate`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the tag picker`
+  - Documents in the same commit: `02_AppFlow.md` §13.12, `03_UI_Spec.md` §7.6
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `10bed48`, applied here as `6763be7` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.51a Open the tag picker from the tab — 158df1a
+  - Why: Split from P11.51 under plan rule 2.
+  - Files: `src/renderer/src/screens/files/ClientFilesTab.tsx`, `src/renderer/src/screens/files/useClientFilesTab.ts`, `src/renderer/src/screens/files/ClientFilesTabView.tsx` (*(29 Dec 2026)* the view was not in this row as filed: the row's **Tags** is drawn there, so the test moved to P11.51b under plan rule 2)
+  - Depends on: P11.51
+  - Acceptance: A row's **Tags** opens the picker for that file. The hook holds the files it is open on by their ids and hands the picker those files as the list has them now, so P11.53's bar can open it for many. P11.51b's test covers adding and removing a tag, a new tag, a tax year, a mixed tick box and the keyboard.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): open the tag picker from the tab`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `55d0625`, applied here as `158df1a` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.51b Test the tag picker from the tab — bbc68ad
+  - Why: split from P11.51a under plan rule 2: the row's **Tags** is drawn by the tab's view, which made P11.51a's third code file.
+  - Files: `tests/renderer/files/tag-picker.test.tsx` (new), `src/renderer/src/screens/files/useTagPicker.ts`, `src/renderer/src/screens/files/TagPickerView.tsx` (the last two only for what the test finds)
+  - Depends on: P11.51a
+  - Acceptance: The test opens the picker from a row's **Tags** against a stand-in API and covers putting a tag on and taking one off (one `files.tag`, with only what changed), nothing changed (no call), a tax year the list has no tag for, the search (case, accents, a tag under a tag), a new tag (ticked, and sent at **Apply**), a refused new tag beside its field, a refusal of **Apply** above the buttons, the keyboard (arrows, Space, Enter) and the tags being read or not read. `nextTick()` is tested on its own for the mixed tick box, which only many files can show (P11.53 opens the picker for many).
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): cover the tag picker from the tab`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `0ecb8d1`, applied here as `bbc68ad` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.51c Fit the files table to the window — f3422bf
+  - Why: found on 29 Dec 2026, looking at the built app: with a third button on each row the table is 962 px wide in the 894 px the tab has at the window's opening width, so it scrolls sideways and the last button is cut off; at the window's least width (1,024 px) it has 638 px. A long file name widens the table too, since a table cell's text does not shorten by itself.
+  - Files: `src/renderer/src/screens/files/ClientFilesTabView.tsx`, `src/renderer/src/components/ui/GlassTable.tsx` (*(29 Dec 2026)* added while building: the table hid columns under 1,280 px at the widest, and size has to give way under 1,536 px), `tests/renderer/files/client-files-tab.test.tsx`
+  - Depends on: P11.51b
+  - Acceptance: At 1,280 px and at 1,024 px wide the table does not scroll sideways with four buttons on a row and a tick box before it (P11.53, P11.54a), and a long file name is cut short with "…" and shown whole in a hint. A file's tags are drawn under its name, with its note, and no longer in a column of their own (**differs from P11.49's row and `03_UI_Spec.md` §7.6**, which gave tags a column: six columns and a row's buttons do not fit). Size and Added are hidden under 1,280 px. Measured in the built app at both widths.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `fix(files): fit the files table to the window`
+  - Documents in the same commit: `03_UI_Spec.md` §7.6
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `e74a238`, applied here as `f3422bf` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.51d Manage tags from the tag picker — 4de0d51
+  - Why: `02_AppFlow.md` §13.12 (*Manage tags*): rename, recolour or move a tag, and remove one. Its three channels are built (P11.31, P11.31a), but no row of this block built the screen for them. Found on 29 Dec 2026.
+  - Files: `src/renderer/src/screens/files/useTagPicker.ts`, `src/renderer/src/screens/files/TagPickerView.tsx`, `tests/renderer/files/tag-manage.test.tsx` (new)
+  - Depends on: P11.51c
+  - Acceptance: **Manage tags** in the picker takes the list's place, as **New tag** does: each tag with how many files carry it and **Change**. **Change** opens the tag's form: name, colour and the tag it goes under (`fileTags.save`, with only what changed); a ready-made tag keeps its name and its place, says so, and only its colour changes. **Remove** (managers and partners; not a ready-made tag, nor one with tags under it) asks "Remove the tag {name} from {n} files? No file is deleted." and calls `fileTags.remove`. A refusal is shown beside the field it names. **Done** goes back to the tick boxes, which keep what was ticked.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): manage tags from the tag picker`
+  - Documents in the same commit: `02_AppFlow.md` §13.12, `03_UI_Spec.md` §7.6
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `d8e033f`, applied here as `4de0d51` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.52 Filter as you type, sort and group — cbc779e
+  - Why: 08 §5.4: filter as you type, with sorting and grouping by tag, type or date.
+  - Files: `src/renderer/src/screens/files/filesState.ts` (new), `src/renderer/src/screens/files/useClientFilesTab.ts`, `src/renderer/src/screens/files/ClientFilesTabView.tsx`
+  - Depends on: P11.51a
+  - Acceptance: `filesState.ts` holds pure functions: `filterFiles(files, text, tagIds, kinds)` (every word typed must be in the name, a tag or the note; without regard to case or accents), `sortFiles()` (name, folder, size, modified, added) and `groupFiles()` (by folder, tag, type or month). The tab gains a search box that filters as each key is pressed, the column headers sort, and a **Group by** control. Type groups are Documents, Spreadsheets, PDFs, Pictures, Emails and Other, from the extension. The count shown is "12 of 40 files".
+  - Verify: `npm run gate`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): filter, sort and group the Files tab`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `1f98630`, applied here as `cbc779e` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.52a Test the filter, the sort and the groups — 98f83ff
+  - Why: Split from P11.52 under plan rule 2.
+  - Files: `tests/renderer/files/files-state.test.ts` (new), `tests/renderer/files/client-files-tab.test.tsx`, `src/renderer/src/screens/files/useTagPicker.ts` (*(29 Dec 2026)* the last two added: the tab's use of the functions is tested where the tab is, and the tag picker takes the search's rule for text from `filesState.ts` in place of its own copy)
+  - Depends on: P11.52
+  - Acceptance: The pure functions are tested on made-up files: words in any order, accents, a tag filter with a parent tag (its children count), each sort both ways with ties broken by name, and each grouping, with files that have no tag or no date in a last group. The tab's test covers the search box, each grouping, and each heading pressed giving the order `sortFiles()` gives.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): cover the filter, the sort and the groups`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `bb78f0e`, applied here as `98f83ff` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.53 Tick files and act on many at once — 78a72a1
+  - Why: 08 §5.4: bulk tagging, moving and sealing.
+  - Files: `src/renderer/src/screens/files/useClientFilesTab.ts`, `src/renderer/src/screens/files/ClientFilesTabView.tsx`, `tests/renderer/files/client-files-tab.test.tsx`
+  - Depends on: P11.52
+  - Acceptance: Each row has a tick box, with tick all for the rows shown and **Untick all**. With files ticked, a bar shows "3 files chosen" and **Tags**, **Move**, **Seal** and, for managers and partners with sealed files ticked, **Unseal**. An action that some files can't take says how many it applied to and lists the rest with why. Ticks are kept while the filter changes and dropped when the client changes. *(29 Dec 2026)* Narrowed to what can be built before the dialogs: this task draws the tick boxes and the bar with its count, **Tags…** (the picker of P11.51, for the ticked files) and **Untick all**; **Move…** joins the bar with its dialog (P11.53a, P11.53b), and **Seal…** and **Unseal…** with theirs (P11.54a), where "how many it applied to, and the rest with why" is shown.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): act on many files at once`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `a74af75`, applied here as `78a72a1` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.53a The move dialog for many files — b9c573b
+  - Why: `02_AppFlow.md` §13.12 (*Move*, many): a sub-folder of the same client, or another client. The file dialog (P11.50) moves one file; no row of this block built the dialog for many. Found on 29 Dec 2026.
+  - Files: `src/renderer/src/screens/files/MoveDialog.tsx` (new), `src/renderer/src/screens/files/useMoveDialog.ts` (new), `src/renderer/src/screens/files/MoveDialogView.tsx` (new)
+  - Depends on: P11.53
+  - Acceptance: For the files handed to it: a sub-folder of this client's folder, or, with *Move to another client* ticked, the client picker and that client's own sub-folders, as the file dialog offers them. A sealed or a missing file lies in no folder: before anything is sent the dialog says how many of the files it will move and lists the others with why. **Move** calls `files.move` once with the files that can move. Afterwards it says how many moved; a file that stayed is listed with the main process's reason and the dialog stays open on that list; a name that was taken where a file went, so that the file got a number, is said. A refusal is shown beside the field it names.
+  - Verify: `npm run gate`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the move dialog for many files`
+  - Documents in the same commit: `02_AppFlow.md` §13.12, `03_UI_Spec.md` §7.6
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `ba4cf07`, applied here as `b9c573b` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.53b Open the move dialog from the bar, and test it — 851619a
+  - Why: Split from P11.53a under plan rule 2.
+  - Files: `src/renderer/src/screens/files/ClientFilesTab.tsx`, `src/renderer/src/screens/files/useClientFilesTab.ts`, `src/renderer/src/screens/files/ClientFilesTabView.tsx`
+  - Depends on: P11.53a
+  - Acceptance: The bar's **Move…** opens the dialog for the ticked files. P11.53c's test covers a move within the client, a move to another client, sealed and missing files left out with why, a file that stayed, and a name that got a number.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): open the move dialog from the bar`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `d397d1d`, applied here as `851619a` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.53c Test the move dialog from the bar — 0fbd553
+  - Why: Split from P11.53b under plan rule 2: the hook, the view and the container are that task's three code files.
+  - Files: `tests/renderer/files/move-dialog.test.tsx` (new), `src/renderer/src/screens/files/useMoveDialog.ts`, `src/renderer/src/screens/files/MoveDialogView.tsx` (the last two only for what the test finds)
+  - Depends on: P11.53b
+  - Acceptance: The test ticks files on the tab and opens the dialog from the bar against a stand-in API. It covers a move within the client (one `files.move`, the ticked files by their records), a move to another client into that client's own sub-folders, sealed and missing files left out and listed with why, nothing that can be moved (no **Move**), a file that stayed with its reason, a name that got a number, a refusal beside its field, and the list read again.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): cover the move dialog from the bar`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `336e7ab`, applied here as `0fbd553` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.53d Share the list of named files between the files dialogs — 9a5ced9
+  - Why: the move dialog lists files by name, each over a sentence (why it stays, what it is now called), and the seal dialogs (P11.54) list files the same way. One piece, not a copy in each view. Found on 29 Dec 2026.
+  - Files: `src/renderer/src/screens/files/NamedFiles.tsx` (new), `src/renderer/src/screens/files/MoveDialogView.tsx`
+  - Depends on: P11.53c
+  - Acceptance: `NamedFiles` (a labelled list: each file's name, whole in its hint, over a sentence; it scrolls in its own box past a few) and `DoneButton` live in `NamedFiles.tsx`, visual only; the move dialog draws with them and looks and reads as before: `tests/renderer/files/move-dialog.test.tsx` passes unchanged.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(files): share the list of named files between the files dialogs`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `59d63ed`, applied here as `9a5ced9` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.54 The seal and unseal dialogs — 2ab78b5
+  - Why: 08 §5.5.
+  - Files: `src/renderer/src/screens/files/SealDialog.tsx` (new), `src/renderer/src/screens/files/useSealDialog.ts` (new), `src/renderer/src/screens/files/SealDialogView.tsx` (new)
+  - Depends on: P11.53
+  - Acceptance: **Seal** asks for the category and says what sealing does: "The file is encrypted inside the app and removed from the client's folder. It then opens only through the app, as a read-only copy." **Unseal** (managers and partners) asks for the sub-folder and says: "A plain copy is put in the client's folder, where anyone who can open the folder can read it." For an identity document it asks for a second confirmation. Each shows the files it will act on and, afterwards, any it could not.
+  - Verify: `npm run gate`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the seal and unseal dialogs`
+  - Documents in the same commit: `02_AppFlow.md` §13.12
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `44a3d23`, applied here as `2ab78b5` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.54a Open the seal dialogs from the tab — c842997
+  - Why: Split from P11.54 under plan rule 2.
+  - Files: `src/renderer/src/screens/files/ClientFilesTab.tsx`, `src/renderer/src/screens/files/useClientFilesTab.ts`, `src/renderer/src/screens/files/ClientFilesTabView.tsx` (*(29 Dec 2026)* the view was not in this row as filed: the rows' and the bar's buttons are drawn there, so the test moved to P11.54b under plan rule 2)
+  - Depends on: P11.54
+  - Acceptance: A row's **Seal** or **Unseal**, and the bar's, open the dialog. A row has one of the two in one place, so the buttons line up: **Unseal** on a sealed file (for a manager or a partner; shown but not usable for a member of staff, with who may), **Seal** on any other (not usable on a missing file). The bar offers **Seal…** while a ticked file is in the folder, and **Unseal…** to a manager or a partner while a ticked file is sealed. The table still fits the window at 1,280 px and 1,024 px with the fourth button (P11.51c), measured in the built app. P11.54b's test covers sealing one and many, a member of staff who has no **Unseal**, the identity confirmation, and a file that could not be sealed.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): open the seal dialogs from the tab`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `140b999`, applied here as `c842997` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.54b Test the seal dialogs from the tab — 93cb180
+  - Why: split from P11.54a under plan rule 2: the hook, the view and the container are that task's three code files.
+  - Files: `tests/renderer/files/seal-dialog.test.tsx` (new), `src/renderer/src/screens/files/useSealDialog.ts`, `src/renderer/src/screens/files/SealDialogView.tsx` (the last two only for what the test finds)
+  - Depends on: P11.54a
+  - Acceptance: The test opens the dialogs from a row and from the bar against a stand-in API. It covers sealing one file (the sentence, the category left to the folder's own and a category chosen), sealing many with a sealed and a missing file left out, a file that could not be sealed, one that took a number and one whose plain copy stayed; a member of staff, who can't unseal from a row and has no **Unseal…** on the bar; unsealing with a folder asked for; the identity question (asked by name, gone ahead with, and left sealed with the others still unsealed); refusals; and the list read again.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): cover the seal dialogs from the tab`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7c224f3`, applied here as `93cb180` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.55 Show duplicates and missing files — 97cd950
+  - Why: 08 §5.4: a duplicate notice when the same content is already filed, under this client or another. 08 §5.2: a deleted file is shown as missing, with who added it and when.
+  - Files: `src/renderer/src/screens/files/useClientFilesTab.ts`, `src/renderer/src/screens/files/ClientFilesTabView.tsx`, `tests/renderer/files/client-files-tab.test.tsx`
+  - Depends on: P11.54a
+  - Acceptance: After an add, a notice names each added file whose content is already filed: "Already filed here as … (Accounts)" or "Already filed under another client", never naming a client the person may not see. A row whose content is filed more than once carries a "Copy" badge that lists the others. Missing files are listed last under *Missing from the folder*, each with who added it, when, and when it went missing, with **Forget** for partners (a confirm that says the record and its tags go, and that no file is deleted).
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): show duplicates and missing files`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `6227366`, applied here as `97cd950` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.55a Test the copies, the missing files and Forget — 433154c
+  - Why: split from P11.55 under plan rule 2 *(29 Dec 2026)*: with these cases the tab's test passed 800 lines, which `tests/repo/size-ratchet.test.ts` refuses, and a test file of their own would have been P11.55's fourth code file.
+  - Files: `tests/renderer/files/files-copies.test.tsx` (new)
+  - Depends on: P11.55
+  - Acceptance: Against a stand-in API: the notice after an add (a file filed here, one under a client the person may see, one under a client they may not, which is never named, and one filed nowhere, which isn't in it; one file said as one; put away; replaced by the next add), the Copy badge and the others listed, the missing files last under their own heading in every grouping with their facts, one ticked, the search, **Forget** for a partner with its question (cancelled, gone ahead with), no **Forget** for a manager, a refusal, and the two functions that put "where else" into words.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): cover the copies, the missing files and Forget`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `2976e5f`, applied here as `433154c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.56 Keep the tab live — 14b9318
+  - Why: 08 §5: the app keeps a live index.
+  - Files: `src/renderer/src/screens/files/useClientFilesTab.ts`, `tests/renderer/files/client-files-tab.test.tsx`
+  - Depends on: P11.55
+  - Acceptance: The hook listens for `files.changed` and re-reads when the event names this client or names none; it re-reads when the window gets the focus back, at most once in five seconds. Ticks and the open dialog survive a re-read. The test sends the event and sees the new file.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): keep the Files tab live`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7ffa98d`, applied here as `14b9318` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.56a One list of file kinds for both processes — 4edcd35
+  - Why: P11.57 asks the database for files by kind (documents, spreadsheets, PDFs, pictures, emails, other), and the client's tab groups by the same kinds from a list in the renderer (`filesState.ts`, P11.52). Two lists would drift, and a file would be a spreadsheet on one screen and Other on the next. Filed on cutting `feat/files-screen` *(29 Dec 2026)*.
+  - Files: `src/shared/domain/files.ts`, `src/renderer/src/screens/files/filesState.ts`, `tests/shared/files/kinds.test.ts` (new)
+  - Depends on: P11.52
+  - Acceptance: `FILE_KINDS`, `FILE_KIND_LABELS`, the endings of each kind (`FILE_KIND_ENDINGS`) and `fileKind()` live in the shared files domain; `filesState.ts` passes them on unchanged, so no screen and no test of the renderer's changes. The new test holds the list: six kinds in the screens' order, every ending in lower case with no dot and of one kind only, and Other for anything else.
+  - Verify: `npm run gate`; `npm test -- tests/shared/files tests/renderer/files/files-state.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(files): share the list of file kinds between the two processes`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7b7a093`, applied here as `4edcd35` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.57 Search every client's files — 693a605
+  - Why: 08 §5.3: one Files screen searches every client's files by tag, name, type and date.
+  - Files: `src/main/files/search.ts` (new), `tests/main/files/search.test.ts` (new), `src/shared/contracts/files.ts` (the shapes of a search and its answer; the channel is P11.58's)
+  - Depends on: P11.47, P11.56a
+  - Acceptance: `searchFiles(db, actor, { text, tagIds, kinds, from, to, states, clientId?, sort, page })` answers pages of 50 from the index alone, each row with its client, and the total. Staff get only their own clients' files (`clientScopeSql`), in the count as in the rows. Words must all be found in the name or the note; a parent tag finds its children's files; dates are the file's modified date. The query uses the index's own indexes and never reads the disk; it is timed on 20,000 made-up rows within the list budget of `04_TRD.md` §6.4.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/search.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): search every client's files`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f794fbb`, applied here as `693a605` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.57a Split the files domain's jobs from its handlers — 7b72ecb
+  - Why: `src/main/ipc/files.ts` stood at 742 lines of the 800 the size ratchet allows (P4.17), and the seventh branch's lessons say to split it before a task adds a channel to it (`HANDOVER.md`). P11.58 adds one, and the next two branches add more. Filed on building `feat/files-screen` *(29 Dec 2026)*.
+  - Files: `src/main/ipc/files.ts`, `src/main/ipc/files-jobs.ts` (new)
+  - Depends on: P11.27, P11.28
+  - Acceptance: The scan and the listening as jobs (`scanJob()`, `watchJob()`), with what only they and Scan now use (`scanWhenReady()`, the words for the log, the watch host), are in `files-jobs.ts`, moved word for word. `files.ts` keeps every handler and registers both jobs as before, and passes on the names tests and other files import from it (`FILES_SCAN_JOB`, `SCAN_TIMING`, `FILES_WATCH_JOB`, `WATCH_TIMING`, `setWatchHost`), so no test and no other file changes. No behaviour changes: the files domain's tests pass as they are.
+  - Verify: `npm run gate`; `npm test -- tests/main/files tests/main/access/files.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(files): split the files domain's jobs from its handlers`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `ba2fbc4`, applied here as `7b72ecb` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.58 The channel `files.search` — f8b6f8b
+  - Why: The access matrix (P1.47a): a list drawn from clients' records is client-scoped, proved by what it shows.
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access/files.test.ts`
+  - Depends on: P11.57, P11.57a
+  - Acceptance: `files.search` (read, staff) is proved client-scoped with a `shows` function: the outsider's answer and its total leave the client's files out; the assigned member of staff, a manager and a partner see them. `unavailable` while the switch is off.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the files.search channel`
+  - Documents in the same commit: `02_AppFlow.md` §11.4
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8c42949`, applied here as `f8b6f8b` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.58a Share the files columns and the place's notice between the two files lists — ee54efa
+  - Why: P11.59's list shows "the columns of the client's tab with the client first" and, with no location chosen, "the words of P11.49". Both are drawn inside `ClientFilesTabView.tsx`, and a second copy would drift. Filed on building `feat/files-screen` *(29 Dec 2026)*.
+  - Files: `src/renderer/src/screens/files/filesKit.tsx` (new), `src/renderer/src/screens/files/ClientFilesTabView.tsx`
+  - Depends on: P11.55
+  - Acceptance: `filesKit.tsx` holds, moved word for word, the columns File, Folder, Size, Modified and Added (`fileDataColumns()`, which can be told to keep an order the main process made) and the notice with its one step (`FilesNoticeBanner`, which on the list of every client's files says "the client folders" and leaves out what is only true of one client's tab). The client's tab draws both from there and looks and reads exactly as before: its tests pass unchanged. Visual only.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(files): share the files columns and the place's notice`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `9765bc5`, applied here as `ee54efa` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.58b Share the opening of a file and the keeping live between the two files lists — 73a5582
+  - Why: both lists open a file by its record and show it in its folder, with the same words when a file is shown instead of opened, and both are kept live the same way (P11.56). Filed with P11.58a *(29 Dec 2026)*.
+  - Files: `src/renderer/src/screens/files/useFileOpening.ts` (new), `src/renderer/src/screens/files/useLiveFiles.ts` (new), `src/renderer/src/screens/files/useClientFilesTab.ts`
+  - Depends on: P11.49, P11.56
+  - Acceptance: `useFileOpening()` holds `files.open` and `files.show` with their toasts, and `useLiveFiles(readAgain, concerns)` the listening for `files.changed` and for the window's return, each moved word for word; the client's tab uses both and says which events are its own, and its tests pass unchanged. `tagsById()` is exported where it is, for the second list to name tags by.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(files): share the opening of a file and the keeping live`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `e255e66`, applied here as `73a5582` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.59 The Files list across clients — b9bd62d
+  - Why: 08 §4, §5.3: Clients gains the tab Files.
+  - Files: `src/renderer/src/screens/files/FilesTab.tsx` (new), `src/renderer/src/screens/files/useFilesTab.ts` (new), `src/renderer/src/screens/files/FilesTabView.tsx` (new)
+  - Depends on: P11.58, P11.56, P11.58a, P11.58b
+  - Acceptance: A list of files across clients: a search box, filters for tags, type, date and state (present, sealed, missing), the columns of the client's tab with the client first, sorting, and paging **Previous** / **Next**. A row opens the file, shows it in its folder, or goes to its client's Files tab. Ticked rows take **Tags** and **Seal**. The search is sent 300 milliseconds after the last key. Empty: "No files match"; with no location chosen, the words of P11.49. The view calls nothing.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the Files list across clients`
+  - Documents in the same commit: `02_AppFlow.md` §11.4, `03_UI_Spec.md` §7.6
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7ccf02e`, applied here as `b9bd62d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.59a Give the Clients screen its Files tab behind the switch, and test it — 5fc7381
+  - Why: The sidebar stays at 16 entries (OD-67; 08 §4), so Files is a tab of Clients, chosen by the route as Communications' tabs are. Split from P11.59 under plan rule 2.
+  - Files: `src/renderer/src/screens/clients/ClientsScreen.tsx`, `src/renderer/src/screens/clients/ClientsScreenView.tsx` (a place for the strip under the title; no `ClientsTabsView.tsx`: the container draws the `Tabs` itself, as Security's and Activity's do), `tests/renderer/files/files-tab.test.tsx` (new)
+  - Depends on: P11.59
+  - Acceptance: With the switch on (`currentSwitches()`, P11.8c), the Clients screen draws a tab strip, *Clients* and *Files*, under its title; `#/clients?tab=files` shows the Files list and anything else the client list as today. With the switch off there is no strip and the screen is exactly today's. The strip is a `Tabs` with the arrow keys of the others. The test covers both settings, the route and a member of staff who sees only their own clients' files.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files tests/renderer/clients tests/renderer/router.test.ts`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): give the Clients screen its Files tab`
+  - Documents in the same commit: `02_AppFlow.md` §9, §11.4
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `de8d045`, applied here as `5fc7381` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.59c Test the Files list across clients — c537cec
+  - Why: P11.59 built the list with no test of its own, and P11.59a's test holds the tabs. Split from P11.59 under plan rule 2 *(29 Dec 2026)*.
+  - Files: `tests/renderer/files/files-list.test.tsx` (new), `src/renderer/src/screens/files/useFilesTab.ts` (what the test finds)
+  - Depends on: P11.59, P11.59a
+  - Acceptance: Against a stand-in API: what is listed and asked for; the search sent 300 ms after the last key, once; each filter sent at once and the page started again; the two days, and nothing searched for while the first is after the last; the clear button; the order asked of the main process and drawn as it comes; the pages, with the page shown kept while the next is read; a row's three ways on; the ticks from page to page, **Tags…** and **Seal…**; the list kept live and found as it was left; empty, failed, and each state of the client folders by role.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): cover the Files list across clients`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `44e2fed`, applied here as `c537cec` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.59b Let Go to… find the Files list — 7ba4f05
+  - Why: `02_AppFlow.md` §8.4: every screen a person can reach is found by Go to… (Ctrl K). The Files list is a tab, not a route, so it needs a provider of its own (`navigation/searchProviders.ts`). Split from P11.59a under plan rule 2.
+  - Files: `src/renderer/src/screens/files/searchProvider.ts` (new), `src/renderer/src/navigation/searchProviders.ts`, `tests/renderer/files/files-tab.test.tsx`
+  - Depends on: P11.59a
+  - Acceptance: With the switch on (`currentSwitches()`), typing "files" in Go to… offers "Files: every client's files", which opens `clients { tab: 'files' }`. With the switch off the provider is not one of Go to…'s providers (`searchProvidersFor(switches)`, as the client's tabs and the Settings sections are listed for a copy's switches), so it gives nothing and Go to… is exactly today's. The provider calls no channel. `tests/renderer/slots.test.tsx` passes.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files tests/renderer/slots.test.tsx`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): let Go to… find the Files list`
+  - Documents in the same commit: `02_AppFlow.md` §8.4
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5854a27`, applied here as `7ba4f05` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.59d Say "The first day is after the last day." from one place — bb56e86
+  - Why: The *Full check* of `feat/files-screen` failed at its first run (on `6e209ee`, 29 Dec 2026) on one case of 8,257: `tests/shared/duplicate-messages.test.ts`. P11.59's hook wrote out the sentence the search already refuses with (P11.57), so 31 sentences were written in both `src/main` and `src/renderer`, above the 30 that P2.25 holds. A sentence both sides say lives in `src/shared/domain/` and is imported by both.
+  - Files: `src/shared/domain/files.ts`, `src/main/files/search.ts`, `src/renderer/src/screens/files/useFilesTab.ts`
+  - Depends on: P11.59b
+  - Acceptance: `DAYS_OUT_OF_ORDER` in `src/shared/domain/files.ts` is the sentence; the search's refusal and the list's own check both use it; `tests/shared/duplicate-messages.test.ts` passes at 30. Nothing a person sees changes.
+  - Verify: `npm run gate`; `npm test -- tests/shared tests/main/files/search.test.ts tests/renderer/files`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(files): say the days' refusal from one place`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7104759`, applied here as `bb56e86` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.60 Read what the clipboard holds to file — b1d800c
+  - Why: 08 §5.4: add a file by paste. The main process reads the clipboard itself, so no path comes from a screen (`04_TRD.md` §5.8).
+  - Files: `src/main/files/clipboard.ts` (new), `tests/main/files/clipboard.test.ts` (new)
+  - Depends on: P11.36
+  - Acceptance: `readClipboardForFiling()` gives a file copied in File Explorer (the clipboard's `FileNameW`, one file), a file copied in Finder (`public.file-url`), a picture as PNG, or nothing. The two parsers are pure and tested on made-up buffers: a UTF-16 name ended by a null; a `file://` address with escapes; anything else gives nothing. Electron's clipboard is behind a seam with a stand-in for tests, loaded only when a call needs it.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/clipboard.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): read what the clipboard holds to file`
+  - Risk: low: Windows gives one copied file through Electron, not several. Guard: the tab says "Paste files one at a time", and A26 checks it.
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `6d79955`, applied here as `b1d800c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.60a The channel `files.paste` — 57a6918
+  - Why: The access matrix (P1.47a). Split from P11.60 under plan rule 2.
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access/files.test.ts`
+  - Depends on: P11.60
+  - Acceptance: `files.paste` (write, staff) takes `{ clientId, subFolder?, sealAs? }`, reads the clipboard and adds what it holds with `addFiles()`; a picture is saved as "Pasted picture 2026-12-25 1432.png", the time in the practice's time zone. Nothing to file answers `invalid`, "There is nothing on the clipboard that can be filed." Proved client-scoped, the clipboard a stand-in. `unavailable` while the switch is off.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the files.paste channel`
+  - Documents in the same commit: `02_AppFlow.md` §11.17
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `e58b3d3`, applied here as `57a6918` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.61 The channel `files.addDropped` — a9aea9c
+  - Why: 08 §5.4: add a file by dragging it in. A dropped file's path is known only to Chromium; the bridge, not the page, reads it (P11.61a), and this channel takes what the bridge read.
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access/files.test.ts`
+  - Depends on: P11.60a
+  - Acceptance: `files.addDropped` (write, staff) takes `{ clientId, subFolder?, sealAs?, paths }` with 1 to 500 paths (the most one add takes, the owner's answer of 27 Dec 2026, OD-161; the row said 50, from before it) and hands them to `addFiles()`, which checks each as it checks a chosen file: absolute, a regular file, not a link, not inside the app's data, at most 200 MB. A folder is skipped with "Only files can be added". Proved client-scoped. `unavailable` while the switch is off. Until P11.61a nothing can call it from a page.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/main/malformed-input.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): add the files.addDropped channel`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `1c22909`, applied here as `a9aea9c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.61d Test the channels for pasted and dropped files — 0d029fe
+  - Why: P11.60a and P11.61 each have their three files (the contract, the handlers, the access test), so how the two channels behave through the registry is its own task.
+  - Files: `tests/main/files/paste-drop-channels.test.ts` (new)
+  - Depends on: P11.61
+  - Acceptance: Through the real handlers, against a stand-in clipboard and real files in a scratch place: a picture is saved under the minute it was pasted in the UK, with no copy left behind; a copied file and dropped files are added as chosen ones are, to the sub-folder named or sealed; a folder and a file that has gone are skipped with why; everything that would refuse a request is settled before the clipboard is read or a file is looked at; open screens are told once when anything was added and not otherwise; both are refused while the app is read-only, while the switch is off and signed out.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/paste-drop-channels.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): cover the channels for pasted and dropped files`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5ea6694`, applied here as `0d029fe` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.61a Let the bridge, and only the bridge, read dropped files' paths — 7435e32
+  - Why: `04_TRD.md` §5.8: file paths never come from the renderer. Electron gives a dropped file's path only to code that holds the real `File` object (`webUtils.getPathForFile`), so the preload reads it, and the page can pass files but never a path of its own making.
+  - Files: `src/shared/ipc/bridge.ts`, `src/preload/index.ts`, `tests/preload/bridge.test.ts` (the bridge's own test since P11.8bb; the row had named a new one)
+  - Depends on: P11.61
+  - Acceptance: The bridge gains `addDropped(req, files)`: the preload reads each file's path with `webUtils.getPathForFile`, invokes `files.addDropped` with the paths, and names each file that has none among the skipped; with none left it answers `invalid` without a call. `BRIDGE_ONLY` (in `bridge.ts`) lists the channels only the bridge may call, `files.addDropped`, and the bridge's `invoke` refuses them with `forbidden`, so a page can never send that channel a path. `window.aeterna` is now `{ invoke, on, info, addDropped }`. The test runs the preload against a stand-in for Electron: it holds the list, that `invoke` refuses what is on it without a call, and that a page can send a path neither in the request nor as a file it made up.
+  - Verify: `npm run gate`; `npm test -- tests/preload tests/tools/process-boundary.test.ts tests/contract.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): let the bridge read dropped files' paths`
+  - Documents in the same commit: `04_TRD.md` §5.6, §5.8 and §9.8
+  - Risk: medium: a new member of the bridge. Guard: it takes `File` objects only, the channel behind it is refused to `invoke`, and the main process checks every path as it checks a chosen file.
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7316a8c`, applied here as `7435e32` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.61e Move adding files out of the tab's hook — ae47210
+  - Why: Drop and paste add two more ways of adding to a hook of 370 lines that already holds everything else the tab does.
+  - Files: `src/renderer/src/screens/files/useAddingFiles.ts` (new), `src/renderer/src/screens/files/useClientFilesTab.ts`
+  - Depends on: P11.61a
+  - Acceptance: `useAddingFiles(clientId, list)` holds where new files go, `files.add`, what is said of an add, and the notice for files filed already, moved word for word; `useClientFilesTab()` hands on what it returns. Nothing a person sees changes, and the tab's tests pass unchanged.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(files): give adding files a hook of its own`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `2d8e160`, applied here as `ae47210` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.61f Let a table's row say which it is — c4a536a
+  - Why: A drop goes to the sub-folder of the row under the pointer (P11.61b), and a row of `GlassTable` says nothing of which it is.
+  - Files: `src/renderer/src/components/ui/GlassTable.tsx`, `tests/renderer/ui.test.tsx`
+  - Depends on: P11.61e
+  - Acceptance: Each row's element carries its `rowKey` as `data-row-key`. Nothing a person sees changes.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/ui.test.tsx tests/renderer/design`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(ui): let a table's row say which it is`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `33820a9`, applied here as `c4a536a` with `git am`. It met a line this repository had changed, and was put in by hand there: both changes stand. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.61b Drop files on the tab — 669e716
+  - Why: 08 §5.4. Split from P11.61a under plan rule 2.
+  - Files: `src/renderer/src/lib/api.ts`, `src/renderer/src/screens/files/useAddingFiles.ts`, `src/renderer/src/screens/files/ClientFilesTabView.tsx`
+  - Depends on: P11.61f
+  - Acceptance: `lib/api.ts` gains `addDropped()`, the one way a screen reaches the bridge's new member. Files dragged over the tab show a drop area, "Drop to add to …" with the sub-folder a row or group under the pointer names, else where new files go; with *Identity document (sealed)* chosen a drop is sealed wherever it lands, so an identity document never goes in the open by where the pointer was; dropping adds them and shows what was added and skipped, as **Add files** does. Dropping a folder, or anything that isn't a file, says so. The area is also reachable without a pointer: **Add files** does the same.
+  - Verify: `npm run gate`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): drop files on the Files tab`
+  - Documents in the same commit: `02_AppFlow.md` §11.17, `04_TRD.md` §5.7
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `85c24da`, applied here as `669e716` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.61c Test dropping files — 545ed6b
+  - Why: Split from P11.61b under plan rule 2.
+  - Files: `tests/renderer/files/drop.test.tsx` (new)
+  - Depends on: P11.61b
+  - Acceptance: The test drops made-up files on the tab against a stand-in bridge: they are added to the sub-folder under the pointer; a drop with no file says so; a refusal is shown in the main process's words.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files tests/renderer/api.test.tsx`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): cover dropping files on the Files tab`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `cdf93fc`, applied here as `545ed6b` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.62 Paste on the tab — 79da3ae
+  - Why: 08 §5.4.
+  - Files: `src/renderer/src/screens/files/useAddingFiles.ts`, `src/renderer/src/screens/files/ClientFilesTabView.tsx`, `tests/renderer/files/paste.test.tsx` (new: the tab's own test is near its 800 lines)
+  - Depends on: P11.61b
+  - Acceptance: **Paste** beside **Add files**, and Ctrl+V (Cmd+V on a Mac) while the focus is in the tab, on its name in the row of tabs or nowhere, and no text box or dialog has it, call `files.paste` for the sub-folder shown. What was pasted is listed as an add is. "There is nothing on the clipboard that can be filed" is shown as a quiet notice, not an error.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): paste on the Files tab`
+  - Documents in the same commit: `02_AppFlow.md` §11.17
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `de05bd4`, applied here as `79da3ae` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.62a Say drop and paste where there are no files yet, and keep the count on one line — 1cdaea1
+  - Why: "No files yet" told of **Add files** alone; and with **Paste** beside it, a window 1,024 px wide left the count of files a word to a line.
+  - Files: `src/renderer/src/screens/files/ClientFilesTabView.tsx`, `tests/renderer/files/client-files-tab.test.tsx`
+  - Depends on: P11.62
+  - Acceptance: "No files yet" says files can be chosen, dropped or pasted. Under 1,280 px **Open the folder** is its icon, with the same name and a hint; the count of files is on one line at 1,024 px, looked at in the built app.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`; `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `fix(files): keep the tab's count on one line, and say drop and paste`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `fc64abf`, applied here as `1cdaea1` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.63c Let a backup list the client folders’ files, and keep them through the tidy — ae97408
+  - Why: Filed on designing this branch (29 Dec 2026). The tidy removes a day after it was stored every file of the documents store that no backup’s list names (`cleanUpStore()`, `src/main/backup/maintain.ts`), and it reads `entries` alone: the files P11.63 stores under `folders` would have gone from every backup but the newest. No row said so.
+  - Files: `src/main/backup/file.ts`, `src/main/backup/maintain.ts`, `tests/main/backup/client-folders.test.ts` (new)
+  - Depends on: P11.24
+  - Acceptance: The sealed index may hold `folders`, entries like the documents’ with when each file’s content last changed (`modified`); a list that isn’t one is refused as damaged. The header may hold `clientFolders` (P11.63’s shape, with a fourth state, `no_room`). `blobsNeeded()` gives every stored file an index names, in either list, and the tidy goes by it. A backup without them reads as before.
+  - Verify: `npm run gate`; `npm test -- tests/main/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(backup): let a backup list the client folders' files`
+  - Documents in the same commit: `04_TRD.md` §9.6
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `426ec3e`, applied here as `ae97408` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.63d Move the keeping of a file out of `create.ts` — cde8ebc
+  - Why: P11.63 stores a client-folder file exactly as a stored document is stored. The code that does it is private to `create.ts`. Split from P11.63 under plan rule 2.
+  - Files: `src/main/backup/keep.ts` (new), `src/main/backup/create.ts`
+  - Depends on: P11.63c
+  - Acceptance: `keepFile()`, the fingerprints it goes by, `BackupError` and `plainBackupError()` are in `keep.ts`; `create.ts` calls them and gives out the last two as before. Nothing a backup does changes.
+  - Verify: `npm run gate`; `npm test -- tests/main/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(backup): move the keeping of a file out of create.ts`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `128c261`, applied here as `cde8ebc` with `git am`. It met a line this repository had changed, and was put in by hand there: both changes stand. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.63 Put the client folders' files in a backup — ba0cf03
+  - Why: 08 §5.6: a backup will also hold the client folders, encrypted inside the backup and kept once per content.
+  - Files: `src/main/backup/client-folders.ts` (new), `src/main/backup/create.ts`, `tests/main/backup/client-folders.test.ts`
+  - Depends on: P11.63d
+  - Acceptance: A backup's source can name a client-folders location. Each file under it (walked as stored documents are, without working files, dot files and the marker) is encrypted into the backup folder's store, only if the store doesn't already hold that content, and listed in the sealed index under `folders`, with its path inside the location. The header gains `clientFolders`, `{ state: 'included' | 'unreachable' | 'none', listed, stored, bytes, missing }`, covered by its MAC; a backup made before this has none and restores as before. A file that can't be read is listed as missing and the backup goes on. With no location, or one that can't be reached, the backup is made without the folders and says so in the header. `AETBAK03` stays the format. *(Amended on building, 29 Dec 2026.)* The files domain walks the folders and hands the list over (P11.64b), since this domain is below it. A backup is also made without them, as `no_room`, when the backup folder’s drive hasn’t room for what is new in them and 2 GiB to spare, and as `unreachable` when a file gives no answer; a backup folder that lies inside the client folders is left out, or each backup would hold those before it.
+  - Verify: `npm run gate`; `npm test -- tests/main/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(backup): put the client folders' files in a backup`
+  - Documents in the same commit: `04_TRD.md` §9.6
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `702072d`, applied here as `ba0cf03` with `git am`. It met a line this repository had changed, and was put in by hand there: both changes stand. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.63a Record what a backup holds of the client folders (backup migration 0303) — 272ed22
+  - Why: `CLAUDE.md` (*Schema changes only through migrations*). The Backups list says what each backup holds.
+  - Files: `src/main/db/migrations/0300_backup/0303_backup_client_folders.ts` (new), `src/main/db/migrations/0300_backup/index.ts`; `src/main/db/schema.generated.ts` (regenerated)
+  - Depends on: P11.63
+  - Acceptance: Migration `0303_backup_client_folders` adds to `backups`: `client_folders` (`none`, `included`, `unreachable` or `no_room`; default `none`), `client_files`, `client_files_bytes` and `client_files_missing` (each not negative, default 0). Rows already there read `none` and 0. One unit with P11.63b.
+  - Verify: `npm run typecheck`, `npm run lint`; the tests run once P11.63b is done
+  - Branch: `feat/client-folders`
+  - Commit: `feat(backup): record what a backup holds of the client folders`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `97f4640`, applied here as `272ed22` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.63b Describe the new backup columns — 3a748b3
+  - Why: `05_Schema.md` §4.3 rules 9 and 11; `tests/main/schema-enums.test.ts`. Split from P11.63a under plan rule 2.
+  - Files: `src/shared/contracts/import-dictionary.ts`, `src/shared/contracts/backup.ts`, `tests/main/schema-enums.test.ts`; `docs/05_Schema.md` — the document edit is not a code file
+  - Depends on: P11.63a
+  - Acceptance: The dictionary labels the four columns. `BACKUP_CLIENT_FOLDERS` is exported from the backup contract and listed under `SHARED`. `05_Schema.md` §4.1's backup row and §6.11.2 gain them. The tests of P11.9a pass. The contract also gains `ClientFoldersPutBack`, what putting them back comes to (used from P11.65).
+  - Verify: `npm run gate`; `npm test -- tests/main/migrate.test.ts tests/main/schema-enums.test.ts tests/main/schema-generated.test.ts tests/main/import/explorer.test.ts tests/docs/schema-doc.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(backup): describe the client-folders columns of backups`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7a43485`, applied here as `3a748b3` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.63e Write what a backup holds of the client folders in its row — a5e38f1
+  - Why: P11.63a’s columns, filled. Split from P11.64 under plan rule 2.
+  - Files: `src/main/backup/create.ts`, `src/main/backup/client-folders.ts`, `tests/main/backup/client-folders.test.ts`
+  - Depends on: P11.63b
+  - Acceptance: The row a backup writes holds the state, the files, their size and how many couldn’t be read, and `none` and zeros for a backup that says nothing of them.
+  - Verify: `npm run gate`; `npm test -- tests/main/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(backup): write what a backup holds of the client folders in its row`
+  - Documents in the same commit: `04_TRD.md` §9.6
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `90c0f4a`, applied here as `a5e38f1` with `git am`. It met a line this repository had changed, and was put in by hand there: both changes stand. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.64 Give every backup the location, and say when it could not be reached — 8f2e322
+  - Why: 08 §5.6. The backup domain is below the files domain, so the files domain hands it the location, as other domains hand in their sources (`src/main/app/cross-domain.ts`).
+  - Files: `src/main/backup/service.ts`, `src/main/backup/client-folders.ts`, `tests/main/backup/client-folders.test.ts`
+  - Depends on: P11.63e
+  - Acceptance: The backup service takes a source for the client folders, `setClientFoldersSource()`, which `registerFilesHandlers()` sets with the switch on: it answers the location's path when `ready`, `unreachable` when chosen but not reached, or `none`. A manual and a scheduled backup both use it, and the row written to `backups` holds the four columns. A backup made while the location was chosen and not reached is still made, is marked `unreachable`, and raises the notice "The last backup doesn't hold the client folders: their place couldn't be reached." With the switch off nothing is set and backups are exactly today's. `service.ts` stays under 800 lines. *(Amended on building, 29 Dec 2026.)* The files domain's side is P11.64b; a backup found in the folder and listed again has its columns from its header; and the notice has words for `no_room` too.
+  - Verify: `npm run gate`; `npm test -- tests/main/backup tests/repo/size-ratchet.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(backup): give every backup the client-folders location`
+  - Documents in the same commit: `02_AppFlow.md` §12 (Backups)
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `aeb8db7`, applied here as `8f2e322` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.64a Let a walk start above a client’s folder and go as deep — eb7ee19
+  - Why: The backup walks from the place’s top, one level above a client’s folder, so MAX_DEPTH (12) would leave out the deepest folder the scan indexes. Split from P11.64b under plan rule 2.
+  - Files: `src/main/files/walk.ts`, `tests/main/files/walk.test.ts`
+  - Depends on: P11.64
+  - Acceptance: `walkFolder()` and `filesUnder()` take `maxDepth` in place of MAX_DEPTH, and count what lies deeper as before.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/walk.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): let a walk say how deep it goes`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `fccf446`, applied here as `eb7ee19` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.64b Hand the backup domain the client folders’ place and files — 87c164d
+  - Why: 08 §5.6; P11.64’s other side.
+  - Files: `src/main/files/for-backups.ts` (new), `src/main/ipc/files.ts`, `tests/main/files/for-backups.test.ts` (new)
+  - Depends on: P11.64a
+  - Acceptance: `clientFoldersForBackup()` answers `none` while no place is chosen, `unreachable` while this PC can’t use it, and otherwise its path, every file the scan would index from the top down (loose files and folders that are no client’s among them, the marker not), how much couldn’t be looked at, and whether the place is still there. `registerFilesHandlers()` hands it over with the switch on, and takes it away with the switch off.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/for-backups.test.ts tests/main/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): hand backups the client folders`
+  - Documents in the same commit: `04_TRD.md` §9.19
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `a351742`, applied here as `87c164d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.64c Let a partner start lost client folders again in an empty folder — 9c50567
+  - Why: Found on building this branch: the case the backup is for couldn’t be put right. When the drive that held the client folders is lost, *Choose* is refused because the practice has a place, and *Connect this PC* refuses an empty folder to everyone, so there was nowhere to put the files back. 08 §5.6 says a restore puts the folders back.
+  - Files: `src/main/ipc/files.ts`, `src/main/files/folders.ts`, `tests/main/files/connect-location.test.ts`
+  - Depends on: P11.64b
+  - Acceptance: A partner who connects an empty folder is asked, in words that say to choose the folder that holds them if they still exist, and what starting again there does; the token is good only for a folder asked about as empty and empty still. On the partner’s word the folder is marked with the practice’s id, this PC is connected, it is audited as `files.location.startAgain`, and every client’s folder is recorded as not made yet, so that the next pass makes each one; the files’ own records stay. A manager is refused, in words that say a partner can.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/connect-location.test.ts tests/main/files/choose-location.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): let a partner start lost client folders again`
+  - Documents in the same commit: `04_TRD.md` §9.19, `02_AppFlow.md` §12.2
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f1a4a01`, applied here as `9c50567` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.65 Test a backup's client-folder files, and put them back — 759a72d
+  - Why: 08 §5.6: a restore puts the folders back. A restore replaces the database at the next start; the folders are plain files outside the app's data, so they are put back by an action of their own, into the place this PC is connected to.
+  - Files: `src/main/backup/client-folders.ts`, `src/main/backup/restore.ts`, `tests/main/backup/client-folders.test.ts`
+  - Depends on: P11.64c
+  - Acceptance: `client-folders.ts` holds `checkFolderEntries()` and `restoreClientFolders()`. *Test this backup* also decrypts every listed client-folder file and checks its fingerprint, reporting how many are missing from the store or damaged, as it does for stored documents; `restore.ts` only calls it and stays under 800 lines. `restoreClientFolders(backup, keys, target, onProgress)` writes each listed file under `target` at its path: a file already there with the same content is left; a different file already there keeps its name and the restored one gets a number; nothing is deleted or overwritten. A path that would leave `target` is refused (`safeParts`). It answers how many were put back, were already there, were missing and were damaged. *(Amended on building, 29 Dec 2026.)* The files domain puts each file in its place (P11.65c), which this row only calls; it also answers how many the place wouldn’t take, and stops, saying so, when the place goes or its drive is full.
+  - Verify: `npm run gate`; `npm test -- tests/main/backup tests/repo/size-ratchet.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(backup): test and put back a backup's client-folder files`
+  - Documents in the same commit: `04_TRD.md` §9.6
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `2f633d5`, applied here as `759a72d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.65c Put a file back at its place in the client folders — 5a15134
+  - Why: P11.65’s other side: what is written in the client folders is the files domain’s (`place.ts`). Split from P11.65 under plan rule 2.
+  - Files: `src/main/files/put-back.ts` (new), `tests/main/files/put-back.test.ts` (new)
+  - Depends on: P11.65
+  - Acceptance: As P11.65 says of each file. The folders on the way are made; a file or a link with a folder’s name is never followed or replaced. A place outside, or a name the scan passes over, is refused. A file put back has the date its content last changed. One put back under a number is found again by its content, so putting a backup back twice adds nothing. A name from a Mac that Windows can’t hold is put back with `_` for what it refuses.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/put-back.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): put a file back at its place in the client folders`
+  - Documents in the same commit: `04_TRD.md` §9.19
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `0732fec`, applied here as `5a15134` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.65d Hand the backup domain what puts files back — 14874b5
+  - Why: Joins P11.65 and P11.65c.
+  - Files: `src/main/backup/client-folders.ts`, `src/main/files/for-backups.ts`, `tests/main/files/for-backups.test.ts`
+  - Depends on: P11.65c
+  - Acceptance: The place P11.64b hands over also gives what puts files back there.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/for-backups.test.ts tests/main/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): hand backups what puts files back`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `acfc6ed`, applied here as `14874b5` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.65e Count the client folders’ files in the job’s progress — b2288ca
+  - Why: The progress bar has words for each stage of a job and none for `clientFolders`, which a backup (P11.63) and its test (P11.65) now have.
+  - Files: `src/shared/ipc/events.ts`, `src/renderer/src/components/system/backups/BackupProgress.tsx`, `tests/renderer/backup/put-back-words.test.tsx` (new)
+  - Depends on: P11.65d
+  - Acceptance: A backup says "Storing client-folder files: 5 of 1,240" and a test "Reading back every client-folder file: 5 of 1,240". The progress event carries the contract’s own type, so that P11.65f’s new job needs no second list.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(backup): count the client folders' files in the progress`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `d2a3349`, applied here as `b2288ca` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.65f Give putting the client folders back its own job — 1ec66a3
+  - Why: P11.65a runs it as a backup job, one at a time with the others; "Preparing a restore" would be wrong. Split from P11.65a under plan rule 2.
+  - Files: `src/shared/contracts/backup.ts`, `src/main/backup/service.ts`, `src/renderer/src/components/system/backups/BackupProgress.tsx`
+  - Depends on: P11.65e
+  - Acceptance: The kind `putBack`: "Putting the client folders back" on the bar, "Putting files back: 5 of 1,240" beneath it, and "The client folders are being put back right now. Try again when it has finished." to anyone who starts another job. P11.65h and P11.65i test the words.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/backup tests/main/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(backup): give putting the client folders back its own job`
+  - Documents in the same commit: `02_AppFlow.md` §13.3
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7c58ad6`, applied here as `1ec66a3` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.65a The channel `backup.restoreClientFolders` — 81da3d7
+  - Why: Restoring is a partner's action, as every restore is (`01_PRD.md` §3.2).
+  - Files: `src/shared/contracts/backup.ts`, `src/main/ipc/backup.ts`, `tests/main/access-matrix.test.ts`
+  - Depends on: P11.65f
+  - Acceptance: `backup.restoreClientFolders` (write, partners, password just entered again as a restore asks) takes a backup in the list by its id, or the token of a backup file chosen in the main process's dialog, never a path, and puts its client-folder files back into the location this PC is connected to (`ready`), with progress on `backup.progressed`. It is refused while no location is `ready`, with "Choose or connect the client folders' place first (Settings → Client folders)." Audited with the counts. Classified *no client data*, as the other whole-database channels are. `ipc/backup.ts` stays under 800 lines.
+  - Verify: `npm run gate`; `npm test -- tests/main/access-matrix.test.ts tests/main/malformed-input.test.ts tests/main/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(backup): add the channel that puts client folders back`
+  - Documents in the same commit: `02_AppFlow.md` §13.3
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `838a4ed`, applied here as `81da3d7` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.65l Keep putting the client folders back open while the app is read-only — a53b0e4
+  - Why: `01_PRD.md` §6.3 keeps backups and restores (`backup.*`) open when the licence has lapsed, so that a practice can always get its own records back; P1.55 pins the list by name (`tests/main/licence/handlers.test.ts`). Split from P11.65a under plan rule 2.
+  - Files: `src/shared/contracts/backup.ts`, `tests/main/licence/handlers.test.ts`
+  - Depends on: P11.65a
+  - Acceptance: `backup.restoreClientFolders` is flagged `allowWhenReadOnly` and pinned in the policy table's row for backups.
+  - Verify: `npm run gate`; `npm test -- tests/main/licence/handlers.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(backup): let client folders be put back while read-only`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `3b64bb9`, applied here as `a53b0e4` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.65g Give the list what each backup holds of the client folders — 00ff6ae
+  - Why: P11.65b shows it. Split from P11.65b under plan rule 2.
+  - Files: `src/shared/contracts/backup.ts`, `src/main/backup/service.ts`, `tests/renderer/backup/kit.tsx`
+  - Depends on: P11.65l
+  - Acceptance: `backup.list` gives each backup’s state, how many client-folder files it holds and how many couldn’t be read, from its row. P11.65h tests it.
+  - Verify: `npm run gate`; `npm test -- tests/main/backup tests/renderer/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(backup): give the list what each backup holds of the client folders`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `057afda`, applied here as `00ff6ae` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.65h Cover putting the client folders back through the registry — 1434673
+  - Why: P11.65a’s test. Split from it under plan rule 2.
+  - Files: `tests/main/backup/put-back-channel.test.ts` (new)
+  - Depends on: P11.65g
+  - Acceptance: Through the real registry and real files: from the list and from a chosen file; partners alone, with the password confirmed; each refusal in its own words (another key, a changed header, a backup without them, a file gone, no place ready, the switch off); the job’s progress; the audit entry with its counts and no path; and a second time changing nothing.
+  - Verify: `npm run gate`; `npm test -- tests/main/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `test(backup): cover putting the client folders back`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `2eeed06`, applied here as `1434673` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.65i Say in the list of backups what each holds of the client folders — bbad4ee
+  - Why: P11.65b’s visual parts. Split from it under plan rule 2.
+  - Files: `src/renderer/src/components/system/backups/BackupTable.tsx`, `src/renderer/src/components/system/backups/putBackWords.ts` (new), `tests/renderer/backup/put-back-words.test.tsx`
+  - Depends on: P11.65h
+  - Acceptance: With the switch on, *Holds* says "Client folders: 1,240 files", "Client folders: not reached" or "Client folders: no room for them", and nothing for a backup made without them; a row can have a button that puts them back, for a backup that holds them, is there and was made with this key. `putBackWords()` says what putting them back came to: how many, which got a number, which aren’t back and why, and what to do when it stopped.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(backup): say what each backup holds of the client folders`
+  - Documents in the same commit: `02_AppFlow.md` §13.3, `03_UI_Spec.md` §7
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f1ad23f`, applied here as `bbad4ee` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.65b Settings → Backups: what a backup holds, and Put the client folders back — 72588ae
+  - Why: 08 §5.6. The person must be able to see whether a backup holds the folders, and to put them back after a restore.
+  - Files: `src/renderer/src/screens/settings/useBackupsSection.ts`, `src/renderer/src/screens/settings/BackupsSectionView.tsx`, `tests/renderer/backup/client-folders.test.tsx` (new)
+  - Depends on: P11.65i, P11.16a
+  - Acceptance: With the switch on, each backup in the list says "Client folders: 1,240 files" or "Client folders: not reached", and nothing for a backup made before. After a restore, and at any time from a backup's row, **Put the client folders back…** (partners) says where they will go and that nothing there is overwritten, asks for the password, shows the progress and then the counts. With the switch off the section is exactly today's. *(Amended on building, 29 Dec 2026.)* Also from a backup file anywhere (**Put client folders back from a file…**), since a backup restored on a new PC from a USB drive isn’t in the list; with no place ready on this PC the button leads to Settings → Client folders; and the files are looked for at once afterwards.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/backup`; when a screen changed, `npx electron-vite build` and `AETERNA_CLIENT_FOLDERS=1 npm run smoke`, with a look at the new screenshots
+  - Branch: `feat/client-folders`
+  - Commit: `feat(backup): show and put back a backup's client folders`
+  - Documents in the same commit: `02_AppFlow.md` §12 (Backups), §13.3
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `a523662`, applied here as `72588ae` with `git am`. It met a line this repository had changed, and was put in by hand there: both changes stand. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.65j Say the drive is full, not that a document is damaged, when preparing a restore — e0d6e39
+  - Why: Found on building P11.65: `stageRestore()` takes any failure while it writes a document for a damaged one, so on a full drive the restore was prepared without it, with "1 stored document is damaged and can’t be put back". The words for a full drive are there and were never reached from here.
+  - Files: `src/main/backup/restore.ts`, `tests/main/backup/restore-full-drive.test.ts` (new)
+  - Depends on: P11.65b
+  - Acceptance: A write the drive refuses while a document is prepared stops the restore with the drive’s own words (`ENOSPC`: "There isn’t enough space on this PC’s drive to prepare the restore. Free some space and try again."), and nothing is left waiting. Only what the backup itself gives is called damaged.
+  - Verify: `npm run gate`; `npm test -- tests/main/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `fix(backup): tell a full drive from a damaged document`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `00805d4`, applied here as `e0d6e39` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.65k Say in the backup folder’s README that it holds the client folders’ files — 4b50663
+  - Why: The README says the `documents` folder holds the stored documents alone, and is written again only when it names another key.
+  - Files: `src/main/backup/store.ts`, `tests/main/backup/store-notes.test.ts` (new)
+  - Depends on: P11.65j
+  - Acceptance: It names both, and is written again whenever it would say something else.
+  - Verify: `npm run gate`; `npm test -- tests/main/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(backup): say in the README that client-folder files are there`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `ec1627c`, applied here as `4b50663` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.66b Say at once that the client folders have gone, when a step on them is refused — 515e187
+  - Why: Found while driving P11.66’s flow (30 Dec 2026): with the place deleted, **Scan now** and **Open the folder** in Settings → Client folders were refused in words, but the section went on saying *Ready* until it was next read, so **Connect this PC…** wasn’t offered.
+  - Files: `src/renderer/src/screens/settings/useClientFoldersSection.ts`, `tests/renderer/files/client-folders-section.test.tsx`
+  - Depends on: P11.65k
+  - Acceptance: A refused scan or a refused opening reads where the place stands again, beside the reason, so the section says the place can’t be reached and offers its steps. Nothing else is read again.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`
+  - Branch: `feat/client-folders`
+  - Commit: `fix(files): read the place again when a step on it is refused`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `19f47b5`, applied here as `515e187` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.66 Drive client folders end to end in the built app — 1074c87
+  - Why: `CLAUDE.md` (*Verification gates, exactly*): `npm run smoke` when a screen changed. The flows drive the built app on a new data folder (`e2e/flows/`).
+  - Files: `e2e/flows/client-files.mjs` (new), `e2e/launch.mjs`
+  - Depends on: P11.65b, P11.62, P11.59a
+  - Acceptance: A flow, run with the switch on for that run only (`AETERNA_CLIENT_FOLDERS=1`, P11.8; `launch.mjs` passes it to the flow that asks for it): a partner chooses a made-up location in a temporary folder (the dialog answered by the flow), adds a client, sees its folder and sub-folders on the disk, adds a file, tags it, renames it, finds it in Clients → Files, saves a second file straight into the folder and sees it after **Scan now**, renames that file on the disk and sees its tag kept, seals a file and sees it gone from the folder, unseals it, makes a backup that says it holds the folders, and puts them back into an empty place. Screenshots go to `test-results/flows/client-files/`. `npm run smoke -- --flows` passes with the other four flows unchanged.
+  - Verify: `npm run gate`; `npx electron-vite build`; `npm run smoke -- --flows`
+  - Branch: `feat/client-folders`
+  - Commit: `test(files): drive client folders end to end in the built app`
+  - Documents in the same commit: `04_TRD.md` §12 (the flows)
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `3d8c28a`, applied here as `1074c87` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.66a Put the files domain's audit entries into words — dec8bd0
+  - Why: Found at pass 373, on looking at the audit log in the built app. The log names each entry's action in words (`actionWords()`, `src/shared/domain/aml.ts`): 'Clients · changed', 'Deadlines · marked filed'. An area or a verb it has no words for is read from its key, so the files domain's entries read 'Files · location choose', 'Files · folder record' and 'Files · folders make'. Nobody sees them while the switch is off; they must read properly before it is on.
+  - Files: `src/shared/domain/aml.ts`, `tests/shared/aml/words.test.ts`
+  - Depends on: P11.66
+  - Acceptance: `AREA_WORDS` names the area, and `VERB_WORDS` has words for every action the block writes under `files.` and `fileTags.`: the place chosen, a PC connected, the place confirmed; a folder named, taken, followed, found again and made; folders made in a pass; and each action the later branches add. A test reads the actions from the source (`action: 'files.…'` under `src/main/files/` and in `src/main/ipc/files.ts`) and fails for one that has no words of its own, so a later action can't be missed. The record kinds read as words too (`file_folder`, `file_location`).
+  - Verify: `npm run gate`; `npm test -- tests/shared/aml`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): put the files domain's audit entries into words`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7bbc9fa`, applied here as `dec8bd0` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.67 Write client folders into the guides — dc57935
+  - Why: `01_PRD.md` §4.15 (release documents). A person must be told, before choosing a place, that the folders hold plain files (08 §5.6).
+  - Files: `docs/USER-GUIDE.md`, `docs/ADMIN-GUIDE.md` — documentation only
+  - Depends on: P11.66
+  - Acceptance: The user guide gains *Client files*: the Files tab, adding, dropping and pasting, tags, the Files list, sealing and what a sealed file is, missing files. The admin guide gains *Client folders*: choosing the place (a disk with BitLocker or FileVault; never a cloud sync folder; inside what the practice backs up), connecting another PC, a network share and its limits, the scan, backups and putting folders back, and moving the folders. Both say plainly that anyone who can open the folder can read a plain file there. No real name, client or path is used. *(26 Dec 2026, from P11.28a)* The admin guide's §5 and `tools/licence-generator/README.md` list what keeps working while the app is read-only, in the firm's words: each gains the scan of the client folders (the hourly scan, the scan after a change and **Scan now**), which `01_PRD.md` §6.3 and the `licence.ts` header have listed since P11.28a and P11.28b; the README becomes this row's third file, a document.
+  - Verify: `node scripts/secret-scan.mjs --all`
+  - Branch: `feat/client-folders`
+  - Commit: `docs(files): write client folders into the guides`
+  - Note: *(30 Dec 2026)* Documents only in the Windows repository (`1495db5`): their text came here with the block's documents, `dc57935`.
+
+- [x] P11.68 List stage 1's checks for a real Windows PC and a real Mac — dc57935
+  - Why: 08 §12.4: the build sessions run on Linux; each stage ends with a short list of checks for real PCs.
+  - Files: `docs/RELEASING.md`, `docs/A11-WINDOWS-TEST.md` — documentation only
+  - Depends on: P11.66
+  - Acceptance: `RELEASING.md` gains §3c, *Stage 1 on real PCs* (A26), a numbered list with what to do and what to see: File Explorer and Finder each open a client's folder and a file from the app; a file renamed, and one moved to another sub-folder, in File Explorer and in Finder keeps its tags after **Scan now** (the file ID on NTFS and APFS); the same on a network share (the fingerprint); a change shows within seconds on a local disk without **Scan now**; a file open in Word or Excel while a scan runs; drag in; paste one file and a picture; seal and unseal; a path over 260 characters; a folder name with a trailing dot or a reserved name; a location on an external drive unplugged and plugged in again; OneDrive's folder refused; a backup and Put the client folders back on a second PC. The Windows test sheet points to it. *(26 Dec 2026, from P11.20 and P11.21)* The list also asks for: a file saved over by Word or Excel (the place keeps its record though the file's ID changes); on a Windows Server share with Data Deduplication on, a deduplicated file is indexed; a junction, a symbolic link and a shortcut (`.lnk`) in a client's folder are not indexed and nothing under a junction is; a file a Mac named with an accent (NFD) is indexed once and opens on the Windows PC; the same share scanned from the Mac and from the Windows PC gives the same files, with nothing shown as moved, changed or missing after the second scan; a Mac alias named like a PDF is shown in its folder and not opened (P11.37).
+  - Verify: `node scripts/secret-scan.mjs --all`
+  - Branch: `feat/client-folders`
+  - Commit: `docs(files): list stage 1's checks for real PCs`
+  - Note: *(30 Dec 2026)* Documents only in the Windows repository (`122d58f`): their text came here with the block's documents, `dc57935`.
+
+- [x] P11.69 Bring the specifications in line with stage 1 as built — dc57935
+  - Why: `CLAUDE.md` (the documents are read before every task); 08 §12.1. The numbered documents carry stage 1 as *target* from P11.6; before the switch goes on they must say what the code does.
+  - Files: `docs/01_PRD.md`, `docs/02_AppFlow.md`, `docs/03_UI_Spec.md`, `docs/04_TRD.md`, `docs/05_Schema.md`, `docs/DOMAINS.md`, `docs/08_Client_Files_Messages_Onboarding.md` — documentation only
+  - Depends on: P11.68
+  - Acceptance: Every *target* entry P11.6 wrote for block 11B is read against the code: each becomes *current* with the file it is read from, or is corrected to what was built, with a dated note where the design changed. `08` §5 gains what was learnt. Nothing about a later block is changed. `tests/docs/schema-doc.test.ts` passes.
+  - Verify: `npm test -- tests/docs`; `node scripts/secret-scan.mjs --all`
+  - Branch: `feat/client-folders`
+  - Commit: `docs(files): bring the specifications in line with stage 1 as built`
+  - Note: *(30 Dec 2026)* Documents only in the Windows repository (`de195e8`): their text came here with the block's documents, `dc57935`.
+
+- [x] P11.70 Review stage 1 before it is switched on — dc57935
+  - Why: `CLAUDE.md` (*Review & retrospective gate*), paused until the app is built (OD-64) with one review then; a stage that changes where client files are kept is reviewed before its switch, as each Mac lane was before its merge (passes 348 to 364).
+  - Files: `docs/PASSES.md`, `docs/06_Plan.md` — documentation only
+  - Depends on: P11.69
+  - Acceptance: A clean-slate review of block 11B's code and documents since P11.6, recorded as a *Review* pass: the code against 08 §5 and `01` to `05`; path safety (every path the files domain opens, moves, writes or removes lies inside the location or the store); what leaves the PC (nothing: `tests/main/egress.test.ts`); what the logs and the audit log hold (no path, no file content); the switch off (the app is exactly as before, screen by screen); the three-file rule and the gates of each task. Each finding is filed as a lettered task and done before P11.71.
+  - Verify: `git diff --stat <last-pass-commit> HEAD -- . ':!docs/PASSES.md'` before recording
+  - Branch: `feat/client-folders`
+  - Commit: `docs(passes): record the review of stage 1`
+  - Note: *(30 Dec 2026)* Documents only in the Windows repository (`87ce577`): their text came here with the block's documents, `dc57935`.
+
+- [x] P11.70a Keep the Documents tab’s two other actions on a sealed file: its category, and a partner’s Delete — 5e49d45
+  - Why: P11.70’s first finding. With the switch on the Files tab takes the Documents tab’s place, and nothing in the app could then change what a stored document is filed under, or delete one: `02_AppFlow.md` §11.17 gives the tab `documents.update` and `documents.delete` for a sealed file, and no task had built them. A practice must be able to erase an identity document it should not hold without first putting a plain copy of it in a folder.
+  - Files: `src/renderer/src/screens/files/useFileDialog.ts`, `src/renderer/src/screens/files/FileDialogView.tsx`, `tests/renderer/files/file-dialog.test.tsx`
+  - Depends on: P11.70
+  - Acceptance: A sealed file’s dialog has *Stored under*, with the category it has, and saving sends a changed one to `documents.update` after the name and note. Someone the store lets delete it (a partner) has **Delete the file** at the dialog’s left, as the other forms have their Remove; the app asks first, saying that the record and the tags go too and that it can’t be undone. A file in a folder, or a missing one, has neither.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`; `npm run smoke` with the switch on
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): change a sealed file's category, and let a partner delete it`
+  - Documents in the same commit: `02_AppFlow.md` §13.12, `03_UI_Spec.md` §7.6, `USER-GUIDE.md` §8a
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8942ff9`, applied here as `5e49d45` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.70b Show what is done with files among the documents in Activity — 885326d
+  - Why: P11.70’s second finding: the Activity screen sorts an entry by its record kind and its area (`kindOf()`), and knew neither for the files domain, so every file added, sealed or moved stood under *Other*.
+  - Files: `src/main/records/insights/activity.ts`, `tests/main/insights/activity.test.ts`
+  - Depends on: P11.70a
+  - Acceptance: Entries of the area `files` are documents; choosing or connecting the place is a setting.
+  - Verify: `npm run gate`; `npm test -- tests/main/insights`
+  - Branch: `feat/client-folders`
+  - Commit: `fix(files): show what is done with files among the documents in Activity`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `045b69f`, applied here as `885326d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.70c Settle what the app was stopped in the middle of: the rules, and the walk that tells of it — 83bd811
+  - Why: P11.70’s third finding, noted in `HANDOVER.md` since the seventh branch: a power cut while a file is being sealed leaves the person’s own file in its folder under a working name every scan passes over, so it reads as missing; one while a file is added or unsealed leaves an unfinished copy, which may be of an identity document. Nothing said so and nothing put it right. Split in three under plan rule 2.
+  - Files: `src/main/files/leftovers.ts` (new), `src/main/files/walk.ts`, `tests/main/files/leftovers.test.ts` (new)
+  - Depends on: P11.70b
+  - Acceptance: A file put aside for sealing has a working name of its own kind (`asideName()`). `settleLeftovers()` takes the working files a scan saw. One seen by two scans at least half an hour apart, so that nobody is working on it, is settled: a file put aside is given its name back, or the first numbered one that is free, and an unfinished copy is removed. Only the app’s own names are touched, never a link or a folder, and one that can’t be settled is tried again. The walk tells of the unfinished files it passes over.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): settle what the app was stopped in the middle of`
+  - Documents in the same commit: `04_TRD.md` §9.19
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `b6c032e`, applied here as `83bd811` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.70d Put a file aside under a name that says what it is — 4d67908
+  - Why: P11.70c needs to tell the person’s own file from a copy.
+  - Files: `src/main/files/seal.ts`, `tests/main/files/seal.test.ts`
+  - Depends on: P11.70c
+  - Acceptance: Sealing puts the file aside under `asideName()`; nothing else of sealing changes.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(files): put a file aside under a name that says what it is`
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `ee6fa12`, applied here as `4d67908` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.70e Settle leftovers in each scan of every folder — 3f6f72e
+  - Why: P11.70c’s caller.
+  - Files: `src/main/files/scan.ts`, `src/main/ipc/files-jobs.ts`, `tests/main/files/scan-leftovers.test.ts` (new)
+  - Depends on: P11.70d
+  - Acceptance: A scan of every client’s folder hands over the unfinished files its walk told of, and the scan after one that gave a name back finds the file’s record, with its tags. A scan of the folders that changed settles nothing. The log says how many, and names none.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): settle leftovers in each scan of every folder`
+  - Documents in the same commit: `04_TRD.md` §9.19
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `c29e282`, applied here as `3f6f72e` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.70f Write no plain copy again of a file sealed since the backup — 4a07bf4
+  - Why: P11.70’s fourth finding: a backup made before a file was sealed holds it as the plain file it was, and putting the client folders back would have written it in the open again beside its sealed record.
+  - Files: `src/main/files/put-back.ts`, `src/main/files/for-backups.ts`, `tests/main/files/for-backups.test.ts`
+  - Depends on: P11.70e
+  - Acceptance: A file whose client has one of the same content sealed is counted as already there, and nothing is written. Another client’s file of the same content, and every other file, goes back as before.
+  - Verify: `npm run gate`; `npm test -- tests/main/files tests/main/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `fix(files): write no plain copy again of a file sealed since the backup`
+  - Documents in the same commit: `04_TRD.md` §9.6
+  - Note: *(30 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `11875c1`, applied here as `4a07bf4` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.70ma Hold the main window’s settings with the switches’ argument — 29c4f04
+  - Why: P11.8ba made the main window’s page settings one value with one more setting, the argument that tells the page which switches are on. This repository’s two window tests hold every setting, and a Mac’s own two come last.
+  - Files: `src/main/app/window.ts`, `tests/main/app/displays.test.ts`, `tests/main/app/full-screen.test.ts`
+  - Depends on: P11.70f
+  - Acceptance: both tests hold the argument on every system, and a Mac’s `scrollBounce` and `v8CacheOptions` after it.
+  - Verify: `npm run typecheck`; `npm run lint`; `npm test -- tests/main/app`
+  - Branch: `feat/client-folders`
+  - Commit: `fix(app): give the Mac’s window settings after the switches’ argument`
+  - Note: *(30 Dec 2026)* `29c4f04`. The settings differ from the Windows app’s by those two alone.
+
+- [x] P11.70mb Hold the Documents tab’s rows with the key each now carries — 31702cb
+  - Why: P11.61b gave a table’s rows `data-row-key`, and `screens.test.tsx` holds the Documents tab’s rows on Windows as markup.
+  - Files: `tests/renderer/comms/screens.test.tsx`
+  - Depends on: P11.70f
+  - Acceptance: the held markup gains `data-row-key` on its two rows and nothing else.
+  - Verify: `npm run typecheck`; `npm run lint`; `npm test -- tests/renderer/comms/screens.test.tsx`
+  - Branch: `feat/client-folders`
+  - Commit: `test(comms): hold the Documents tab’s rows with the key each now carries`
+  - Note: *(30 Dec 2026)* `31702cb`. Two lines added.
+
+- [x] P11.70mc Say in the Mac’s words that the drive went, for the client folders too — 5b53545
+  - Why: `keepClientFolders()` puts a failure of the backup folder in the app’s everyday words before it reaches `makeBackup()`, which knows whether the folder is on a Mac’s card or drive (P9.75f). A drive pulled out while client folders are backed up would lose the Mac’s words.
+  - Files: `src/main/backup/client-folders.ts`, `tests/main/backup/client-folders.test.ts`
+  - Depends on: P11.70f
+  - Acceptance: with a drive that stops answering as a file of the client folders is put there, a backup on a Mac says that the drive or network folder was removed or stopped answering, and one on Windows says what it always did; a full drive still gives a backup without them.
+  - Verify: `npm run typecheck`; `npm run lint`; `npm test -- tests/main/backup`
+  - Branch: `feat/client-folders`
+  - Commit: `fix(backup): say in the Mac’s words that the drive went, for the client folders too`
+  - Note: *(30 Dec 2026)* `5b53545`. The words for a drive are in a file of their own, `src/main/backup/mac-drive.ts`, put in with the repair of P11.63’s first patch.
+
+- [x] P11.70md Move the copies a document opens as to a file of their own — c262d10
+  - Why: `documents.ts` is 897 lines here once sealing is in it; the limit is 800 (P4.17).
+  - Files: `src/main/records/comms/documents.ts`, `src/main/records/comms/opened-copies.ts` (new)
+  - Depends on: P11.70f
+  - Acceptance: nothing outside the two files changes; `documents.ts` is under 800 lines.
+  - Verify: `npm run typecheck`; `npm run lint`; `npm test -- tests/main/comms tests/repo`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(comms): move the copies a document opens as to a file of their own`
+  - Note: *(30 Dec 2026)* `c262d10`. 797 lines and 120.
+
+- [x] P11.70me Move the list of backups through a restore to a file of its own — da803ac
+  - Why: `restore.ts` is 817 lines here with the client folders in it.
+  - Files: `src/main/backup/restore.ts`, `src/main/backup/restore-list.ts` (new)
+  - Depends on: P11.70f
+  - Acceptance: nothing outside the two files changes; `restore.ts` is under 800 lines.
+  - Verify: `npm run typecheck`; `npm run lint`; `npm test -- tests/main/backup tests/repo`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(backup): move the list of backups through a restore to a file of its own`
+  - Note: *(30 Dec 2026)* `da803ac`. 763 lines and 62.
+
+- [x] P11.70mf Find a scan in the scan inbox by one rule, for the files domain too — a45b0b7
+  - Why: The files domain files a scan into a client’s folder (P11.70mg), so the check of the scan’s name, and the Mac’s window, icons and refusal, are asked from two places.
+  - Files: `src/main/records/comms/scan-inbox.ts`, `src/main/records/comms/mac-documents.ts`
+  - Depends on: P11.70f
+  - Acceptance: a scan is named by its file name alone; a path, a hidden name, a folder or a kind that isn’t a scan is refused; whether the person may work on the client is settled first.
+  - Verify: `npm run typecheck`; `npm run lint`; `npm test -- tests/main/comms/scan-inbox.test.ts`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(comms): find a scan in the scan inbox by one rule, for the files domain too`
+  - Note: *(30 Dec 2026)* `a45b0b7`. What `scanInbox.file` does is unchanged.
+
+- [x] P11.70mg Drag a client’s file out, and file a scan with it, on a Mac — b8fcf0c
+  - Why: 08 §12.3: the Mac’s drag out and scan inbox work on the encrypted store, and stage 1 points them at the plain folders. Open to edit has no part to play there, because a plain file opens where it is; pasting is P11.60’s.
+  - Files: `src/main/files/mac.ts` (new), `src/shared/contracts/files.ts`
+  - Depends on: P11.70f
+  - Acceptance: what is dragged is a copy in a private temporary folder, forgotten after half an hour, and never the client’s own file, since Finder moves what it is handed when both are on one disk; a sealed file gives the read-only copy opening it makes. A scan is added by the add every other file goes through, under the name given, and then goes to the Bin.
+  - Verify: `npm run typecheck`; `npm run lint`; `npm test -- tests/main/files/mac.test.ts` (with P11.70mi)
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): drag a client’s file out, and file a scan with it, on a Mac`
+  - Note: *(30 Dec 2026)* `b8fcf0c`. `copyToDrag()`, `dragClientFile()`, `addFromScanInbox()`.
+
+- [x] P11.70mh Serve both on channels of their own — add6b9b
+  - Why: P11.70mg’s two actions need channels, with their class and their proof of who may use them.
+  - Files: `src/shared/contracts/files.ts`, `src/main/ipc/files.ts`, `tests/main/access/files.test.ts`
+  - Depends on: P11.70f
+  - Acceptance: `files.startDrag` (read) and `files.fromScanInbox` (write) are refused to anyone who may not see the client, and answer `unavailable` anywhere but on a Mac and while client folders are off.
+  - Verify: `npm run typecheck`; `npm run lint`; `npm test -- tests/main/access`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): serve both on channels of their own`
+  - Note: *(30 Dec 2026)* `add6b9b`. 24 channels in the files domain here, against 22.
+
+- [x] P11.70mi Add no copy of a file dragged out and let go over the app — e0979ee
+  - Why: A file dragged by its handle and let go over the tab again would be added a second time.
+  - Files: `src/main/records/comms/opened-copies.ts`, `src/main/ipc/files.ts`, `tests/main/files/mac.test.ts` (new)
+  - Depends on: P11.70f
+  - Acceptance: such a file is left out with the reason that it is here already, and what is dropped with it is added.
+  - Verify: `npm run typecheck`; `npm run lint`; `npm test -- tests/main/files`
+  - Branch: `feat/client-folders`
+  - Commit: `fix(files): add no copy of a file dragged out and let go over the app`
+  - Note: *(30 Dec 2026)* `e0979ee`. The test covers P11.70mg to P11.70mi, with the Mac, its window and its Bin stood in for.
+
+- [x] P11.70mj Hold the scan inbox in a hook two tabs can use — b4163b8
+  - Why: The Files tab offers the scan inbox as the Documents tab does.
+  - Files: `src/renderer/src/screens/comms/useScanInbox.ts` (new), `src/renderer/src/screens/comms/useClientDocumentsTab.ts`
+  - Depends on: P11.70f
+  - Acceptance: the Documents tab does what it did.
+  - Verify: `npm run typecheck`; `npm run lint`; `npm test -- tests/renderer/comms`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(comms): hold the scan inbox in a hook two tabs can use`
+  - Note: *(30 Dec 2026)* `b4163b8`. Its tests pass unchanged.
+
+- [x] P11.70mk Draw the scan inbox from a file of its own — 3566e3d
+  - Why: As P11.70mj, for what is drawn.
+  - Files: `src/renderer/src/screens/comms/ScanInbox.tsx` (new), `src/renderer/src/screens/comms/ClientDocumentsTabView.tsx`
+  - Depends on: P11.70f
+  - Acceptance: the Documents tab looks as it did.
+  - Verify: `npm run typecheck`; `npm run lint`; `npm test -- tests/renderer/comms`
+  - Branch: `feat/client-folders`
+  - Commit: `refactor(comms): draw the scan inbox from a file of its own`
+  - Note: *(30 Dec 2026)* `3566e3d`. Its tests pass unchanged.
+
+- [x] P11.70ml File a scan where new files go — 46fb4aa
+  - Why: P11.70mg on the screen.
+  - Files: `src/renderer/src/screens/files/useAddingFiles.ts`, `src/renderer/src/screens/files/ClientFilesTabView.tsx`
+  - Depends on: P11.70f
+  - Acceptance: on a Mac the Files tab has **File from scan inbox**; the name dialog says where the scan goes, which is the folder chosen at the top of the tab, or sealed.
+  - Verify: `npm run typecheck`; `npm run lint`; `npm test -- tests/renderer/files` (with P11.70mn)
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): file a scan where new files go, on a Mac`
+  - Note: *(30 Dec 2026)* `46fb4aa`. The words a scan is filed with are the Documents tab’s.
+
+- [x] P11.70mm Draw the Mac’s icons and a handle to drag a file by — 5a05b4b
+  - Why: The Documents tab draws both on a Mac (P9.73i).
+  - Files: `src/renderer/src/screens/files/filesKit.tsx`, `src/renderer/src/screens/files/useMacRows.ts` (new)
+  - Depends on: P11.70f
+  - Acceptance: a client’s own list can be given the Mac’s icons and a drag; the list of every client’s files is as it was.
+  - Verify: `npm run typecheck`; `npm run lint`; `npm test -- tests/renderer/files`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): draw the Mac’s icons and a handle to drag a file by`
+  - Note: *(30 Dec 2026)* `5a05b4b`. A missing file has no handle.
+
+- [x] P11.70mn Show the Mac’s icons and the drag on the Files tab — 6196df2
+  - Why: P11.70mm on the screen.
+  - Files: `src/renderer/src/screens/files/useClientFilesTab.ts`, `src/renderer/src/screens/files/ClientFilesTabView.tsx`, `tests/renderer/files/mac-files-tab.test.tsx` (new)
+  - Depends on: P11.70f
+  - Acceptance: on a Mac each row shows the Mac’s own icon and drags out by its handle; on Windows the tab is as it is there, and none of the Mac’s channels is asked.
+  - Verify: `npm run typecheck`; `npm run lint`; `npm test -- tests/renderer/files`
+  - Branch: `feat/client-folders`
+  - Commit: `feat(files): show the Mac’s icons and the drag on the Files tab`
+  - Note: *(30 Dec 2026)* `6196df2`. Three cases: the icons and the drag, a scan filed, and Windows.
 
 ## Parked until Phases 1 and 2 are complete
 
