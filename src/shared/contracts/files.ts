@@ -551,6 +551,20 @@ export interface FilesContract {
    */
   'files.paste': ChannelSpec<{ clientId: number; subFolder?: string | null; sealAs?: DocumentCategory | null }, AddFilesResult>
   /**
+   * On a Mac: adds a scan waiting in this person's scan inbox (`scanInbox.*`),
+   * named by its file name alone, under the name given, as `files.add` adds a
+   * chosen file; the scan then goes to the Bin. For anyone who may see the
+   * client. Anywhere else it answers `unavailable`.
+   */
+  'files.fromScanInbox': ChannelSpec<{ clientId: number; name: string; title: string; subFolder?: string | null; sealAs?: DocumentCategory | null }, ScanFiled>
+  /**
+   * On a Mac: drags a file out of the window to Finder or Mail. What is
+   * handed over is a copy, never the client's own file, and a sealed file's
+   * is the read-only copy opening it makes. For anyone who may see the
+   * client. Anywhere else it answers `unavailable`.
+   */
+  'files.startDrag': ChannelSpec<{ id: number }, void>
+  /**
    * Adds files dropped on a screen, as `files.add` adds chosen ones (08
    * §5.4). The one channel that takes paths, and the bridge alone may call
    * it (P11.61a): it reads each path from the `File` the person dropped, so
@@ -646,6 +660,8 @@ export const filesChannels = {
   'files.search': { kind: 'read' },
   'files.add': { kind: 'write' },
   'files.paste': { kind: 'write' },
+  'files.fromScanInbox': { kind: 'write' },
+  'files.startDrag': { kind: 'read' },
   'files.addDropped': { kind: 'write' },
   'files.open': { kind: 'read' },
   'files.show': { kind: 'read' },

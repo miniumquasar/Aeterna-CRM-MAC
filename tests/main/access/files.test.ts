@@ -58,7 +58,9 @@ import { clearHandlers } from '@main/ipc/registry'
 import { clearJobs } from '@main/jobs'
 import { clearClientChangeListeners, clearClientDeleteChecks } from '@main/records/clients'
 import { setDocumentsKey } from '@main/records/comms/documents'
+import { setMacDocumentsShell } from '@main/records/comms/mac-documents'
 import { setCommsPlatform } from '@main/records/comms/platform'
+import { setInboxFolder, setScanInboxSeam } from '@main/records/comms/scan-inbox'
 import { proveClientScoping, scopeKit, type ScopeKit } from '../../helpers/access'
 import { TEST_DB_KEY, actorFor } from '../../helpers/db'
 import { createTestIpc, registerAllForTest } from '../../helpers/ipc'
@@ -77,6 +79,11 @@ beforeEach(() => {
   setDataPaths(dataPathsFor(dataRoot, undefined, { pcFolder }))
 })
 
+/** A Mac where no sync program keeps a folder. */
+const NO_SYNC = { platform: 'darwin', home: '/Users/made-up', env: {}, realPath: () => null, readText: () => null, registryRoots: () => [] } as const
+/** Electron on a Mac, stood in for: an icon for every kind of file, and a window to drag from. */
+const onAMac = { fileIcon: async () => ({ isEmpty: () => false, toDataURL: () => 'data:image/png;base64,' }), sender: async () => ({ startDrag: () => undefined }) }
+
 afterEach(() => {
   setFilesSwitches(null)
   clearHandlers()
@@ -86,6 +93,8 @@ afterEach(() => {
   clearClientDeleteChecks()
   setCommsPlatform(null)
   setFilingClipboard(null)
+  setMacDocumentsShell(null)
+  setScanInboxSeam(null)
   setDocumentsKey(undefined)
   rmSync(scratch, { recursive: true, force: true })
 })
@@ -204,6 +213,25 @@ proveClientScoping({
       diskFile(kit, await readyPlace(kit), kit.clientId, 'Accounts/Accounts 2026.pdf')
       setFilingClipboard({ buffer: async () => Buffer.alloc(0), png: async () => Buffer.from('a made-up picture'), realPath: async (path) => path })
       return { clientId: kit.clientId }
+    },
+    shows: 'refused'
+  },
+  // A Mac only: run as on one, so the roles that may see the client add the scan and drag the file.
+  'files.fromScanInbox': {
+    arrange: async (kit) => {
+      diskFile(kit, await readyPlace(kit), kit.clientId, 'Accounts/Accounts 2026.pdf')
+      chooses('Scan 1.pdf')
+      setMacDocumentsShell(onAMac, 'darwin')
+      setScanInboxSeam({ platform: 'darwin', user: 'made-up-mac-user', probe: NO_SYNC })
+      setInboxFolder(kit.db, actorFor('partner'), join(scratch, 'inbox'), kit.now())
+      return { clientId: kit.clientId, name: 'Scan 1.pdf', title: 'Bank statement' }
+    },
+    shows: 'refused'
+  },
+  'files.startDrag': {
+    arrange: async (kit) => {
+      setMacDocumentsShell(onAMac, 'darwin')
+      return { id: diskFile(kit, await readyPlace(kit), kit.clientId, 'Accounts/Accounts 2026.pdf') }
     },
     shows: 'refused'
   },

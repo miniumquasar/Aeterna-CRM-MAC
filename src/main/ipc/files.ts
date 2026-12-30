@@ -42,6 +42,7 @@ import type {
   FilesTagged,
   MoveFilesResult,
   OpenFileResult,
+  ScanFiled,
   SealFilesResult,
   UnsealFilesResult,
   UpdatedFile
@@ -63,6 +64,7 @@ import type { FileScansRow } from '../db/schema.generated'
 import { countClientFiles, countFilesAddedBy, ensureFolderRow, forgetFoldersMade, remakeFolder } from '../files/folders'
 import { clientFoldersForBackup } from '../files/for-backups'
 import { listClientFiles } from '../files/listing'
+import { addFromScanInbox, dragClientFile } from '../files/mac'
 import { openClientFolder, openFile, showFile, type OpenDeps } from '../files/open'
 import { checkLocation, locationState, markerFile, newLocationId, practiceLocation, recordPracticeLocation, writeMarker, writePcPath } from '../files/location'
 import { searchFiles } from '../files/search'
@@ -534,6 +536,17 @@ export function registerFilesHandlers(): void {
     const held = await readClipboardForFiling()
     if (held === null) throw invalid('There is nothing on the clipboard that can be filed.', 'clipboard')
     return held.kind === 'file' ? add([held.path]) : withPastedPicture(held.png, pastedPictureName(ctx.now()), (path) => add([path]))
+  })
+
+  handle('files.fromScanInbox', async (req, ctx): Promise<ScanFiled> => {
+    requireClientFolders()
+    const { add } = await settledAdd(req, ctx, 'A scan is named by its file name in the scan inbox: no path can be given.')
+    return addFromScanInbox(ctx.db, req, add, commsPlatform())
+  })
+
+  handle('files.startDrag', async (req, ctx): Promise<void> => {
+    requireClientFolders()
+    await dragClientFile(ctx.db, ctx.requireActor(), req, openDeps(ctx.db), ctx.senderId)
   })
 
   handle('files.addDropped', async (req, ctx): Promise<AddFilesResult> => {
