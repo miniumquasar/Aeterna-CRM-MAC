@@ -357,6 +357,12 @@ export interface AddFilesResult {
   cancelled: boolean
 }
 
+/** A scan from a Mac's scan inbox, added to a client's files. */
+export interface ScanFiled extends AddFilesResult {
+  /** False when the scan is still in the inbox: it was added, and couldn't be moved to the Bin. */
+  movedToBin: boolean
+}
+
 /** A file's record after its name, its note or both were changed. */
 export interface UpdatedFile {
   id: number
