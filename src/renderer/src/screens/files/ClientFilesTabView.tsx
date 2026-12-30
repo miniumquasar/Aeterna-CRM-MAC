@@ -29,12 +29,12 @@ const NO_FILES =
   'Add the engagement letter, signed accounts and anything else worth keeping: choose files, drop them here or paste them. ' +
   'Files put in the client’s folder with File Explorer or Finder are listed at the next scan. An identity document is added sealed, so it stays encrypted in the app.'
 
-type RowActions = Pick<ClientFilesTabReady, 'showInFolder' | 'edit' | 'tag' | 'seal' | 'unseal' | 'canUnseal' | 'forget' | 'canForget'>
+type RowActions = Pick<ClientFilesTabReady, 'mac' | 'showInFolder' | 'edit' | 'tag' | 'seal' | 'unseal' | 'canUnseal' | 'forget' | 'canForget'>
 
 /** The table's columns, with each row's Show in folder, Tags, Seal or Unseal (Forget, for a partner, on a missing file), and Change. */
-function fileColumns({ showInFolder, edit, tag, seal, unseal, canUnseal, forget, canForget }: RowActions): Array<Column<FileRow>> {
+function fileColumns({ mac, showInFolder, edit, tag, seal, unseal, canUnseal, forget, canForget }: RowActions): Array<Column<FileRow>> {
   return [
-    ...fileDataColumns<FileRow>(),
+    ...fileDataColumns<FileRow>(undefined, mac),
     {
       id: 'actions',
       header: '',
@@ -79,7 +79,7 @@ export interface ClientFilesTabViewProps extends ClientFilesTabReady {
 
 export function ClientFilesTabView(p: ClientFilesTabViewProps): JSX.Element {
   const { files, totalBytes, notice, folderPath, targets, target, setTarget, addFiles, adding, openFile, showInFolder, canOpenFolder, openFolder, openingFolder, dialog } = p
-  const columns = fileColumns({ showInFolder, edit: p.edit, tag: p.tag, seal: p.seal, unseal: p.unseal, canUnseal: p.canUnseal, forget: p.forget, canForget: p.canForget })
+  const columns = fileColumns({ mac: p.mac, showInFolder, edit: p.edit, tag: p.tag, seal: p.seal, unseal: p.unseal, canUnseal: p.canUnseal, forget: p.forget, canForget: p.canForget })
   return (
     <div className="relative flex flex-col gap-[var(--gap-section)]" data-files-tab {...p.dropArea}>
       {p.dropWords !== null && (

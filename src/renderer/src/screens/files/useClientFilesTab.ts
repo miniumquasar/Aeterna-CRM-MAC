@@ -36,7 +36,9 @@ import { toast } from '@renderer/stores/toast'
 import { FILE_GROUPING_LABELS, FILE_GROUPINGS, filterFiles, groupFiles, sortFiles, type FileGroup, type FileGrouping } from './filesState'
 import { alreadyFiledInWords, FILES_QUERIES, listed, placeOf, useAddingFiles, type AddingFiles } from './useAddingFiles'
 import { useFileOpening } from './useFileOpening'
+import type { MacRows } from './filesKit'
 import { useLiveFiles } from './useLiveFiles'
+import { useMacRows } from './useMacRows'
 
 export { alreadyFiledInWords, FILES_QUERIES }
 
@@ -131,6 +133,8 @@ export interface ClientFilesTabReady extends AddingFiles {
   closeSealing: () => void
   /** True for a manager or a partner, who may unseal a file. */
   canUnseal: boolean
+  /** On a Mac: its icon for each kind of file, and dragging one out to Finder or Mail. Null on any other system. */
+  mac: MacRows<FileRow> | null
 }
 
 export type ClientFilesTabState = { state: 'loading' } | { state: 'error'; error: ApiCallError; retry: () => void; retrying: boolean } | ClientFilesTabReady
@@ -195,6 +199,7 @@ export function useClientFilesTab(clientId: number): ClientFilesTabState {
   const [sealing, setSealing] = useState<{ mode: 'seal' | 'unseal'; files: FileRow[] } | null>(null)
   const adding = useAddingFiles(clientId, q.data)
   const opening = useFileOpening()
+  const mac = useMacRows(q.data?.files)
   const folder = useApiMutation('files.openFolder')
   const make = useApiMutation('files.makeFolder', { invalidates: FILES_QUERIES })
 
@@ -302,6 +307,7 @@ export function useClientFilesTab(clientId: number): ClientFilesTabState {
     seal: (chosenFiles) => setSealing({ mode: 'seal', files: [...chosenFiles] }),
     unseal: (chosenFiles) => setSealing({ mode: 'unseal', files: [...chosenFiles] }),
     closeSealing: () => setSealing(null),
-    canUnseal: manager
+    canUnseal: manager,
+    mac
   }
 }
