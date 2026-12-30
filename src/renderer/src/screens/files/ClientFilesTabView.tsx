@@ -18,6 +18,7 @@ import { formatBytes } from '@renderer/components/system/format'
 import { GlassButton, GlassCard, GlassTable, SearchInput, Segmented, Select, Tooltip, type Column } from '@renderer/components/ui'
 import { plural } from '@renderer/lib/format'
 import { QuietEmpty } from '@renderer/screens/clients/kit/ui'
+import { ScanInboxButton, ScanInboxDialogs } from '@renderer/screens/comms/ScanInbox'
 import { BulkBar } from '@renderer/screens/work/kit'
 import { fileDataColumns, FilesNoticeBanner } from './filesKit'
 import type { ClientFilesTabReady, FileRow } from './useClientFilesTab'
@@ -121,6 +122,7 @@ export function ClientFilesTabView(p: ClientFilesTabViewProps): JSX.Element {
                 <span className="hidden xl:inline">Open the folder</span>
               </GlassButton>
             </Tooltip>
+            {p.scanInbox && <ScanInboxButton inbox={p.scanInbox} />}
             <Select size="sm" aria-label="Where new files go" value={target} options={targets} onChange={setTarget} className="w-64" />
             <Tooltip content="A picture, or a file you copied: paste files one at a time" describe>
               <WriteButton size="sm" icon={ClipboardPaste} loading={p.pasting} onClick={p.paste} data-testid="files-paste">
@@ -222,6 +224,7 @@ export function ClientFilesTabView(p: ClientFilesTabViewProps): JSX.Element {
         </BulkBar>
       )}
       {dialog}
+      {p.scanInbox && <ScanInboxDialogs inbox={p.scanInbox} where={p.targetLabel} />}
     </div>
   )
 }

@@ -29,6 +29,7 @@ import type { Channel } from '@shared/ipc/contract'
 import { useReadOnly } from '@renderer/components/licence/useLicence'
 import { useAddDropped, useApiMutation, type ApiCallError } from '@renderer/lib/api'
 import { plural } from '@renderer/lib/format'
+import { useScanInbox, type ScanInboxView } from '@renderer/screens/comms/useScanInbox'
 import { toast } from '@renderer/stores/toast'
 
 /** What a change to a client's files makes stale: the lists of files and of tags, and the stored documents a sealed file is. */
@@ -74,6 +75,10 @@ export interface AddingFiles {
   /** The files of the last add whose content was filed already; empty when there were none, or once the notice is put away. */
   alreadyFiled: AlreadyFiledNote[]
   dismissAlreadyFiled: () => void
+  /** A Mac's scan inbox, its scans filed to `target`; null on any other system. */
+  scanInbox: ScanInboxView | null
+  /** Where new files go, in words. */
+  targetLabel: string
 }
 
 /** Where a file lies, after its name: its sub-folder, or the top of the client's folder. */
@@ -91,6 +96,8 @@ export function alreadyFiledInWords(already: AlreadyFiled): string {
   return `Already filed ${listed([hereWords, elsewhere, others])}`
 }
 
+/** What an add's notice says of each file whose content was filed already. */
+const notesOf = (r: AddFilesResult): AlreadyFiledNote[] => r.added.flatMap((x) => (x.already ? [{ id: x.id, name: x.fileName, words: alreadyFiledInWords(x.already) }] : []))
 /** Whether this is a text box, which takes the text dragged into it itself. */
 const isTextBox = (at: EventTarget): boolean => at instanceof Element && at.closest('input, textarea') !== null
 /** Where new files go, as a request says it. */
@@ -112,7 +119,7 @@ export function useAddingFiles(clientId: number, list: ClientFiles | undefined):
   const told = (r: AddFilesResult, clientId: number): void => {
     if (r.cancelled) return
     if (r.added.length) toast.success(plural(r.added.length, 'file') + ' added', { description: r.added.map((x) => x.fileName).join(', ') })
-    setFiled({ clientId, notes: r.added.flatMap((x) => (x.already ? [{ id: x.id, name: x.fileName, words: alreadyFiledInWords(x.already) }] : [])) })
+    setFiled({ clientId, notes: notesOf(r) })
     for (const s of r.skipped) toast.warning(`${s.name} wasn’t added`, { description: s.reason })
   }
 
@@ -181,6 +188,24 @@ export function useAddingFiles(clientId: number, list: ClientFiles | undefined):
     return () => document.removeEventListener('paste', onPaste)
   }, [])
 
+  // A Mac's scan inbox (P9.73l), into the client's folder rather than the documents.
+  const filingScan = useApiMutation('files.fromScanInbox', { invalidates: [...FILES_QUERIES, 'scanInbox.list'] })
+  const scanInbox = useScanInbox({
+    noun: 'file',
+    file: (scan, title, { filed: done, refused }) =>
+      filingScan.mutate(
+        { ...asRequest(clientId, target), name: scan.name, title },
+        {
+          onSuccess: (r) => {
+            done(r.added.map((x) => x.fileName).join(', '), r.movedToBin)
+            setFiled({ clientId, notes: notesOf(r) })
+          },
+          onError: refused
+        }
+      ),
+    filing: filingScan.isPending
+  })
+
   const overLabel = targets.find((t) => t.value === over)?.label
 
   return {
@@ -194,6 +219,8 @@ export function useAddingFiles(clientId: number, list: ClientFiles | undefined):
     paste,
     pasting: pasting.isPending,
     alreadyFiled: filed.clientId === clientId ? filed.notes : [],
-    dismissAlreadyFiled: () => setFiled({ clientId, notes: [] })
+    dismissAlreadyFiled: () => setFiled({ clientId, notes: [] }),
+    scanInbox,
+    targetLabel: targets.find((t) => t.value === target)?.label ?? ''
   }
 }
