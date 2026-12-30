@@ -7,7 +7,8 @@
  * files domain. Moved here word for word from ClientFilesTabView.tsx when
  * the second list needed them (P11.58a).
  */
-import { Copy, FileArchive, FileSpreadsheet, FileText, FolderInput, FolderPlus, FolderSearch, Image, Link2, Lock, Mail, RefreshCw, Settings2, TriangleAlert, type LucideIcon } from 'lucide-react'
+import { Copy, FileArchive, FileSpreadsheet, FileText, FolderInput, FolderPlus, FolderSearch, GripVertical, Image, Link2, Lock, Mail, RefreshCw, Settings2, TriangleAlert, type LucideIcon } from 'lucide-react'
+import type { FileIcons } from '@shared/contracts/comms'
 import type { ClientFile, FileTagSummary } from '@shared/contracts/files'
 import { WriteButton } from '@renderer/components/licence/WriteButton'
 import { Banner, type BannerTone } from '@renderer/components/system/Banner'
@@ -103,6 +104,12 @@ function missingFacts(x: ShownFile): string {
   return `${since} · ${x.addedBy ? `added ${added} by ${x.addedBy.name}` : `found in the folder ${added}`}`
 }
 
+/** What a Mac adds to a client's own rows: its icon for each kind of file, by extension, and dragging a file out to Finder or Mail. */
+export interface MacRows<T> {
+  icons: FileIcons
+  startDrag: (row: T) => void
+}
+
 /** What the shared columns read of a file: a client's own list has it, and so has the list of every client's. */
 export type ShownFile = Pick<ClientFile, 'fileName' | 'extension' | 'state' | 'missingSince' | 'addedAt' | 'addedBy' | 'note' | 'folder' | 'sizeBytes' | 'modifiedAt'> & {
   tagList: readonly FileTagSummary[]
@@ -114,9 +121,11 @@ export type ShownFile = Pick<ClientFile, 'fileName' | 'extension' | 'state' | 'm
  * The columns both files lists share: File (the name, with its state, its
  * note and its tags under it), Folder, Size, Modified and Added. Each sorts
  * by its own value, or, for a list the main process puts in order, by
- * `order` (the row's place in that order), so the table keeps it.
+ * `order` (the row's place in that order), so the table keeps it. On a Mac
+ * `mac` gives a client's own list the Mac's icons and a handle to drag a file
+ * out by.
  */
-export function fileDataColumns<T extends ShownFile>(order?: (row: T) => number): Array<Column<T>> {
+export function fileDataColumns<T extends ShownFile>(order?: (row: T) => number, mac?: MacRows<T> | null): Array<Column<T>> {
   const by = <V extends string | number>(own: (x: T) => V): ((x: T) => string | number) => order ?? own
   return [
     {
@@ -125,14 +134,39 @@ export function fileDataColumns<T extends ShownFile>(order?: (row: T) => number)
       sortValue: by((x) => x.fileName),
       cell: (x) => {
         const Icon = iconFor(x.extension)
+        const macIcon = mac?.icons[x.extension]
         return (
           // The column takes the room the others leave, and never under 12rem. The inner box adds nothing to the table's
           // least width, so a long name is cut short (and shown whole in its hint) and the table isn't widened by it.
           <span className="block min-w-[12rem]">
             <span className="flex w-0 min-w-full items-center gap-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent-text" aria-hidden>
-                <Icon size={15} strokeWidth={1.8} />
-              </span>
+              {mac && x.state !== 'missing' && (
+                <span
+                  // A mouse's way to Finder or Mail, so hidden from screen readers: the keyboard's is Show in its folder.
+                  aria-hidden
+                  draggable
+                  title={`Drag ${x.fileName} to Finder or Mail`}
+                  data-testid="file-drag"
+                  className="-mr-1.5 flex h-8 w-4 shrink-0 cursor-grab items-center justify-center text-fg-muted active:cursor-grabbing"
+                  onDragStart={(e) => {
+                    // The Mac's own drag (webContents.startDrag) carries the file, not the page's.
+                    e.preventDefault()
+                    mac.startDrag(x)
+                  }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <GripVertical size={14} strokeWidth={1.8} aria-hidden />
+                </span>
+              )}
+              {macIcon ? (
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center" aria-hidden>
+                  <img src={macIcon} alt="" width={28} height={28} draggable={false} />
+                </span>
+              ) : (
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent-text" aria-hidden>
+                  <Icon size={15} strokeWidth={1.8} />
+                </span>
+              )}
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2">
                   <span className="truncate font-medium text-fg" title={x.fileName}>
