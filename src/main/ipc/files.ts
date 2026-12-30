@@ -27,7 +27,7 @@
  */
 import { randomUUID } from 'node:crypto'
 import { rmSync } from 'node:fs'
-import { isAbsolute, join } from 'node:path'
+import { basename, isAbsolute, join } from 'node:path'
 import type {
   AddFilesResult,
   ClientFiles,
@@ -69,6 +69,7 @@ import { openClientFolder, openFile, showFile, type OpenDeps } from '../files/op
 import { checkLocation, locationState, markerFile, newLocationId, practiceLocation, recordPracticeLocation, writeMarker, writePcPath } from '../files/location'
 import { searchFiles } from '../files/search'
 import { sealFiles, unsealFiles } from '../files/seal'
+import { isOwnCopy } from '../records/comms/opened-copies'
 import { reconcileSealed } from '../files/sealed-index'
 import { filesSwitches, requireClientFolders } from '../files/switch'
 import { listTags, MAX_FILES_TAGGED, removeTag, saveTag, setTags, taxYearTag } from '../files/tags'
@@ -553,7 +554,10 @@ export function registerFilesHandlers(): void {
     requireClientFolders()
     const paths = droppedPaths(record(req).paths)
     const { add } = await settledAdd(req, ctx, null)
-    return add(paths)
+    // A copy the app itself made, dragged out and let go over the app again, is a file that is here already.
+    const own = paths.filter(isOwnCopy)
+    const result = own.length === paths.length ? { added: [], skipped: [], cancelled: false } : await add(paths.filter((path) => !isOwnCopy(path)))
+    return { ...result, skipped: [...result.skipped, ...own.map((path) => ({ name: basename(path), reason: 'It was dragged from AETERNA CRM, so it is here already.' }))] }
   })
 
   handle('files.open', async (req, ctx): Promise<OpenFileResult> => {

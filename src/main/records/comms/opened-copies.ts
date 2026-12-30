@@ -7,7 +7,7 @@
 import { execFileSync } from 'node:child_process'
 import { chmodSync, existsSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { withRetry } from '../../system/atomic-write'
 
 /** How long a decrypted copy is kept for the app it was opened in. */
@@ -109,6 +109,9 @@ export function markFailedMessage(fileName: string, platform: NodeJS.Platform): 
 
 /** A new folder for a copy, private to this account. */
 export const newCopyFolder = (): string => mkdtempSync(join(tmpdir(), OPENED_PREFIX))
+
+/** True for a file in one of the copies' folders made this run: a copy the app made itself, never a file to add. */
+export const isOwnCopy = (path: string): boolean => openedCopies.has(dirname(path))
 
 /** Keeps count of a copy that was opened, so its folder goes after its time, and at the latest when the app ends. */
 export function rememberCopy(dir: string): void {
