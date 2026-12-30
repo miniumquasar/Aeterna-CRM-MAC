@@ -27,8 +27,8 @@ import { keyFingerprint } from '@main/security/recovery-sheet'
 import { actorFor } from '../../helpers/db'
 import { cleanUp, KEY, kit, practice, scratch, type Kit, type Practice } from './helpers'
 
-/** Set for the cases whose drive fills up: the backup folder's as a file is put there, or the client folders' as one is put back. */
-const drive = vi.hoisted(() => ({ full: false, fullOnWrite: false }))
+/** Set for the cases whose drive fills up: the backup folder's as a file is put there, or the client folders' as one is put back; and for one pulled out. */
+const drive = vi.hoisted(() => ({ full: false, fullOnWrite: false, gone: false }))
 const noRoom = (): Promise<never> => Promise.reject(Object.assign(new Error('full'), { code: 'ENOSPC' }))
 vi.mock('node:fs/promises', async (actual) => {
   const real = await actual<typeof FsPromises>()
@@ -41,12 +41,13 @@ vi.mock('node:fs/promises', async (actual) => {
 })
 vi.mock('@main/backup/keep', async (actual) => {
   const keep = await actual<typeof Keep>()
-  return { ...keep, keepFile: (...given: Parameters<typeof keep.keepFile>) => (drive.full ? noRoom() : keep.keepFile(...given)) }
+  return { ...keep, keepFile: (...given: Parameters<typeof keep.keepFile>) => (drive.full ? noRoom() : drive.gone ? Promise.reject(Object.assign(new Error('gone'), { code: 'EIO' })) : keep.keepFile(...given)) }
 })
 
 afterEach(() => {
   drive.full = false
   drive.fullOnWrite = false
+  drive.gone = false
   setClientFoldersSource(null)
   cleanUp()
 })
@@ -444,6 +445,16 @@ describe('a backup that can’t have the client folders', () => {
     const p = practice()
     drive.full = true
     expect((await keepClientFolders(keys, scratch(), source, readFingerprints(p.db))).held).toEqual({ state: 'no_room', ...nothing })
+  })
+
+  it('stops in a Mac’s own words when the drive the backup goes to is pulled out as a file is put there', async () => {
+    const p = practice()
+    const drives = scratch()
+    const source = madePlace({ [LETTER]: 'the letter' }).source()
+    drive.gone = true
+    const to = (platform: NodeJS.Platform): Promise<unknown> => makeBackup(sourceOf(p, source, NOW), join(drives, 'SD Card', 'Backups'), { kind: 'manual', actor: partner, note: null, platform, macDrives: drives })
+    await expect(to('darwin')).rejects.toThrow('The drive or network folder was removed or stopped answering, so no backup was made.')
+    await expect(to('win32')).rejects.toThrow('The backup folder isn’t available (the drive may have been unplugged), so no backup was made.')
   })
 
   it('stops, as for a document, when the backup folder can’t take a file', async () => {

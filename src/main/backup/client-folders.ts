@@ -187,9 +187,9 @@ export async function keepClientFolders(keys: BackupKeys, store: string, source:
     try {
       kept = await inTime(limit, keepFile(keys, store, { path, rel: file.rel, remembered: REMEMBERED + file.rel }, prints))
     } catch (err) {
-      const why = plainBackupError(err)
-      if ((why.cause as NodeJS.ErrnoException | undefined)?.code === 'ENOSPC') return without('no_room')
-      throw why
+      if ((plainBackupError(err).cause as NodeJS.ErrnoException | undefined)?.code === 'ENOSPC') return without('no_room')
+      // Put in words where the backup stops, with a Mac's drive's own (plainBackupError).
+      throw err
     }
     if (kept === null) return without('unreachable')
     // One file that can't be read is that file's trouble; the place gone is every file's.
