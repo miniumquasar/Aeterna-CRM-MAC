@@ -158,6 +158,7 @@ const ACCESS = {
   'backup.restore': 'no client data',
   'backup.chooseFile': 'public',
   'backup.restoreFile': 'public',
+  'backup.restoreClientFolders': 'no client data',
   'backup.cancelRestore': 'no client data',
   'backup.restartToRestore': 'public',
   'recovery.status': 'no client data',
@@ -415,6 +416,14 @@ const ACCESS = {
   'hmrcSandbox.answerInvitation': 'no client data',
   'hmrcSandbox.scenario': 'no client data',
   'hmrcSandbox.setScenario': 'no client data',
+  // files (block 11B): the place the practice's client folders are kept, never a client's record
+  'fileLocation.get': 'no client data', // where the client-folders place stands on this PC; the path only for a manager or a partner
+  'fileLocation.choose': 'no client data', // a partner chooses the place, in the main process's own dialog
+  'fileLocation.connect': 'no client data', // a manager or a partner points this PC at the place, in the same dialog
+  'fileLocation.open': 'no client data', // opens the place's own folder; its folder names are the clients', so staff are refused it
+  'files.scanNow': 'no client data', // scans the client folders from this PC; the answer is the run's counts, and names no client, file or path
+  'fileTags.save': 'no client data', // adds or changes a tag of the practice's own list, the same for every client; it names no client and no file
+  'fileTags.remove': 'no client data', // a manager or a partner takes a tag out of that list; the answer is how many files carried it, over every client
 } as const satisfies Partial<Record<Channel, ChannelAccess>>
 
 /**

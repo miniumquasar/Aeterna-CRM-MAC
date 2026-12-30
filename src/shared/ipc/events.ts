@@ -5,6 +5,7 @@
  * below: the `ApiEvents` interface and the `EVENT_NAMES` table (the compiler
  * checks the two agree). Name events '<area>.<pastTense>' in camelCase.
  */
+import type { BackupActivity } from '../contracts/backup'
 
 export interface ApiEvents {
   // ── system (backup domain) ────────────────────────────────────────────────
@@ -58,8 +59,8 @@ export interface ApiEvents {
   // ── end menu ──────────────────────────────────────────────────────────────
 
   // ── backup ────────────────────────────────────────────────────────────────
-  /** A backup, test, restore or tidy moved on (null when it ended): Settings → Backups shows its progress. */
-  'backup.progressed': { activity: 'backup' | 'test' | 'restore' | 'tidy'; stage: string; done: number; total: number } | null
+  /** A backup, a test, a restore, a putting back or a tidy moved on (null when it ended): Settings → Backups shows its progress. */
+  'backup.progressed': BackupActivity | null
   /** Backups were made, tested, deleted or restored, or the settings changed: screens re-read them. */
   'backup.changed': { at: string }
   /** The recovery sheet was saved or printed, or the key changed: the prompt re-reads. */
@@ -115,6 +116,11 @@ export interface ApiEvents {
   /** HMRC data was recorded (obligations, liabilities, relationships) for this many clients: screens showing HMRC values re-read (07 §26.1). */
   'hmrcData.changed': { at: string; clients: number }
   // ── end integrations ──────────────────────────────────────────────────────
+
+  // ── files ─────────────────────────────────────────────────────────────────
+  /** A scan or an action changed the records of files in these clients' folders (null: more than 50 clients): a screen showing a client's files re-reads (08 §5.2). */
+  'files.changed': { clientIds: number[] | null; at: string }
+  // ── end files ─────────────────────────────────────────────────────────────
 }
 
 export type EventName = keyof ApiEvents & string
@@ -191,6 +197,10 @@ const EVENT_NAMES = {
   'hmrcSync.progressed': true,
   'hmrcData.changed': true,
   // ── end integrations ──
+
+  // ── files ──
+  'files.changed': true,
+  // ── end files ──
 } as const satisfies Record<EventName, true>
 
 /** The runtime list the bridge checks `on()` against. */

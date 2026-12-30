@@ -252,7 +252,11 @@ export const SCHEMA: readonly TableDescription[] = [
       { name: 'test_problems', type: 'TEXT', notNull: false, default: null, primaryKey: 0 },
       { name: 'tested_by', type: 'INTEGER', notNull: false, default: null, primaryKey: 0 },
       { name: 'created_at', type: 'TEXT', notNull: true, default: "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", primaryKey: 0 },
-      { name: 'updated_at', type: 'TEXT', notNull: true, default: "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", primaryKey: 0 }
+      { name: 'updated_at', type: 'TEXT', notNull: true, default: "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", primaryKey: 0 },
+      { name: 'client_folders', type: 'TEXT', notNull: true, default: "'none'", primaryKey: 0 },
+      { name: 'client_files', type: 'INTEGER', notNull: true, default: '0', primaryKey: 0 },
+      { name: 'client_files_bytes', type: 'INTEGER', notNull: true, default: '0', primaryKey: 0 },
+      { name: 'client_files_missing', type: 'INTEGER', notNull: true, default: '0', primaryKey: 0 }
     ],
     foreignKeys: [
       { columns: ['made_by'], table: 'users', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'SET NULL' },
@@ -358,6 +362,70 @@ export const SCHEMA: readonly TableDescription[] = [
     indexes: [
       { name: 'client_contacts_client', unique: false, origin: 'index', columns: ['client_id'], partial: false, sql: 'CREATE INDEX client_contacts_client ON client_contacts(client_id)' },
       { name: 'client_contacts_one_primary', unique: true, origin: 'index', columns: ['client_id'], partial: true, sql: 'CREATE UNIQUE INDEX client_contacts_one_primary ON client_contacts(client_id) WHERE is_primary = 1' }
+    ]
+  },
+  {
+    name: 'client_file_tags',
+    strict: true,
+    withoutRowid: false,
+    columns: [
+      { name: 'file_id', type: 'INTEGER', notNull: true, default: null, primaryKey: 1 },
+      { name: 'tag_id', type: 'INTEGER', notNull: true, default: null, primaryKey: 2 },
+      { name: 'created_at', type: 'TEXT', notNull: true, default: "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", primaryKey: 0 },
+      { name: 'created_by', type: 'INTEGER', notNull: false, default: null, primaryKey: 0 }
+    ],
+    foreignKeys: [
+      { columns: ['file_id'], table: 'client_files', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'CASCADE' },
+      { columns: ['tag_id'], table: 'file_tags', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'CASCADE' },
+      { columns: ['created_by'], table: 'users', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'SET NULL' }
+    ],
+    indexes: [
+      { name: 'client_file_tags_created_by', unique: false, origin: 'index', columns: ['created_by'], partial: true, sql: 'CREATE INDEX client_file_tags_created_by ON client_file_tags(created_by) WHERE created_by IS NOT NULL' },
+      { name: 'client_file_tags_tag', unique: false, origin: 'index', columns: ['tag_id'], partial: false, sql: 'CREATE INDEX client_file_tags_tag ON client_file_tags(tag_id)' },
+      { name: 'sqlite_autoindex_client_file_tags_1', unique: true, origin: 'primary key', columns: ['file_id', 'tag_id'], partial: false, sql: null }
+    ]
+  },
+  {
+    name: 'client_files',
+    strict: true,
+    withoutRowid: false,
+    columns: [
+      { name: 'id', type: 'INTEGER', notNull: false, default: null, primaryKey: 1 },
+      { name: 'folder_id', type: 'INTEGER', notNull: true, default: null, primaryKey: 0 },
+      { name: 'rel_path', type: 'TEXT', notNull: true, default: null, primaryKey: 0 },
+      { name: 'file_name', type: 'TEXT', notNull: true, default: null, primaryKey: 0 },
+      { name: 'size_bytes', type: 'INTEGER', notNull: true, default: null, primaryKey: 0 },
+      { name: 'modified_at', type: 'TEXT', notNull: false, default: null, primaryKey: 0 },
+      { name: 'os_file_id', type: 'TEXT', notNull: false, default: null, primaryKey: 0 },
+      { name: 'sha256', type: 'TEXT', notNull: false, default: null, primaryKey: 0 },
+      { name: 'state', type: 'TEXT', notNull: true, default: "'present'", primaryKey: 0 },
+      { name: 'missing_since', type: 'TEXT', notNull: false, default: null, primaryKey: 0 },
+      { name: 'source', type: 'TEXT', notNull: true, default: "'folder'", primaryKey: 0 },
+      { name: 'document_id', type: 'INTEGER', notNull: false, default: null, primaryKey: 0 },
+      { name: 'note', type: 'TEXT', notNull: false, default: null, primaryKey: 0 },
+      { name: 'added_by', type: 'INTEGER', notNull: false, default: null, primaryKey: 0 },
+      { name: 'last_seen_at', type: 'TEXT', notNull: false, default: null, primaryKey: 0 },
+      { name: 'created_at', type: 'TEXT', notNull: true, default: "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", primaryKey: 0 },
+      { name: 'updated_at', type: 'TEXT', notNull: true, default: "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", primaryKey: 0 },
+      { name: 'created_by', type: 'INTEGER', notNull: false, default: null, primaryKey: 0 },
+      { name: 'updated_by', type: 'INTEGER', notNull: false, default: null, primaryKey: 0 }
+    ],
+    foreignKeys: [
+      { columns: ['folder_id'], table: 'file_folders', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'NO ACTION' },
+      { columns: ['document_id'], table: 'documents', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'CASCADE' },
+      { columns: ['added_by'], table: 'users', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'NO ACTION' },
+      { columns: ['created_by'], table: 'users', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'SET NULL' },
+      { columns: ['updated_by'], table: 'users', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'SET NULL' }
+    ],
+    indexes: [
+      { name: 'client_files_added_by', unique: false, origin: 'index', columns: ['added_by'], partial: true, sql: 'CREATE INDEX client_files_added_by ON client_files(added_by) WHERE added_by IS NOT NULL' },
+      { name: 'client_files_created_by', unique: false, origin: 'index', columns: ['created_by'], partial: true, sql: 'CREATE INDEX client_files_created_by ON client_files(created_by) WHERE created_by IS NOT NULL' },
+      { name: 'client_files_document', unique: false, origin: 'index', columns: ['document_id'], partial: true, sql: 'CREATE INDEX client_files_document ON client_files(document_id) WHERE document_id IS NOT NULL' },
+      { name: 'client_files_file_id', unique: false, origin: 'index', columns: ['os_file_id'], partial: true, sql: 'CREATE INDEX client_files_file_id ON client_files(os_file_id) WHERE os_file_id IS NOT NULL' },
+      { name: 'client_files_folder', unique: false, origin: 'index', columns: ['folder_id', 'state'], partial: false, sql: 'CREATE INDEX client_files_folder ON client_files(folder_id, state)' },
+      { name: 'client_files_place', unique: true, origin: 'index', columns: ['folder_id', 'rel_path'], partial: true, sql: "CREATE UNIQUE INDEX client_files_place ON client_files(folder_id, rel_path) WHERE state = 'present'" },
+      { name: 'client_files_sha', unique: false, origin: 'index', columns: ['sha256'], partial: true, sql: 'CREATE INDEX client_files_sha ON client_files(sha256) WHERE sha256 IS NOT NULL' },
+      { name: 'client_files_updated_by', unique: false, origin: 'index', columns: ['updated_by'], partial: true, sql: 'CREATE INDEX client_files_updated_by ON client_files(updated_by) WHERE updated_by IS NOT NULL' }
     ]
   },
   {
@@ -870,6 +938,95 @@ export const SCHEMA: readonly TableDescription[] = [
     ],
     indexes: [
       { name: 'sqlite_autoindex_email_templates_1', unique: true, origin: 'unique', columns: ['key'], partial: false, sql: null }
+    ]
+  },
+  {
+    name: 'file_folders',
+    strict: true,
+    withoutRowid: false,
+    columns: [
+      { name: 'id', type: 'INTEGER', notNull: false, default: null, primaryKey: 1 },
+      { name: 'kind', type: 'TEXT', notNull: true, default: "'client'", primaryKey: 0 },
+      { name: 'client_id', type: 'INTEGER', notNull: false, default: null, primaryKey: 0 },
+      { name: 'folder_name', type: 'TEXT', notNull: true, default: null, primaryKey: 0 },
+      { name: 'made_at', type: 'TEXT', notNull: false, default: null, primaryKey: 0 },
+      { name: 'seen_at', type: 'TEXT', notNull: false, default: null, primaryKey: 0 },
+      { name: 'missing_since', type: 'TEXT', notNull: false, default: null, primaryKey: 0 },
+      { name: 'created_at', type: 'TEXT', notNull: true, default: "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", primaryKey: 0 },
+      { name: 'updated_at', type: 'TEXT', notNull: true, default: "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", primaryKey: 0 },
+      { name: 'created_by', type: 'INTEGER', notNull: false, default: null, primaryKey: 0 },
+      { name: 'updated_by', type: 'INTEGER', notNull: false, default: null, primaryKey: 0 }
+    ],
+    foreignKeys: [
+      { columns: ['client_id'], table: 'clients', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'CASCADE' },
+      { columns: ['created_by'], table: 'users', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'SET NULL' },
+      { columns: ['updated_by'], table: 'users', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'SET NULL' }
+    ],
+    indexes: [
+      { name: 'file_folders_client', unique: true, origin: 'index', columns: ['client_id'], partial: true, sql: 'CREATE UNIQUE INDEX file_folders_client ON file_folders(client_id) WHERE client_id IS NOT NULL' },
+      { name: 'file_folders_created_by', unique: false, origin: 'index', columns: ['created_by'], partial: true, sql: 'CREATE INDEX file_folders_created_by ON file_folders(created_by) WHERE created_by IS NOT NULL' },
+      { name: 'file_folders_name', unique: true, origin: 'index', columns: ['kind', 'folder_name'], partial: false, sql: 'CREATE UNIQUE INDEX file_folders_name ON file_folders(kind, folder_name COLLATE NOCASE)' },
+      { name: 'file_folders_updated_by', unique: false, origin: 'index', columns: ['updated_by'], partial: true, sql: 'CREATE INDEX file_folders_updated_by ON file_folders(updated_by) WHERE updated_by IS NOT NULL' }
+    ]
+  },
+  {
+    name: 'file_scans',
+    strict: true,
+    withoutRowid: false,
+    columns: [
+      { name: 'id', type: 'INTEGER', notNull: false, default: null, primaryKey: 1 },
+      { name: 'cause', type: 'TEXT', notNull: true, default: null, primaryKey: 0 },
+      { name: 'started_at', type: 'TEXT', notNull: true, default: null, primaryKey: 0 },
+      { name: 'finished_at', type: 'TEXT', notNull: false, default: null, primaryKey: 0 },
+      { name: 'complete', type: 'INTEGER', notNull: true, default: '0', primaryKey: 0 },
+      { name: 'folders', type: 'INTEGER', notNull: true, default: '0', primaryKey: 0 },
+      { name: 'files', type: 'INTEGER', notNull: true, default: '0', primaryKey: 0 },
+      { name: 'added', type: 'INTEGER', notNull: true, default: '0', primaryKey: 0 },
+      { name: 'changed', type: 'INTEGER', notNull: true, default: '0', primaryKey: 0 },
+      { name: 'moved', type: 'INTEGER', notNull: true, default: '0', primaryKey: 0 },
+      { name: 'missing', type: 'INTEGER', notNull: true, default: '0', primaryKey: 0 },
+      { name: 'back', type: 'INTEGER', notNull: true, default: '0', primaryKey: 0 },
+      { name: 'left_over', type: 'INTEGER', notNull: true, default: '0', primaryKey: 0 },
+      { name: 'problem', type: 'TEXT', notNull: false, default: null, primaryKey: 0 },
+      { name: 'pc_name', type: 'TEXT', notNull: false, default: null, primaryKey: 0 },
+      { name: 'started_by', type: 'INTEGER', notNull: false, default: null, primaryKey: 0 },
+      { name: 'created_at', type: 'TEXT', notNull: true, default: "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", primaryKey: 0 },
+      { name: 'updated_at', type: 'TEXT', notNull: true, default: "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", primaryKey: 0 }
+    ],
+    foreignKeys: [
+      { columns: ['started_by'], table: 'users', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'SET NULL' }
+    ],
+    indexes: [
+      { name: 'file_scans_started', unique: false, origin: 'index', columns: ['started_at'], partial: false, sql: 'CREATE INDEX file_scans_started ON file_scans(started_at)' },
+      { name: 'file_scans_started_by', unique: false, origin: 'index', columns: ['started_by'], partial: true, sql: 'CREATE INDEX file_scans_started_by ON file_scans(started_by) WHERE started_by IS NOT NULL' }
+    ]
+  },
+  {
+    name: 'file_tags',
+    strict: true,
+    withoutRowid: false,
+    columns: [
+      { name: 'id', type: 'INTEGER', notNull: false, default: null, primaryKey: 1 },
+      { name: 'name', type: 'TEXT', notNull: true, default: null, primaryKey: 0 },
+      { name: 'colour', type: 'TEXT', notNull: true, default: "'neutral'", primaryKey: 0 },
+      { name: 'parent_id', type: 'INTEGER', notNull: false, default: null, primaryKey: 0 },
+      { name: 'kind', type: 'TEXT', notNull: true, default: "'custom'", primaryKey: 0 },
+      { name: 'created_at', type: 'TEXT', notNull: true, default: "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", primaryKey: 0 },
+      { name: 'updated_at', type: 'TEXT', notNull: true, default: "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')", primaryKey: 0 },
+      { name: 'created_by', type: 'INTEGER', notNull: false, default: null, primaryKey: 0 },
+      { name: 'updated_by', type: 'INTEGER', notNull: false, default: null, primaryKey: 0 }
+    ],
+    foreignKeys: [
+      { columns: ['parent_id'], table: 'file_tags', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'NO ACTION' },
+      { columns: ['created_by'], table: 'users', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'SET NULL' },
+      { columns: ['updated_by'], table: 'users', references: ['id'], onUpdate: 'NO ACTION', onDelete: 'SET NULL' }
+    ],
+    indexes: [
+      { name: 'file_tags_created_by', unique: false, origin: 'index', columns: ['created_by'], partial: true, sql: 'CREATE INDEX file_tags_created_by ON file_tags(created_by) WHERE created_by IS NOT NULL' },
+      { name: 'file_tags_name', unique: true, origin: 'index', columns: [null, null], partial: false, sql: 'CREATE UNIQUE INDEX file_tags_name ON file_tags(coalesce(parent_id, 0), lower(name))' },
+      { name: 'file_tags_parent', unique: false, origin: 'index', columns: ['parent_id'], partial: true, sql: 'CREATE INDEX file_tags_parent ON file_tags(parent_id) WHERE parent_id IS NOT NULL' },
+      { name: 'file_tags_ready_made', unique: true, origin: 'index', columns: ['kind'], partial: true, sql: "CREATE UNIQUE INDEX file_tags_ready_made ON file_tags(kind) WHERE parent_id IS NULL AND kind <> 'custom'" },
+      { name: 'file_tags_updated_by', unique: false, origin: 'index', columns: ['updated_by'], partial: true, sql: 'CREATE INDEX file_tags_updated_by ON file_tags(updated_by) WHERE updated_by IS NOT NULL' }
     ]
   },
   {
@@ -2528,6 +2685,10 @@ export interface BackupsRow {
   tested_by: number | null
   created_at: string
   updated_at: string
+  client_folders: string
+  client_files: number
+  client_files_bytes: number
+  client_files_missing: number
 }
 
 /** A row of `ch_changes`. */
@@ -2593,6 +2754,37 @@ export interface ClientContactsRow {
   updated_by: number | null
   position: string | null
   idv_status: string
+}
+
+/** A row of `client_file_tags`. */
+export interface ClientFileTagsRow {
+  file_id: number
+  tag_id: number
+  created_at: string
+  created_by: number | null
+}
+
+/** A row of `client_files`. */
+export interface ClientFilesRow {
+  id: number
+  folder_id: number
+  rel_path: string
+  file_name: string
+  size_bytes: number
+  modified_at: string | null
+  os_file_id: string | null
+  sha256: string | null
+  state: string
+  missing_since: string | null
+  source: string
+  document_id: number | null
+  note: string | null
+  added_by: number | null
+  last_seen_at: string | null
+  created_at: string
+  updated_at: string
+  created_by: number | null
+  updated_by: number | null
 }
 
 /** A row of `client_identifiers`. */
@@ -2899,6 +3091,56 @@ export interface EmailTemplatesRow {
   subject: string
   body: string
   built_in: number
+  created_at: string
+  updated_at: string
+  created_by: number | null
+  updated_by: number | null
+}
+
+/** A row of `file_folders`. */
+export interface FileFoldersRow {
+  id: number
+  kind: string
+  client_id: number | null
+  folder_name: string
+  made_at: string | null
+  seen_at: string | null
+  missing_since: string | null
+  created_at: string
+  updated_at: string
+  created_by: number | null
+  updated_by: number | null
+}
+
+/** A row of `file_scans`. */
+export interface FileScansRow {
+  id: number
+  cause: string
+  started_at: string
+  finished_at: string | null
+  complete: number
+  folders: number
+  files: number
+  added: number
+  changed: number
+  moved: number
+  missing: number
+  back: number
+  left_over: number
+  problem: string | null
+  pc_name: string | null
+  started_by: number | null
+  created_at: string
+  updated_at: string
+}
+
+/** A row of `file_tags`. */
+export interface FileTagsRow {
+  id: number
+  name: string
+  colour: string
+  parent_id: number | null
+  kind: string
   created_at: string
   updated_at: string
   created_by: number | null
@@ -3819,6 +4061,8 @@ export interface Tables {
   ch_changes: ChChangesRow
   ch_company_state: ChCompanyStateRow
   client_contacts: ClientContactsRow
+  client_file_tags: ClientFileTagsRow
+  client_files: ClientFilesRow
   client_identifiers: ClientIdentifiersRow
   client_income_sources: ClientIncomeSourcesRow
   client_links: ClientLinksRow
@@ -3834,6 +4078,9 @@ export interface Tables {
   deadlines: DeadlinesRow
   documents: DocumentsRow
   email_templates: EmailTemplatesRow
+  file_folders: FileFoldersRow
+  file_scans: FileScansRow
+  file_tags: FileTagsRow
   firm: FirmRow
   hmrc_api_log: HmrcApiLogRow
   hmrc_connections: HmrcConnectionsRow

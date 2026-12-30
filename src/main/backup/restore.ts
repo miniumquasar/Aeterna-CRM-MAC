@@ -6,7 +6,8 @@
  *             out to a working folder, opened read-only with the key and
  *             integrity-checked, its counts and its audit chain head compared
  *             with the header (the head the header anchors, OD-12), and every
- *             stored document decrypted and checked against its fingerprint
+ *             stored document, and every client-folder file, decrypted and
+ *             checked against its fingerprint
  *   stage     the same work, keeping the results in restore-staging/ inside the
  *             data folder: the database (brought up to this version's schema
  *             there and then, so a backup this version can't take is refused
@@ -46,7 +47,6 @@ import type { Actor } from '@shared/domain/roles'
 import { recordChange, type SystemActor } from '../access/audit'
 import { AUDIT_KEY_FILE, setAuditKeyAsideAfterRestore } from '../access/audit-key'
 import { log, nullLogger, type Logger } from '../app/logger'
-import type { Db } from '../db/connection'
 import { isDatabaseKey, keyProtectionProblem, KeyNotProtectedError, readDatabaseKey, sealDatabaseKey, unsealDatabaseKey, writeDatabaseKey } from '../db/key-file'
 import { migrate } from '../db/migrate'
 import { MIGRATIONS } from '../db/migrations'
@@ -54,10 +54,14 @@ import { keyFingerprint } from '../security/recovery-sheet'
 import { removeWithRetry, renameWithRetry, writeFileAtomic } from '../system/atomic-write'
 import { whileAwake } from '../system/keep-awake'
 import { removeWorkLeftovers } from './create'
+import { checkFolderEntries, folderFileProblems, folderFilesWords, type FolderFilesChecked } from './client-folders'
 import { backupKeys, decryptFile, hashFile, type BackupKeys } from './crypto'
 import { countsIn, migrationsIn, openCopy, opensWithKey, schemaProblem } from './database-copy'
 import { anchoredHeadProblem, auditHeadIn, BackupFileError, extractDatabase, headerIsGenuine, readBackupHeader, readIndex, safeParts, type BackupHeader, type BackupIndex } from './file'
+import { carryBackupList } from './restore-list'
 import { blobPath, blobsIn, filesUnder } from './store'
+
+export { carryBackupList } from './restore-list'
 
 export class RestoreError extends Error {
   constructor(message: string, options?: { cause?: unknown }) {
@@ -121,9 +125,11 @@ export interface BackupTest {
   problems: string[]
   counts: BackupHeader['counts'] | null
   documents: { expected: number; checked: number; notInFolder: number; damaged: number; bytes: number }
+  /** The files in the client folders that the backup holds, read back like the documents (client-folders.ts). */
+  clientFiles: FolderFilesChecked
 }
 
-export type RestoreProgress = { stage: 'database' | 'documents'; done: number; total: number }
+export type RestoreProgress = { stage: 'database' | 'documents' | 'clientFolders'; done: number; total: number }
 
 const plural = (n: number, one: string, many = `${one}s`): string => `${n.toLocaleString('en-GB')} ${n === 1 ? one : many}`
 
@@ -143,12 +149,13 @@ export async function testBackup(
 ): Promise<BackupTest> {
   const testedAt = opts.now.toISOString()
   const docs = { expected: 0, checked: 0, notInFolder: 0, damaged: 0, bytes: 0 }
+  let clientFiles: FolderFilesChecked = { expected: 0, checked: 0, notInFolder: 0, damaged: 0 }
   const problems: string[] = []
   let counts: BackupHeader['counts'] | null = null
   mkdirSync(opts.workDir, { recursive: true, mode: 0o700 })
   removeWorkLeftovers(opts.workDir)
   const temp = join(opts.workDir, `test-${process.pid}-${Date.now()}.db`)
-  const done = (summary: string): BackupTest => ({ ok: problems.length === 0, testedAt, summary, problems, counts, documents: docs })
+  const done = (summary: string): BackupTest => ({ ok: problems.length === 0, testedAt, summary, problems, counts, documents: docs, clientFiles })
   try {
     if (!existsSync(path)) {
       problems.push('The backup file isn’t there any more.')
@@ -202,11 +209,14 @@ export async function testBackup(
     opts.onProgress?.({ stage: 'documents', done: stored.length, total: stored.length })
     if (docs.notInFolder) problems.push(`${plural(docs.notInFolder, 'stored document')} ${docs.notInFolder === 1 ? 'is' : 'are'} missing from the documents folder beside the backup.`)
     if (docs.damaged) problems.push(`${plural(docs.damaged, 'stored document')} ${docs.damaged === 1 ? 'is' : 'are'} damaged.`)
+    clientFiles = await checkFolderEntries(keys, store, index.folders, (n, total) => opts.onProgress?.({ stage: 'clientFolders', done: n, total }))
+    problems.push(...folderFileProblems(clientFiles))
     const clients = plural(counts.clients, 'client')
+    const documents = docs.checked === 1 ? 'the 1 stored document was' : `all ${plural(docs.checked, 'stored document')} were`
     return done(
       problems.length
         ? `The database restores (${clients}), but: ${problems.join(' ')}`
-        : `Everything restores: the database opened with the key and passed its integrity check (${clients}), and ${docs.checked === 1 ? 'the 1 stored document was' : `all ${plural(docs.checked, 'stored document')} were`} read back and match.`
+        : `Everything restores: the database opened with the key and passed its integrity check (${clients}), and ${documents} read back and match.${folderFilesWords(clientFiles)}`
     )
   } catch (err) {
     problems.push(err instanceof RestoreError ? err.message : 'The test stopped because the backup couldn’t be read.')
@@ -373,10 +383,19 @@ async function stageNow(path: string, databaseKey: string, o: StageOptions): Pro
       mkdirSync(dirname(out), { recursive: true, mode: 0o700 })
       const fh = await open(out, 'w', 0o600)
       let r: { sha256: string } | null = null
+      // A drive that refuses the write (a full one) stops the restore, which says so: only what the backup gives is damaged.
+      let refused: { by: unknown } | null = null
       try {
-        r = await decryptFile(keys, 'document', blob, async (plain) => {
-          await fh.write(plain)
-        }).catch(() => null)
+        const write = (plain: Buffer): Promise<void> =>
+          fh.write(plain).then(
+            () => undefined,
+            (err: unknown) => {
+              refused = { by: err }
+              throw err
+            }
+          )
+        r = await decryptFile(keys, 'document', blob, write).catch(() => null)
+        if (refused) throw (refused as { by: unknown }).by
         await fh.sync()
       } finally {
         await fh.close()
@@ -466,63 +485,6 @@ async function stageNow(path: string, databaseKey: string, o: StageOptions): Pro
     if (code === 'ENOSPC') throw new RestoreError('There isn’t enough space on this PC’s drive to prepare the restore. Free some space and try again.', { cause: err })
     throw new RestoreError('The backup couldn’t be prepared for restoring. Nothing was changed.', { cause: err })
   }
-}
-
-// ── The list of backups through a restore ──────────────────────────────────
-
-type BackupListRow = Record<string, unknown> & { id: number; file_path: string }
-
-const columnsOf = (db: Db, table: string): string[] => (db.prepare(`PRAGMA table_info(${table})`).all() as Array<{ name: string }>).map((c) => c.name)
-
-/**
- * Carries the list of backups from the database a restore replaced (its safety
- * copy) into the restored one, and returns how many rows it carried (P4.22a).
- * The restored database is the snapshot a backup takes before its own row is
- * written, so on its own it lists only the backups made before that one. Each
- * row of the list as it was, the backup restored and any made after it among
- * them, is written over the restored database's row for the same file, or
- * added (keeping its id where that is free), with its note and latest test. A
- * person is kept as who made or tested a backup only when the restored
- * database has that same person (the same id, added at the same moment);
- * otherwise it is left empty. Rows only the restored database has are left as
- * they are. Throws when either database can't be opened or written.
- */
-export function carryBackupList(replaced: { path: string; key: string }, restored: { path: string; key: string }): number {
-  const from = openCopy(replaced.path, replaced.key, { readonly: true })
-  let rows: BackupListRow[]
-  let people: Map<number, string>
-  try {
-    if (!from.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'backups'").get()) return 0
-    rows = from.prepare('SELECT * FROM backups ORDER BY id').all() as BackupListRow[]
-    const users = from.prepare('SELECT id, created_at FROM users').all() as Array<{ id: number; created_at: string }>
-    people = new Map(users.map((u) => [u.id, u.created_at]))
-  } finally {
-    from.close()
-  }
-  if (rows.length === 0) return 0
-  const to = openCopy(restored.path, restored.key)
-  try {
-    const columns = columnsOf(to, 'backups').filter((c) => c !== 'id' && c in rows[0])
-    const named = columns.map((c) => `"${c}"`)
-    const samePerson = to.prepare('SELECT 1 FROM users WHERE id = ? AND created_at = ?')
-    const person = (id: unknown): number | null => (typeof id === 'number' && people.has(id) && samePerson.get(id, people.get(id)) ? id : null)
-    const byFile = to.prepare('SELECT id FROM backups WHERE file_path = ?')
-    const idTaken = to.prepare('SELECT 1 FROM backups WHERE id = ?')
-    const update = to.prepare(`UPDATE backups SET ${columns.map((c, i) => `${named[i]} = @${c}`).join(', ')} WHERE id = @id`)
-    const insert = to.prepare(`INSERT INTO backups (id, ${named.join(', ')}) VALUES (@id, ${columns.map((c) => `@${c}`).join(', ')})`)
-    to.transaction(() => {
-      for (const row of rows) {
-        const values: Record<string, unknown> = {}
-        for (const c of columns) values[c] = c === 'made_by' || c === 'tested_by' ? person(row[c]) : row[c]
-        const same = byFile.get(row.file_path) as { id: number } | undefined
-        if (same) update.run({ ...values, id: same.id })
-        else insert.run({ ...values, id: idTaken.get(row.id) ? null : row.id })
-      }
-    })()
-  } finally {
-    to.close()
-  }
-  return rows.length
 }
 
 // ── Applying it at the next start ───────────────────────────────────────────

@@ -229,6 +229,7 @@ const OPEN_WHEN_READ_ONLY: ReadonlyArray<{ row: string; channels: readonly Chann
       'backup.chooseFolder',
       'backup.restore',
       'backup.restoreFile',
+      'backup.restoreClientFolders',
       'backup.cancelRestore',
       'backup.restartToRestore',
       'recovery.savePdf',
@@ -252,7 +253,8 @@ const OPEN_WHEN_READ_ONLY: ReadonlyArray<{ row: string; channels: readonly Chann
   },
   { row: 'What the import held back: showing one held value, discarding held rows', channels: ['import.revealHeld', 'import.discardHeld'] },
   { row: 'HMRC: disconnecting', channels: ['hmrcConnection.disconnect'] },
-  { row: 'Error reports from the window’s page', channels: ['system.reportRendererError'] }
+  { row: 'Error reports from the window’s page', channels: ['system.reportRendererError'] },
+  { row: 'Client folders: scanning them', channels: ['files.scanNow'] }
 ]
 
 const ROOT = resolve(__dirname, '../../..')

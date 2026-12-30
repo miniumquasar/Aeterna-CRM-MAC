@@ -186,28 +186,41 @@ export function listInbox(db: Db, nowMs = Date.now()): InboxScan[] {
 }
 
 /**
+ * The path of a scan waiting in the inbox, by its file name alone: refused
+ * when it isn't one there. The files domain asks this too, for a scan that
+ * goes to a client's folder (src/main/files/mac.ts).
+ */
+export function scanAt(db: Db, value: unknown): string {
+  macOnly()
+  const name = requiredText(value, 'name', 'The scan', { max: 255 })
+  if (name !== basename(name) || /[\\/]/.test(name) || name === '..' || name.startsWith('.')) throw invalid('Name a scan in the scan inbox by its file name.', 'name')
+  if (!isScan(name)) throw invalid('Only a PDF or a picture can be filed from the scan inbox.', 'name')
+  const folder = storedFolder(db)
+  if (!folder) throw new UserFacingError('conflict', 'Choose the scan inbox folder first.')
+  const path = join(folder, name)
+  if (!isInside(folder, path)) throw invalid('Name a scan in the scan inbox by its file name.', 'name')
+  let info
+  try {
+    info = lstatSync(path)
+  } catch {
+    throw new UserFacingError('not_found', `“${name}” is no longer in the scan inbox.`)
+  }
+  if (!info.isFile()) throw invalid('Only files can be stored, not folders or shortcuts.')
+  return path
+}
+
+/**
  * Files a scan from the inbox as one of a client's documents, under the name
  * the person gives, then moves the scan to the Bin (scanInbox.file).
  */
 export async function fileFromInbox(db: Db, actor: Actor, req: unknown, deps: DocumentDeps, now: Date): Promise<FiledScan> {
   macOnly()
   const body = record(req)
-  const name = requiredText(body.name, 'name', 'The scan', { max: 255 })
-  if (name !== basename(name) || /[\\/]/.test(name) || name === '..' || name.startsWith('.')) throw invalid('Name a scan in the scan inbox by its file name.', 'name')
-  if (!isScan(name)) throw invalid('Only a PDF or a picture can be filed from the scan inbox.', 'name')
   const clientId = requiredId(body.clientId, 'clientId', 'The client')
   const title = requiredText(body.title, 'title', 'A name for the document', { max: 160 })
   clientFor(db, actor, clientId)
-  const folder = storedFolder(db)
-  if (!folder) throw new UserFacingError('conflict', 'Choose the scan inbox folder first.')
-  const path = join(folder, name)
-  if (!isInside(folder, path)) throw invalid('Name a scan in the scan inbox by its file name.', 'name')
-  try {
-    lstatSync(path)
-  } catch {
-    throw new UserFacingError('not_found', `“${name}” is no longer in the scan inbox.`)
-  }
-  const document = await storeFileAs(db, actor, clientId, { path }, storedNameFor(title, extname(name)), deps, now)
+  const path = scanAt(db, body.name)
+  const document = await storeFileAs(db, actor, clientId, { path }, storedNameFor(title, extname(path)), deps, now)
   let movedToBin = false
   if (deps.platform.trashItem) {
     try {

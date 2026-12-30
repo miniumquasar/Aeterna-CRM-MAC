@@ -36,7 +36,7 @@ import type { AuditActor } from '@shared/contracts/aml'
 import { AML_CHECK_KINDS, CDD_OUTCOMES, ID_EVIDENCE_TYPES, ISSUE_SEVERITIES, ISSUE_STATUSES, PEP_OUTCOMES, RISK_LEVELS, SANCTIONS_OUTCOMES, VERIFICATION_METHODS } from '@shared/domain/aml'
 import type { SignInKind } from '@shared/contracts/analytics'
 import type { SignInOutcome } from '@shared/contracts/auth'
-import type { BackupKind, RecoverySheetStatus } from '@shared/contracts/backup'
+import { BACKUP_CLIENT_FOLDERS, type BackupKind, type RecoverySheetStatus } from '@shared/contracts/backup'
 import {
   CLIENT_TYPES,
   CONTACT_ROLES,
@@ -91,6 +91,7 @@ import type { LicenceKeyRecord } from '@shared/contracts/licence'
 import { IDENTIFIER_STATUSES, type VaultEntry } from '@shared/contracts/references'
 import { INVOICE_KINDS, INVOICE_STATUSES, RECEIPT_METHODS, TASK_PRIORITIES, TASK_STATUSES, VAT_RATES, WIP_KINDS } from '@shared/domain/work'
 import { CLIENT_STATUSES } from '@shared/domain/client-status'
+import { CLIENT_FILE_SOURCES, CLIENT_FILE_STATES, FILE_FOLDER_KINDS, FILE_SCAN_CAUSES, FILE_TAG_COLOURS, FILE_TAG_KINDS } from '@shared/domain/files'
 import { DEADLINE_KINDS, HMRC_SUBMISSION_KINDS, ITSA_YEAR_STATUSES } from '@shared/domain/deadlines'
 import { AUTHORISATION_METHODS, AUTHORISATION_STATUSES, CONSENT_METHODS, LOGIN_KINDS, SECRET_FIELDS } from '@shared/domain/reference-types'
 import type { ReferenceVerdict } from '@shared/domain/references'
@@ -111,9 +112,12 @@ const SHARED: Record<string, readonly string[]> = {
   'aml_checks.risk_level': RISK_LEVELS,
   'aml_checks.sanctions_outcome': SANCTIONS_OUTCOMES,
   'aml_checks.verification_method': VERIFICATION_METHODS,
+  'backups.client_folders': BACKUP_CLIENT_FOLDERS,
   'ch_changes.category': CH_CHANGE_CATEGORIES,
   'client_contacts.idv_status': IDV_STATUSES,
   'client_contacts.role': CONTACT_ROLES,
+  'client_files.source': CLIENT_FILE_SOURCES,
+  'client_files.state': CLIENT_FILE_STATES,
   'client_identifiers.status': IDENTIFIER_STATUSES,
   'client_income_sources.kind': INCOME_SOURCE_KINDS,
   'client_links.kind': LINK_KINDS,
@@ -137,6 +141,10 @@ const SHARED: Record<string, readonly string[]> = {
   'deadlines.status': DEADLINE_STATUSES,
   'documents.category': DOCUMENT_CATEGORIES,
   'email_templates.channel': TEMPLATE_CHANNELS,
+  'file_folders.kind': FILE_FOLDER_KINDS,
+  'file_scans.cause': FILE_SCAN_CAUSES,
+  'file_tags.colour': FILE_TAG_COLOURS,
+  'file_tags.kind': FILE_TAG_KINDS,
   'hmrc_api_log.environment': HMRC_ENVIRONMENT_NAMES,
   'hmrc_connections.environment': HMRC_ENVIRONMENT_NAMES,
   'hmrc_invitations.agent_type': HMRC_AGENT_TYPES,

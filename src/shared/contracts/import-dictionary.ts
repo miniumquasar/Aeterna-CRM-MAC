@@ -25,7 +25,7 @@ export const DICTIONARY_DOMAINS: readonly DictionaryDomain[] = [
   { key: 'payroll_pensions', label: 'Payroll and pensions', description: 'PAYE schemes by tax year, and workplace pension duties.' },
   { key: 'aml_quality', label: 'AML and data quality', description: 'Due diligence checks and the issues found in the data.' },
   { key: 'work_billing', label: 'Work and billing', description: 'Tasks, work in progress, invoices and receipts.' },
-  { key: 'communications', label: 'Communications and documents', description: 'Emails, calls, meetings and notes, templates and stored documents.' },
+  { key: 'communications', label: 'Communications and documents', description: 'Emails, calls, meetings and notes, templates, stored documents, and the client folders with the index of their files.' },
   { key: 'references_access', label: 'References and access', description: 'Every other reference a client is known by, agent authorisations, permissions and stored logins.' },
   { key: 'practice', label: 'The practice', description: 'The firm itself, its references, the people who sign in and the licence.' },
   { key: 'imports', label: 'Imports', description: 'Each workbook import, where every imported row came from, and every change an import made.' },
@@ -36,8 +36,13 @@ export const DICTIONARY_DOMAINS: readonly DictionaryDomain[] = [
 export type ClientLink =
   /** A column holding the client's id. */
   | { kind: 'column'; column: string }
-  /** A column pointing at a parent table that holds the client's id. */
-  | { kind: 'via'; column: string; table: string; key: string; clientColumn: string }
+  /**
+   * A column pointing at a parent table. The parent's `clientColumn` holds the
+   * client's id; or, with `through`, it names the row of a third table that
+   * holds it (a tag on a file: the file's record names its folder, and the
+   * folder its client).
+   */
+  | { kind: 'via'; column: string; table: string; key: string; clientColumn: string; through?: { table: string; key: string; clientColumn: string } }
 
 /**
  * Who sees a table on the Data explorer: 'everyone' (staff limited to their
@@ -134,6 +139,41 @@ export const DICTIONARY_TABLES: readonly TableSpec[] = [
   { table: 'communications', label: 'Communications', domain: 'communications', grain: 'email, message, call, meeting or note', browse: 'everyone', client: CLIENT, orderBy: 'happened_at', labels: { ...BY, author_id: 'By', follow_up_done_by: 'Follow-up done by', message_id: 'Message id', template_key: 'Template' }, description: 'Every email, WhatsApp message, call, meeting and note with a client, with follow-ups.' },
   { table: 'email_templates', label: 'Email templates', domain: 'communications', grain: 'template', browse: 'everyone', orderBy: 'name', bools: ['built_in'], labels: { ...BY, built_in: 'Built in' }, description: 'Practice templates with merge fields, including the built-in ones.' },
   { table: 'documents', label: 'Documents', domain: 'communications', grain: 'stored document', browse: 'everyone', client: CLIENT, orderBy: 'created_at', labels: { ...BY, rel_path: 'Path in the documents folder', size_bytes: 'Size (bytes)', added_by: 'Added by' }, description: 'Files stored for each client in the documents folder, included in backups. A record the practice must keep.' },
+  {
+    table: 'file_folders', label: 'Client folders', domain: 'communications', grain: 'client’s folder in the client-folders place', browse: 'everyone', client: CLIENT, orderBy: 'folder_name',
+    labels: { ...BY, kind: 'Whose folder', folder_name: 'Folder name', made_at: 'Made or adopted', seen_at: 'Last seen by a scan', missing_since: 'Missing since' },
+    description: 'Each client’s folder in the place the practice chose for client folders: its name there, and when it was made, last seen and found missing. It holds no path. Kept while it has files.'
+  },
+  {
+    table: 'client_files', label: 'Client files', domain: 'communications', grain: 'file the app has seen in a client’s folder', browse: 'everyone', orderBy: 'rel_path',
+    client: { kind: 'via', column: 'folder_id', table: 'file_folders', key: 'id', clientColumn: 'client_id' },
+    labels: {
+      ...BY, folder_id: 'Client folder', rel_path: 'Path in the client’s folder', file_name: 'File name', size_bytes: 'Size (bytes)', modified_at: 'File last changed',
+      os_file_id: 'File ID (operating system)', sha256: 'Fingerprint (SHA-256)', missing_since: 'Missing since', source: 'Came from',
+      document_id: 'Stored document (when sealed)', added_by: 'Added by', last_seen_at: 'Last seen by a scan'
+    },
+    description: 'The index of each client’s folder: where every file is, its size and date, and what finds it again after a rename or a move. No content. A sealed file keeps its row, with its stored document.'
+  },
+  {
+    table: 'file_scans', label: 'Scans of the client folders', domain: 'communications', grain: 'scan of the client folders', browse: 'managers', orderBy: 'started_at', bools: ['complete'],
+    labels: {
+      cause: 'Why it ran', started_at: 'Started', finished_at: 'Finished', complete: 'Finished everything', folders: 'Folders walked', files: 'Files found', added: 'New files',
+      changed: 'Changed files', moved: 'Renamed or moved', missing: 'Gone missing', back: 'Found again', left_over: 'Left for the next scan', problem: 'Why it stopped',
+      pc_name: 'Computer', started_by: 'Started by'
+    },
+    description: 'Each scan of the client folders: why it ran, when, what it found, whether it finished, and why it stopped if it did not. It names no client, file or path.'
+  },
+  {
+    table: 'file_tags', label: 'File tags', domain: 'communications', grain: 'tag', browse: 'everyone', orderBy: 'name',
+    labels: { ...BY, name: 'Tag', colour: 'Colour', parent_id: 'Under (tag)', kind: 'Kind' },
+    description: 'The practice’s tags for files, one list for every client: a name, a colour and the tag it sits under. Category, Tax year and Source, with the tags under them, are ready-made.'
+  },
+  {
+    table: 'client_file_tags', label: 'Tags on files', domain: 'communications', grain: 'tag on a file', browse: 'everyone', orderBy: 'file_id',
+    client: { kind: 'via', column: 'file_id', table: 'client_files', key: 'id', clientColumn: 'folder_id', through: { table: 'file_folders', key: 'id', clientColumn: 'client_id' } },
+    labels: { file_id: 'File', tag_id: 'Tag', created_at: 'Tagged', created_by: 'Tagged by' },
+    description: 'Which file carries which tag. Removing a tag removes its rows here and never a file, and a file’s rows go with its record.'
+  },
 
   // ── References and access ────────────────────────────────────────────────
   { table: 'client_identifiers', label: 'Further references', domain: 'references_access', grain: 'reference', browse: 'everyone', client: CLIENT, orderBy: 'kind', labels: { ...BY, note_verdict: 'Check' }, description: 'CIS, EORI, TRS, CGT property account, SDLT, charity and every other reference beyond the client record, each checked by its own rule.' },
@@ -175,8 +215,8 @@ export const DICTIONARY_TABLES: readonly TableSpec[] = [
 
   // ── System ───────────────────────────────────────────────────────────────
   { table: 'audit_log', label: 'Audit log', domain: 'system', grain: 'recorded action', browse: 'managers', orderBy: 'id', hidden: ['prev_hash', 'hash'], labels: { actor_kind: 'Who (kind)', actor_id: 'Who (id)', actor_name: 'Who', before_json: 'Before', after_json: 'After' }, description: 'Who changed or looked at what, and when, hash-chained so changes made outside the app show. Secret values are never written here. Security → Audit log reads it in words.' },
-  { table: 'backups', label: 'Backups', domain: 'system', grain: 'backup', browse: 'managers', orderBy: 'created_at', bools: ['test_ok'], labels: { made_by: 'Made by', tested_by: 'Tested by', bytes: 'Size (bytes)', documents_bytes: 'Documents (bytes)', key_fingerprint: 'Key fingerprint', test_ok: 'Test passed' }, description: 'Backups taken: where they are, who made them, what they hold and when each was last tested.' },
-  { table: 'backup_document_hashes', label: 'Backup fingerprints', domain: 'system', grain: 'stored document', browse: 'never', description: 'Fingerprints of stored documents, so a backup reads a document again only when it has changed.' },
+  { table: 'backups', label: 'Backups', domain: 'system', grain: 'backup', browse: 'managers', orderBy: 'created_at', bools: ['test_ok'], labels: { made_by: 'Made by', tested_by: 'Tested by', bytes: 'Size (bytes)', documents_bytes: 'Documents (bytes)', client_folders: 'Client folders', client_files: 'Client files', client_files_bytes: 'Client files (bytes)', client_files_missing: 'Client files not read', key_fingerprint: 'Key fingerprint', test_ok: 'Test passed' }, description: 'Backups taken: where they are, who made them, what they hold and when each was last tested.' },
+  { table: 'backup_document_hashes', label: 'Backup fingerprints', domain: 'system', grain: 'document or client file', browse: 'never', description: 'Fingerprints of documents and client files: a backup reads one again only when it changed.' },
   { table: 'recovery_sheets', label: 'Recovery sheets', domain: 'system', grain: 'sheet saved or printed', browse: 'managers', orderBy: 'created_at', labels: { key_fingerprint: 'Key fingerprint', user_id: 'By (id)', user_name: 'By' }, description: 'Each time the recovery sheet was saved or printed, by whom, and for which key.' },
   { table: 'notifications', label: 'Notifications', domain: 'system', grain: 'notification to a person or audience', browse: 'managers', orderBy: 'created_at', labels: { recipient_id: 'To', subject_key: 'Subject', dedupe_key: 'Key', route_params: 'Opens with' }, description: 'What each person has been told about — deadlines, follow-ups, renewals, backups, the licence — and when it was marked done.' },
   { table: 'notification_seen', label: 'Notifications announced', domain: 'system', grain: 'deadline or task announced to a person', browse: 'never', description: 'Which deadlines and tasks each person has already been told about, so the bell and desktop announce each one once (and again when it falls overdue).' },
@@ -233,7 +273,7 @@ export function columnTreatment(table: string, column: string): RegisterTreatmen
   if (spec.masked?.includes(column)) return 'masked'
   if (column.endsWith('_pence') || spec.money?.includes(column)) return 'money'
   if (spec.bools?.includes(column)) return 'bool'
-  if (column.endsWith('_at') || column === 'last_seen_at' || column === 'gone_since') return 'instant'
+  if (column.endsWith('_at') || column === 'last_seen_at' || column === 'gone_since' || column === 'missing_since') return 'instant'
   if (column.endsWith('_on') || column.endsWith('_date') || column === 'period_end' || column === 'period_start' || column === 'due_date') return 'date'
   return 'shown'
 }

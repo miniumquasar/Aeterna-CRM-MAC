@@ -4,7 +4,9 @@
  * (another drive recommended), every backup with Test, Restore and Delete, a
  * restore waiting for the next start, the recovery sheet, and on a Mac a
  * backup file opened from Finder, offered for restore (P9.72i), and a note
- * by Back up now while the battery is low (P9.72k). Visual only
+ * by Back up now while the battery is low (P9.72k). While the practice keeps
+ * client folders, also what each backup holds of them and putting them back.
+ * Visual only
  * (CLAUDE.md, State Separation; 03_UI_Spec §7.1): everything it shows and
  * does comes from useBackupsSection(). Owned by the backup domain.
  */
@@ -17,6 +19,7 @@ import {
   DatabaseBackup,
   FolderInput,
   FolderOpen,
+  FolderSync,
   HardDrive,
   History,
   RotateCw,
@@ -102,6 +105,10 @@ export function BackupsSectionView({
   testBackup,
   restoreBackup,
   deleteBackup,
+  clientFolders,
+  putFoldersBack,
+  putFoldersBackFromFile,
+  choosingFoldersFile,
   restartToRestore,
   restarting,
   cancelRestore,
@@ -167,6 +174,16 @@ export function BackupsSectionView({
               onClick={openRestoreFile}
             >
               Restore from a file…
+            </GlassButton>
+          )}
+          {putFoldersBackFromFile && (
+            <GlassButton
+              icon={FolderSync}
+              loading={choosingFoldersFile}
+              disabled={busy}
+              onClick={putFoldersBackFromFile}
+            >
+              Put client folders back from a file…
             </GlassButton>
           )}
           <GlassButton
@@ -376,7 +393,9 @@ export function BackupsSectionView({
             busy={busy}
             automaticTime={s.automatic ? s.time : null}
             onTest={testBackup}
+            clientFolders={clientFolders}
             onRestore={restoreBackup}
+            onPutFoldersBack={putFoldersBack ?? undefined}
             onDelete={deleteBackup}
           />
         )}

@@ -101,6 +101,7 @@ import { emit, setEventTarget, tapEvents } from './events'
 import { clearSessionBindings, closeAbandonedSessions, endSessionForSender, onSessionEnd } from './ipc/context'
 import { registerAllHandlers } from './ipc/register-all'
 import { defaultRegistryDeps, installIpc, wiringReport } from './ipc/registry'
+import { filesSwitches } from './files/switch'
 import { startJobs, stopJobs } from './jobs'
 import { stopAssistantDownloads } from './ipc/integrations'
 import { startLicence } from './licence/startup'
@@ -518,6 +519,8 @@ async function start(): Promise<void> {
       ...windowFiles,
       colours: windowColours(readAppearance(getDb()), nativeTheme.shouldUseDarkColors),
       isPackaged: installed,
+      // The page is told which Phase 11 switches are on, so it shows a block's screens exactly when they are served.
+      switches: filesSwitches(),
       log: log().child('window'),
       onPageCrashed: (reason) => recordCrash('page', reason, log().child('crash')),
       onPageHung: () => void writeCrashReport('page', 'The window’s page stopped responding.'),

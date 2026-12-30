@@ -25,17 +25,18 @@
  * inbox folder, and files a scan under the name asked for.
  */
 import type { ReactNode } from 'react'
-import { ExternalLink, FilePen, FileText, FolderOpen, FolderPlus, GripVertical, Image, FileSpreadsheet, FileArchive, Mail, Pencil, ScanLine, Trash2, TriangleAlert, type LucideIcon } from 'lucide-react'
+import { ExternalLink, FilePen, FileText, FolderOpen, FolderPlus, GripVertical, Image, FileSpreadsheet, FileArchive, Mail, Pencil, Trash2, TriangleAlert, type LucideIcon } from 'lucide-react'
 import type { ClientDocument, EditedCopyView } from '@shared/contracts/comms'
-import { DOCUMENT_CATEGORIES, DOCUMENT_CATEGORY_LABELS, SCAN_INBOX_FOLDER_QUESTION } from '@shared/domain/comms'
-import { Field, GlassBadge, GlassButton, GlassCard, GlassModal, GlassTable, Select, TextArea, TextInput, Tooltip, type Column } from '@renderer/components/ui'
+import { DOCUMENT_CATEGORIES, DOCUMENT_CATEGORY_LABELS } from '@shared/domain/comms'
+import { Field, GlassBadge, GlassButton, GlassCard, GlassTable, Select, TextArea, TextInput, Tooltip, type Column } from '@renderer/components/ui'
 import { WriteButton } from '@renderer/components/licence/WriteButton'
 import { Banner } from '@renderer/components/system/Banner'
 import { formatBytes } from '@renderer/components/system/format'
 import { formatDate, plural } from '@renderer/lib/format'
 import { PersonChip, QuietEmpty } from '@renderer/screens/clients/kit/ui'
 import { CommsFormDialog, Sub } from './kit'
-import type { ClientDocumentsTabReady, DocumentDialogState, ScanInboxView } from './useClientDocumentsTab'
+import { ScanInboxButton, ScanInboxDialogs } from './ScanInbox'
+import type { ClientDocumentsTabReady, DocumentDialogState } from './useClientDocumentsTab'
 
 const CATEGORY_OPTIONS = DOCUMENT_CATEGORIES.map((c) => ({ value: c, label: DOCUMENT_CATEGORY_LABELS[c] }))
 
@@ -71,63 +72,6 @@ function EditedCopyBanner({ copy, fileCopy, discardCopy, busy }: { copy: EditedC
         </>
       }
     />
-  )
-}
-
-/** On a Mac (P9.73l): the button that opens the scan inbox, with how many scans wait and, on hover, the oldest one's age. */
-function ScanInboxButton({ inbox }: { inbox: ScanInboxView }): JSX.Element {
-  const label = inbox.folder === null ? 'File from scan inbox' : `File from scan inbox (${inbox.scans.length})`
-  return (
-    <Tooltip content={inbox.oldestAge ? `Oldest scan saved ${inbox.oldestAge}` : inbox.folder === null ? SCAN_INBOX_FOLDER_QUESTION : 'No scans waiting'} describe={false}>
-      <GlassButton size="sm" variant="ghost" icon={ScanLine} onClick={inbox.show} data-testid="scan-inbox-open">
-        {label}
-      </GlassButton>
-    </Tooltip>
-  )
-}
-
-/** On a Mac (P9.73l): the scans waiting in the scan inbox, each with File, and the folder, chosen in the Mac's own panel. */
-function ScanInboxDialog({ inbox }: { inbox: ScanInboxView }): JSX.Element {
-  return (
-    <GlassModal
-      open={inbox.open}
-      onClose={inbox.hide}
-      title="File from scan inbox"
-      description={inbox.folder === null ? 'Choose the folder your scanner or Image Capture saves into.' : inbox.oldestAge ? `${plural(inbox.scans.length, 'scan')} waiting; the oldest was saved ${inbox.oldestAge}.` : 'No scans are waiting.'}
-      footer={
-        <>
-          <GlassButton variant="ghost" icon={FolderOpen} loading={inbox.choosing} onClick={inbox.chooseFolder} className="mr-auto" data-testid="scan-inbox-choose">
-            {inbox.folder === null ? 'Choose folder…' : 'Change folder…'}
-          </GlassButton>
-          <GlassButton variant="ghost" onClick={inbox.hide}>
-            Close
-          </GlassButton>
-        </>
-      }
-    >
-      <div className="flex flex-col gap-3 pt-1">
-        {inbox.folder !== null && <p className="truncate text-xs text-fg-muted">Folder: {inbox.folder}</p>}
-        {inbox.warning && <p className="text-xs text-warning">{inbox.warning}</p>}
-        {inbox.problem && <p className="text-xs text-danger">{inbox.problem}</p>}
-        {inbox.scans.length > 0 && (
-          <ul className="flex flex-col" aria-label="Scans waiting">
-            {inbox.scans.map((scan) => (
-              <li key={scan.name} className="flex items-center gap-3 border-b hairline py-2 last:border-b-0">
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm text-fg">{scan.name}</span>
-                  <span className="tabular block text-xs text-fg-muted">
-                    {formatBytes(scan.sizeBytes)} · {formatDate(scan.modifiedAt.slice(0, 10))}
-                  </span>
-                </span>
-                <WriteButton size="sm" variant="ghost" onClick={() => inbox.startFiling(scan)} aria-label={`File ${scan.name}`}>
-                  File
-                </WriteButton>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </GlassModal>
   )
 }
 
@@ -270,7 +214,7 @@ export function ClientDocumentsTabView({
         padding="sm"
         actions={
           <>
-            {mac && scanInbox && <ScanInboxButton inbox={scanInbox} />}
+            {scanInbox && <ScanInboxButton inbox={scanInbox} />}
             <GlassButton size="sm" variant="ghost" icon={FolderOpen} loading={openingFolder} onClick={openFolder}>
               Open folder
             </GlassButton>
@@ -302,25 +246,7 @@ export function ClientDocumentsTabView({
         )}
       </GlassCard>
       {dialog}
-      {mac && scanInbox && <ScanInboxDialog inbox={scanInbox} />}
-      {mac && scanInbox?.filing && (
-        <CommsFormDialog
-          open
-          onClose={scanInbox.filing.cancel}
-          title="File a scan"
-          description={scanInbox.filing.scan.name}
-          saveLabel="File it"
-          saving={scanInbox.filing.saving}
-          onSave={scanInbox.filing.save}
-          problem={scanInbox.filing.problem}
-          what="add documents"
-          testId="scan-file-save"
-        >
-          <Field label="Name" required hint="The scan’s ending (.pdf, .jpg…) is added for you. The scan goes to the Bin once it is filed." error={scanInbox.filing.error}>
-            <TextInput value={scanInbox.filing.title} onChange={(e) => scanInbox.filing?.setTitle(e.target.value)} data-autofocus data-testid="scan-file-name" />
-          </Field>
-        </CommsFormDialog>
-      )}
+      {scanInbox && <ScanInboxDialogs inbox={scanInbox} />}
       {pasting && (
         <CommsFormDialog
           open
