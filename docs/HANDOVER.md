@@ -18,6 +18,15 @@ The rules themselves stay in `CLAUDE.md` and `docs/06_Plan.md`. The plan's heade
 - **Pass numbers** continue from 366 here; 365 is the Windows repository's record of OD-144.
 - **Licence:** the owner added an MIT `LICENSE` file when he made the repository; `package.json` still says `UNLICENSED`. Which one holds is his to settle; nothing here changes either.
 
+## Client folders and tags (from 30 December 2026)
+
+Stage 1 of the combined plan (block 11B; `08_Client_Files_Messages_Onboarding.md` §5) is in `main` with its switch off (`eec73e5`, pass 373). An installed copy shows none of it; a copy run from source does with `AETERNA_CLIENT_FOLDERS=1`.
+
+- **How it got here.** Built in `miniumquasar/Aeterna-CRM` and carried by patch (OD-157): 176 commits with code, one for one, and the documents in one commit. The plan's rows are the Windows plan's, each ticked with the commit it became here.
+- **This repository's own part** is P11.70ma to P11.70mn: the Mac's words for a drive that fails while client folders are backed up, two long files split, and, on the Files tab, the Mac's icons, dragging a copy of a file out (`files.startDrag`) and filing a scan into the client's folder (`files.fromScanInbox`; `src/main/files/mac.ts`).
+- **What is left of the stage** is its switch (P11.71 to P11.71b in the Windows plan), which waits for the owner's checks (`RELEASING.md` §3c) on a Windows PC and on his Mac. The Mac's half needs a Mac installer built from a branch that turns the switch on, on his Mac, with his yes (OD-132 (4)).
+- **What comes next** is carried the same way, a stage at a time: enquiries, email in and out, group reminders, onboarding, letters, Microsoft 365 mailboxes.
+
 ## The Licence Desk (from 29 December 2026)
 
 The vendor's licence tool in a window (OD-164, recorded in the Windows repository's plan with the owner's request of 29 December 2026; `04_TRD.md` §12.9; the runbook, `tools/licence-generator/README.md`, *The Licence Desk*).
