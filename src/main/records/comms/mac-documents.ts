@@ -104,7 +104,11 @@ export function setMacDocumentsShell(next: MacDocumentsShell | null, platform?: 
 /** The refusal anywhere but on a Mac, before anything is read. */
 export const NOT_ON_THIS_COMPUTER = 'That works only in AETERNA CRM on a Mac.'
 
-function macOnly(): void {
+/** The seam as it stands: the files domain drags its own files through it (src/main/files/mac.ts). */
+export const macDocumentsShell = (): MacDocumentsShell => shell
+
+/** Refuses, as `unavailable`, anywhere but on a Mac. */
+export function macOnly(): void {
   if ((platformOverride ?? process.platform) !== 'darwin') throw new UserFacingError('unavailable', NOT_ON_THIS_COMPUTER)
 }
 
