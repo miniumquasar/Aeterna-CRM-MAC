@@ -273,6 +273,7 @@ describe('the client file’s Documents tab', () => {
           aria-label="Open Accounts 2026.pdf"
           class="group outline-none transition-colors duration-150 cursor-pointer hover:bg-fg/[0.035] focus-visible:bg-accent-soft [&:focus-visible>td:first-child]:shadow-[inset_3px_0_0_0_rgb(var(--focus))]"
           data-row="true"
+          data-row-key="1"
           tabindex="0"
         >
           <td
@@ -497,6 +498,7 @@ describe('the client file’s Documents tab', () => {
           aria-label="Open passport.jpg"
           class="group outline-none transition-colors duration-150 cursor-pointer hover:bg-fg/[0.035] focus-visible:bg-accent-soft [&:focus-visible>td:first-child]:shadow-[inset_3px_0_0_0_rgb(var(--focus))]"
           data-row="true"
+          data-row-key="2"
           tabindex="-1"
         >
           <td
