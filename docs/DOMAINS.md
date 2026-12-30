@@ -32,7 +32,7 @@ places (the `ApiEvents` interface and the `EVENT_NAMES` table; the compiler chec
 | Settings sections | `src/renderer/src/screens/settings/<Name>Section.tsx` (listed in `sections.ts`) |
 | Client file tabs | the tab files listed in `src/renderer/src/screens/clients/clientFileTabs.ts` (each gets `{ clientId }`) |
 | Setup wizard steps | `src/renderer/src/screens/setup/<Name>Step.tsx` (listed in `steps.ts`) |
-| Go to… results | your provider, listed in `navigation/searchProviders.ts`: clients `screens/clients/searchProvider.ts`, references `screens/practice/searchProvider.ts` (whose reference is this?), compliance `screens/compliance/searchProvider.ts`, work `screens/work/searchProvider.ts` |
+| Go to… results | your provider, listed in `navigation/searchProviders.ts`: clients `screens/clients/searchProvider.ts`, references `screens/practice/searchProvider.ts` (whose reference is this?), compliance `screens/compliance/searchProvider.ts`, work `screens/work/searchProvider.ts`, files `screens/files/searchProvider.ts` (the Files list; listed only while `clientFolders` is on) |
 | Banners in the shell | `components/licence/LicenceBanner.tsx`, `components/system/DatabaseStatusBanner.tsx`, `components/recovery/RecoveryPrompt.tsx`, `components/session/IdleWarning.tsx`, `components/notifications/NotificationBell.tsx` |
 | The splash (design) | `components/layout/Splash.tsx`, rendered by `App.tsx` over everything; render null when done |
 | Start-up hooks (backup) | `src/main/backup/startup.ts`: `applyPendingRestore()` runs before the key is read; `recoverDatabaseKey()` runs when the key file is missing, damaged or wrong, and may open an unlock window on the app's page at `#/unlock`, where `App.tsx` shows `components/recovery/UnlockApp.tsx` |
@@ -383,3 +383,80 @@ recovered folder, and "read the recovered file".
 - **Port:** `project/electron-builder.yml`, `project/build/*`, `project/scripts/*`,
   `project/.github/workflows/build.yml`, `project/src/main/{app-menu,menu-template}.ts`,
   `project/docs/{INSTALLING,RELEASING}.md`, `project/tests/packaging/*`.
+
+---
+
+## Phase 11
+
+Domains added for client files, messages and onboarding (`08_Client_Files_Messages_Onboarding.md`; OD-146).
+Each is *proposed* until its block's tasks build it; the block's design task fixes the names here, and its
+last task before the switch brings this entry in line with the code (P11.69 for block 11B).
+
+### files — client folders, the index, tags (block 11B; proposed, P11.6)
+- **Built so far (27 Dec 2026):** the switch, off (`src/shared/files-and-messages.ts`, P11.7); the contract, the handlers file and the switches the handlers read (P11.8); the domain's place in the
+  composed contract and the registrars, sixteenth and last (P11.8a); its first channel, `fileLocation.get`, which answers `off` or `unset` (P11.8aa, P11.8ab); the page told which switches are on,
+  through one argument to its process, the bridge's `info.switches` and `currentSwitches()` (P11.8b to P11.8c); its first migration, `1301_client_files`, with the tables `file_folders`,
+  `client_files` and `file_scans`, their dictionary entries and the value lists in `src/shared/domain/files.ts` (P11.9 to P11.9b); this PC's folder named in the data paths (P11.10, `src/main/app/paths.ts`, the system's file); and the names of client folders and
+  their sub-folders (`src/main/files/names.ts`, P11.11). Then the place the folders are kept (`src/main/files/location.ts`, P11.12 and P11.13): its marker, this PC's own path to it, where
+  things stand on this PC, and which folders may be the place; the channels `fileLocation.get` in full, `fileLocation.choose`, `fileLocation.connect` and `fileLocation.open`
+  (`src/main/ipc/files.ts`, P11.14 to P11.15b), with a question and a token for a folder that needs the person's word first; and Settings → Client folders
+  (`screens/settings/ClientFoldersSection.tsx`, `useClientFoldersSection.ts`, `ClientFoldersSectionView.tsx`, P11.16), listed only while the switch is on (`sectionsFor()`, P11.16a).
+  Then each client's folder (`src/main/files/folders.ts`, P11.17 to P11.19): its record, made inside the change that makes a client (the listener `files.folders`, with the switch on) and for any client found
+  without one; the pass over the place that makes the folders, adopts ones already there, follows one a person renamed and records one that has gone (`makeFolders()`); a folder made when a person asks
+  (`remakeFolder()`); every code a folder's name could be (`folderCodeReader()`, P11.17a) and a name within what a disk can hold (P11.18b); and the checks that keep a client whose folder holds a file's
+  record and a person who added one (`files.clientFiles`, `files.addedBy`), registered whichever way a copy is switched.
+  Then the index (P11.20 to P11.28c): a file's operating-system ID (`src/main/files/file-id.ts`); the walk of one client's folder (`walk.ts`), which follows no link, passes over what is not a document
+  and calls a failed read unread, never gone; the one module that writes a file's record (`fileIndex()` in `index-store.ts`); the matching of what was found to the records (`matchFound()` in `match.ts`:
+  by place, then by ID with size and time, then by content for a record known not to be at its place), with the files read later settled lot by lot (`openRecords()`, `settleRead()`); the scan
+  (`scanLocation()` in `scan.ts`), which runs only against the practice's own marked place, makes and adopts the folders, records each run in `file_scans`, sends `files.changed`, and can be of the
+  folders named only; the jobs `files.scan` (45 seconds after start-up, then hourly) and `files.watch` (after a change, on a local disk; `watch.ts`), registered only with the switch on; and Scan now,
+  the channel `files.scanNow` with its button in Settings → Client folders, which stays open while the app is read-only (`01_PRD.md` §6.3). Since P11.33 the channels below list the files and act on them; no screen calls them yet (the Files tab, P11.49).
+  Then tags (P11.29 to P11.32): migration `1302_file_tags`, with the tables `file_tags` and `client_file_tags`, the sixteen ready-made tags it seeds (Category with the ten sub-folders, Tax year, Source with Email, WhatsApp and Scan), their dictionary entries and the kinds and colours in
+  `src/shared/domain/files.ts`; the one module that writes the two tables (`src/main/files/tags.ts`): the list as a tree with the files that carry each tag counted among the clients the person may see (`listTags()`), a tag added or changed (`saveTag()`), removed by a manager or a partner (`removeTag()`),
+  put on files or taken off them (`setTags()`), and a tax year's tag made the first time it is used (`taxYearTag()`, with `taxYearsOffered()` for the years a screen offers); and the channels `fileTags.list` (client-scoped by its counts), `fileTags.save` and `fileTags.remove`. A tag is put on a file through `files.tag` (P11.42, below),
+  and no screen shows a tag yet (the Files tab, P11.49, and the tag picker, P11.51). The Data explorer follows a client link through two tables for `client_file_tags` (`ClientLink`'s `through`, in the import domain's dictionary and explorer, P11.29a).
+  Then what the app does with a file (P11.33 to P11.43c): the list of a client's files with its folder, its sub-folders and where the same content is filed (`src/main/files/listing.ts`); where a client's files are on this PC's disk and how a file is given a name there without replacing one
+  (`place.ts`: `folderOnDisk()`, `subFolderOnDisk()`, `fileOnDisk()`, `takenIn()`, `freeName()`, `placeNew()`, `moveTo()`); files copied in (`add.ts`); a file opened where it is, shown, and the folder opened, with nothing run (`open.ts`); a file renamed, a note kept, files moved between sub-folders or clients,
+  and a missing file's record forgotten (`change.ts`); the index's writes for those (`index-store.ts`: `insertAdded()`, `setNote()`, `followDocument()`, `forget()`); and the scan asking the disk again before it believes its walk against a record written meanwhile (`scan.ts`, P11.43b).
+  The channels, all client-scoped and proved in `tests/main/access/files.test.ts`: `files.list`, `files.open`, `files.show` and `files.openFolder` (reads), `files.add`, `files.makeFolder`, `files.update`, `files.move`, `files.tag` and `files.forget` (writes; the last for partners). Every change is audited on the client's history, and `files.changed` is sent for the clients whose lists changed.
+  A file is named by its record and a folder by its client: no channel takes a path, and the one that adds files shows the file dialog itself.
+  Then the sealed store (P11.44 to P11.48a): a file sealed, which moves it from its folder into the comms domain's encrypted store, and unsealed, which a manager or a partner does to move it out again (`sealFiles()` and `unsealFiles()` in `seal.ts`). Each step is taken only when the one before it has held:
+  the plain file goes only after its encrypted copy has read back and the records are written, and the encrypted file goes only after the plain one has read back, has its name in the folder and is recorded. The index's writes for those are `markSealed()`, `markUnsealed()` and `insertSealed()`.
+  Every stored document is a sealed file of its client's: `reconcileSealed()` (`sealed-index.ts`) gives each its record, and each record its document's name and note, when a client's files are listed and at every full scan. Files are added sealed from the start by `addSealedFiles()` (`add.ts`), which is how an identity document is added.
+  The channels `files.seal` and `files.unseal` (writes; the second for managers and partners), and `files.add` with `sealAs`. `clipboard.ts` reads what the clipboard holds that can be filed, behind the channel `files.paste`, and `files.addDropped` adds files dropped on a screen, by paths only the bridge may send (both writes, with `sealAs` too).
+  `mac.ts` (this repository's own, P11.70mg) drags a copy of a client's file out (`files.startDrag`) and adds a scan from the scan inbox (`files.fromScanInbox`), on a Mac only.
+- **Owns:** `src/shared/contracts/files.ts`, `src/shared/domain/files.ts`, `src/shared/files-and-messages.ts`
+  (the switches of Phase 11), `src/main/files/**`, `src/main/ipc/files.ts` (the handlers) and `src/main/ipc/files-jobs.ts` (the scan and the listening as jobs, P11.57a), migrations `1300`–`1399`
+  (`src/main/db/migrations/1300_files/`), `src/renderer/src/screens/files/**` (the client file's
+  `ClientFilesTab.tsx`, which takes the place of the comms domain's Documents tab when the switch is on, and
+  the Files list shown as a tab of Clients, the Go to… provider `searchProvider.ts`), `src/renderer/src/screens/settings/ClientFoldersSection.tsx` with
+  `useClientFoldersSection.ts` and `ClientFoldersSectionView.tsx`, `src/renderer/src/lib/switches.ts`, the tests under `tests/*/files/` and `tests/main/access/files.test.ts`,
+  `e2e/flows/client-files.mjs`.
+- **Uses, and does not own:** the comms domain's encrypted store, as the sealed store (`storeSealedFile`,
+  `releaseSealedFile`, `syncFolder` and `GENERATED_ACTION` in `src/main/records/comms/documents.ts`; the `documents.*` channels still open, change
+  and delete a sealed file); the backup domain's store and index, for the folders in a backup
+  (`src/main/backup/client-folders.ts` is the backup domain's); the clients domain's change listener and
+  delete check; this PC's folder (`src/main/app/paths.ts`).
+- **Must (08 §5; OD-147):** one plain folder per client in a place the practice chooses, each PC with its own
+  path to it; a live index of every file (place, size, date, the operating system's file ID, a SHA-256
+  fingerprint) that never moves or rewrites a file by itself; a full scan at start-up and every hour,
+  listening for changes in between, and Scan now; a renamed or moved file found again with its tags; a
+  deleted file shown as missing; tags in the database (name, colour, parent), with category, tax year and
+  source ready-made; the client file's Files tab and the Files list across clients (filter as you type,
+  sort, group, act on many); add by file dialog, drop and paste, open where it is, show in folder, rename,
+  move, tag, seal and unseal; a duplicate notice; no file path from a screen; nothing leaves the PC; backups
+  that hold the folders and put them back.
+- **Channels** (all current behind the `clientFolders` switch): `fileLocation.get`, `.choose`, `.connect`, `.open`;
+  `files.list`, `.add`, `.addDropped`, `.paste`, `.open`, `.show`, `.openFolder`, `.makeFolder`, `.update`, `.move`, `.tag`, `.forget`, `.seal`,
+  `.unseal`, `.search`, `.scanNow`; `fileTags.list`, `.save`, `.remove`; and the backup domain's
+  `backup.restoreClientFolders`. Event `files.changed`. Jobs `files.scan` and `files.watch`.
+- **Shared files it changes, each by a task of its own:** `src/shared/ipc/contract.ts`,
+  `src/main/ipc/register-all.ts` and `src/main/db/migrations/index.ts` (the sixteenth domain);
+  `src/shared/ipc/events.ts` (its block); `src/shared/ipc/bridge.ts`, `src/preload/index.ts` and
+  `src/main/app/window.ts` (the switches the page is told, and dropped files); `src/renderer/src/lib/api.ts`;
+  `src/renderer/src/screens/settings/sections.ts` and
+  `src/renderer/src/screens/clients/{clientFileTabs.ts,ClientsScreen.tsx}`; `src/main/app/paths.ts`.
+
+The client-intake domain (enquiries and onboarding, migrations 1400 to 1499) and the messages domain
+(mailboxes, the WhatsApp link, the review list and group reminders, migrations 1500 to 1599) are named by
+the design tasks of blocks 11C and 11D (08 §12.2).
