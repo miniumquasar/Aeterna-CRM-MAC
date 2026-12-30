@@ -17,6 +17,7 @@ import { createMemoryLogger } from '@main/app/logger'
 import { createMainWindow, followFullScreen, type MainWindowOptions } from '@main/app/window'
 import { tapEvents } from '@main/events'
 import { EVENTS } from '@shared/ipc/events'
+import { FILES_AND_MESSAGES } from '@shared/files-and-messages'
 
 const WINDOW_EVENTS = ['enter-full-screen', 'leave-full-screen'] as const
 const PAGE_EVENT = 'did-finish-load'
@@ -219,6 +220,7 @@ function openWindow(platform: NodeJS.Platform): FakeWindow {
     devServerUrl: null,
     rendererFile: '/app/out/renderer/index.html',
     colours: { background: '#f4efe9', symbol: '#2a2622' },
+    switches: FILES_AND_MESSAGES,
     isPackaged: true,
     log: createMemoryLogger()
   }

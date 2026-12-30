@@ -21,6 +21,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { changesGeometry, colourRange, displayLine, fitWindow, followDisplays, GEOMETRY_METRICS, macWindowAt, windowGeometry, type DisplayScreen, type DisplayWindow, type PointerScreen } from '@main/app/displays'
 import { createMemoryLogger } from '@main/app/logger'
 import { createMainWindow, type MainWindowOptions } from '@main/app/window'
+import { FILES_AND_MESSAGES } from '@shared/files-and-messages'
 
 /** A display as Electron reports it, with the fields the app reads; sizes are in points. */
 function display(d: { internal?: boolean; size: [number, number]; workArea: [number, number, number, number]; scale?: number; hz?: number; colorSpace?: string; depth?: number; label?: string }): Display {
@@ -513,6 +514,7 @@ function openWindow(platform: NodeJS.Platform, isPackaged = true) {
     devServerUrl: null,
     rendererFile: '/app/out/renderer/index.html',
     colours: { background: '#f4efe9', symbol: '#2a2622' },
+    switches: FILES_AND_MESSAGES,
     isPackaged,
     log
   }
@@ -551,7 +553,8 @@ describe('the main window’s size and place when it opens (createMainWindow)', 
       webviewTag: false,
       navigateOnDragDrop: false,
       spellcheck: true,
-      devTools: false
+      devTools: false,
+      additionalArguments: ['--aeterna-switches=']
     }
   }
 

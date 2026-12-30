@@ -392,8 +392,8 @@ export function mainWindowWebPreferences(o: Pick<MainWindowOptions, 'preloadPath
     navigateOnDragDrop: false,
     spellcheck: true,
     devTools: !o.isPackaged,
-    ...macWebPreferences(process.platform),
-    additionalArguments: [switchesArgument(o.switches)]
+    additionalArguments: [switchesArgument(o.switches)],
+    ...macWebPreferences(process.platform)
   }
 }
 
