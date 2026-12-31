@@ -370,3 +370,6 @@ export const MAX_DOCUMENT_BYTES = 200 * 1024 * 1024
  * for the folder, and the Documents tab's button's tooltip before one is chosen. Written once, here (P2.25).
  */
 export const SCAN_INBOX_FOLDER_QUESTION = 'Choose the folder your scanner saves into'
+
+/** Said of an email that came back when the report on it has no reason in it. */
+export const NO_REASON_GIVEN = 'The mail server gave no reason.'
