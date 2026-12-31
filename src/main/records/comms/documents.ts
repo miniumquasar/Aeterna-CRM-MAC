@@ -560,6 +560,22 @@ export async function openDocument(db: Db, actor: Actor, req: unknown, deps: Doc
   return { shownInFolder: false }
 }
 
+/** A stored document's content, whole, for the app to send on: it is held to what the store has of it, and never lies plain on the disk. */
+export async function readDocument(db: Db, actor: Actor, id: number, deps: Pick<DocumentDeps, 'documentsRoot'>): Promise<Buffer> {
+  const { row, path } = documentFor(db, actor, id, deps)
+  if (!existsSync(path)) throw notFound(missingWords(row.file_name))
+  if (!(await isEncryptedAtRest(path))) return readFile(path)
+  const keys = atRestKeys(db)
+  if (!keys) throw new UserFacingError('unavailable', KEY_UNREADABLE)
+  const parts: Buffer[] = []
+  try {
+    await decryptFile(keys, 'stored', path, (plain) => void parts.push(Buffer.from(plain)))
+  } catch (err) {
+    throw err instanceof BackupCryptoError ? conflict(`“${row.file_name}” couldn’t be read: the stored file has been changed or damaged outside the app.`) : err
+  }
+  return Buffer.concat(parts)
+}
+
 export async function showDocumentInFolder(db: Db, actor: Actor, req: unknown, deps: DocumentDeps): Promise<void> {
   const id = requiredId(record(req).id, 'id', 'The document')
   const { row, path } = documentFor(db, actor, id, deps)
