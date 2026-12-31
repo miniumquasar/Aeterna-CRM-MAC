@@ -25,7 +25,15 @@ Stage 1 of the combined plan (block 11B; `08_Client_Files_Messages_Onboarding.md
 - **How it got here.** Built in `miniumquasar/Aeterna-CRM` and carried by patch (OD-157): 176 commits with code, one for one, and the documents in one commit. The plan's rows are the Windows plan's, each ticked with the commit it became here.
 - **This repository's own part** is P11.70ma to P11.70mn: the Mac's words for a drive that fails while client folders are backed up, two long files split, and, on the Files tab, the Mac's icons, dragging a copy of a file out (`files.startDrag`) and filing a scan into the client's folder (`files.fromScanInbox`; `src/main/files/mac.ts`).
 - **What is left of the stage** is its switch (P11.71 to P11.71b in the Windows plan), which waits for the owner's checks (`RELEASING.md` §3c) on a Windows PC and on his Mac. The Mac's half needs a Mac installer built from a branch that turns the switch on, on his Mac, with his yes (OD-132 (4)).
-- **What comes next** is carried the same way, a stage at a time: enquiries, email in and out, group reminders, onboarding, letters, Microsoft 365 mailboxes.
+- **What comes next** is carried the same way, a stage at a time: email in and out, group reminders, onboarding, letters, Microsoft 365 mailboxes.
+
+## Enquiries and the review list (from 31 December 2026)
+
+Stage 2 of the combined plan (block 11C; `08_Client_Files_Messages_Onboarding.md` §6) is in `main` with its switch off (`950de4b`, pass 374). An installed copy shows none of it; a copy run from source does with `AETERNA_CLIENT_FOLDERS=1 AETERNA_ENQUIRIES=1`.
+
+- **How it got here.** As stage 1: 133 commits with code by patch, one for one, three of them put in by hand, and the documents in one commit.
+- **This repository's own part** is small: `src/main/records/comms/at-rest.ts` (the keys, writing a file encrypted, opening a copy of one) takes the copies' folders and the mark from `opened-copies.ts`, so a held file opened on a Mac is quarantined like any other. A later patch that touches either file will need the same care.
+- **What is left of the stage** is its switch (P11.203 in the Windows plan), which waits for the owner's checks (`RELEASING.md` §3d) and for stage 1's.
 
 ## The Licence Desk (from 29 December 2026)
 
