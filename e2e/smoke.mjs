@@ -377,7 +377,8 @@ try {
   for (const [screen, id, title, behind] of /** @type {const} */ ([
     ['clients', 'enquiries', 'Enquiries', 'enquiries'],
     ['clients', 'files', 'Files', 'clientFolders'],
-    ['communications', 'review', /^Review list/, 'enquiries']
+    ['communications', 'review', /^Review list/, 'enquiries'],
+    ['communications', 'group', 'Group reminders', 'groupReminders']
   ])) {
     if (!switches[behind]) continue
     await page.evaluate((hash) => {
