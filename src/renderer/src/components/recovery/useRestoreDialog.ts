@@ -31,10 +31,10 @@ import { useState } from 'react'
 import type { ChosenBackupFile, RestorePrepared } from '@shared/contracts/backup'
 import { parseRecoveryKey } from '@shared/domain/recovery'
 import { ReauthCancelled, withReauth } from '@renderer/components/session/reauth'
+import { BACKUP_QUERIES } from '@renderer/components/system/backups/backupQueries'
 import { ApiCallError, errorMessage, useApiMutation } from '@renderer/lib/api'
 import { isMac } from '@renderer/lib/platform'
 import { useBattery } from '@renderer/lib/useBattery'
-import { BACKUP_QUERIES } from '@renderer/screens/settings/useBackupsSection'
 import { emptyRecoveryGroups, recoveryText } from './RecoveryKeyInput'
 
 /** 'setup': a new PC, nobody signed in, restarts at once. 'settings': a partner, swapped in at the next start. */

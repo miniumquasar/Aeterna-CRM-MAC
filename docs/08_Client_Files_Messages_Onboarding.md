@@ -2,7 +2,7 @@
 
 **Product:** AETERNA CRM · **Document date:** 25 Dec 2026 · **Status:** **approved, not built.** The owner approved this plan on 25 Dec 2026 (OD-146, `docs/06_Plan.md`). It is the design reference for Phase 11 of the plan, as `07_Onboarding_Corrections.md` is for Phases 5 to 9. Nothing here exists in the code until its task in `06_Plan.md` is ticked; where this document says *today*, it was read from the code at `ebe4e7c`.
 
-> **In this repository (30 Dec 2026).** This is the Windows repository's document, carried here with stage 1 (block 11B, OD-157). Where it says *this repository* or *here*, it means `Aeterna-CRM`. What the stage needed on a Mac is in `06_Plan.md`, block 11B, P11.70ma to P11.70mn.
+> **In this repository (30 Dec 2026).** This is the Windows repository's document, carried here with each stage (OD-157): stage 1 (block 11B) on 30 December 2026 and stage 2 (block 11C) on 31 December. Where it says *this repository* or *here*, it means `Aeterna-CRM`. What a stage needed on a Mac is in `06_Plan.md`, in its block's own rows (P11.70ma to P11.70mn, P11.201ma).
 
 > **What this answers.** On 25 Dec 2026 the owner asked for three things as one programme: the client onboarding he had built as a separate platform, brought into this app; WhatsApp and email correspondence with clients, checked about every hour and filed under each client; and a file system for client documents that works from the app and from Finder or File Explorer. This document records what he decided, what the research found, how the parts fit and the order they are built in. Each block's own design task turns its section here into PRD stories, screens (`02_AppFlow.md`, `03_UI_Spec.md`), technical design (`04_TRD.md`), tables (`05_Schema.md`) and plan rows, the way P9.60 designed block 9G.
 
@@ -186,6 +186,37 @@ What building the tags, the file actions, the sealed store, the screens and the 
 - **The review list** is one list for email and WhatsApp. Each row shows the sender, the subject or first line, the attachments and the date. A person picks one of four actions: New enquiry (makes the enquiry and its folder and files the message), Attach to a client (and, if wanted, remember the address or number for that client), Block the sender, or Dismiss.
 - A held message and its attachments stay encrypted in the app's data folder until a person decides. An item nobody acts on is deleted after 90 days; the period is a setting. A blocked sender's later messages are not stored.
 
+### 6.1 What block 11C's design settled (30 Dec 2026, P11.72)
+
+P11.72 designed the block from this section and the code, and filed it as P11.73 to P11.203 (`06_Plan.md`, *11C*). What it settled that this section had left open, each *proposed* until its task builds it and each the owner's to change:
+
+- **Who sees the review list.** Managers and partners. Personal messages reach it, above all once every WhatsApp chat is read (OD-149), so staff don't see it.
+- **An enquiry with no owner** is for managers and partners; one that a member of staff adds is theirs.
+- **Nothing personal in the audit log.** Its entries can't be erased, and a lost enquiry must be; so for enquiries, held messages and senders it says what was done and which fields changed, never what they held.
+- **An enquiry's folder** has *Incoming* and *General* only. Tags, renaming, moving and sealing come with the client. A passport sent by someone who isn't a client yet can be kept encrypted with the enquiry; it becomes a sealed document when they are.
+- **Converting is all or nothing.** If a file in the folder is open in Word, the conversion is refused and says what to close.
+- **The app erases an enquiry's folder.** That is the second exception to *the app deletes nothing from a folder* (§5.7), and only an enquiry's folder can be erased. If the client folders can't be reached on the day, nothing of the enquiry is erased until they can.
+- **A backup made before still holds an erased enquiry** until that backup is tidied away. The guide says so.
+- **Dismissing deletes at once.** What is left is the channel, the message's outside id and the day, so that a mailbox read again doesn't bring it back.
+- **Until a mailbox is read** (stage 3), the review list is filled by hand, with **Add a message**.
+- **One switch**, `enquiries`, for both lists.
+
+### 6.2 What building the stage settled (31 Dec 2026, P11.73 to P11.201)
+
+What building enquiries and the review list settled, where the sections above had left it open (`04_TRD.md` §9.20 and §9.21 have the detail).
+
+- **What they asked for** becomes the client's notes when an enquiry is converted; its own steps ("Moved to Contacted") stay with it.
+- **Files of a message** are named with the day it was sent and who sent it, then their own name, so that ten "scan.pdf" from ten people can be told apart in *Incoming*.
+- **When a folder won't take a file:** attaching to a client stops there and the message still waits; attaching to an enquiry goes on, and the file is kept encrypted with the enquiry instead.
+- **Remembering a sender** is ticked by itself only where the address or the number wouldn't find the client again.
+- **Blocked senders** are unblocked in Settings, which says how many of their messages were not kept.
+- **Nothing is erased or deleted while the app is read-only:** nobody could open a lost enquiry again, or act on a message, before its day.
+- **An enquiry opened again while it is being erased.** The folder goes before the records, so one that is being erased can't be opened again until that has ended, and one opened before its folder went keeps it.
+- **A folder of an enquiry's renamed or moved outside the app** is no longer known as its folder, so erasing leaves it where it is. The guide says so.
+- **A shorter period** is saved only after the app has said how many enquiries and messages it takes at once.
+- **Lists somebody comes back to** are read again if anything changed meanwhile, on every screen of the app.
+- **The first-load file** had no room left for the new screens: the backup lists' code, which the first screen doesn't need, left it (P11.153, P11.154).
+
 ## 7. Email in and out (stages 3, 4 and 8; blocks 11D, 11E and 11I)
 
 **Today.** The app only sends (`src/main/email/`): through the mail app (the default), SMTP, Microsoft 365 or Resend, with no attachments. It reads no mailbox.
@@ -269,6 +300,12 @@ No plan task for this stage is filed until a trial on a test number, on Windows 
 
 The result is written up and the stage is planned from it. If the first answer is no, the stage stops for the owner's decision, because the shipped-dependency audit takes no exceptions.
 
+**The trial's program (30 Dec 2026).** A small Windows program, "AETERNA WhatsApp trial", takes the owner through the five questions with a spare number and saves a report of counts, sizes and times: no name, number, message or file name. It is apart from the app: its own data folder, its own packages, and nothing of it in this repository. The hidden browser is the PC's own Edge or Chrome, driven through a pipe from a helper process, so no port is opened on the PC. Tried on Linux against a stand-in page, not WhatsApp, it linked, read messages and files, sent, came back after a restart without a new code, found what came in while it was closed, and unlinked. What that showed already:
+
+- whatsapp-web.js 1.34.8 runs on puppeteer-core 26.3.0 (put in place of its own 24.38.0 by an override) in a helper process of Electron 42.11.18, on Chrome 159, with one repair: the driver's version 26 has no `isConnected()`, and without it the library neither closes its browser nor unlinks. The helper gives the browser that function back.
+- Its three optional packages (`archiver`, `fs-extra`, `unzipper`) serve only its remote session store, which isn't used. Left out, the audit of what ships finds nothing; put in, it finds seven (`archiver`'s `minimatch` and the old `unzipper` among them). The block's first task keeps them out.
+- WhatsApp hides some senders' numbers behind an id of its own (`@lid`). The library can ask for the number, and the trial counts how often it gets one: matching a sender to a client depends on it.
+
 ## 9. Onboarding (stage 6, block 11G)
 
 **Today.** Onboarding gaps lists what a client's record is missing, by rules for each client type and service (`src/main/records/compliance/onboarding.ts`). The app also has AML checks, agent authorisations and an engagement-letter template. Nothing holds a client in Onboarding.
@@ -309,7 +346,7 @@ Nine stages, client folders and tags first (OD-156). Each stage is useful by its
 |---|---|---|---|---|
 | 11A | 0. Clear the way | The decisions recorded; the unzipper override with its *Full check*; what else the audits report; the plan tools count Phase 11; the waiting fix branch `fix/key-and-temp-store` merged; this plan's product documents and block 11B's rows | 6 filed (P11.1 to P11.6) | On approval |
 | 11B | 1. Client folders and tags | The client-folders location, a folder per client, the index and its scans, tags, the Files tab and Files screen, open and show in Finder or File Explorer, the sealed store, backups that include the folders | 90 to 110; *(25 Dec 2026, P11.6)* 91 filed, P11.7 to P11.72 | After stage 0 |
-| 11C | 2. Enquiries and the review list | The Enquiries list with its folders, conversion to a client, and the review list, filled by hand until stage 3 feeds it | 60 to 75 | After stage 1 |
+| 11C | 2. Enquiries and the review list | The Enquiries list with its folders, conversion to a client, and the review list, filled by hand until stage 3 feeds it | 60 to 75; *(30 Dec 2026, P11.72)* 131 filed, P11.73 to P11.203 | After stage 1 |
 | 11D | 3. Email in and out | Mailboxes by IMAP, the hourly check, matching and filing, sending with attachments | 110 to 130 | After stage 2 |
 | 11E | 4. Group reminders by email | Filtered groups, the preview, paced sending, bounces | 35 to 45 | After stage 3 |
 | 11F | 5. WhatsApp link | The trial, then linking, reading, filing and sending, and group reminders by WhatsApp | 90 to 115 | After the trial passes |
@@ -339,7 +376,7 @@ Three new domains take migration ranges above every one in use, in build order, 
 
 `Aeterna-CRM-MAC` is public. No file, commit or branch there names the practice, its workbook or the owner.
 
-1. A stage's commits are exported here with `git format-patch` once its switch-on task is merged.
+1. A stage's commits are exported here with `git format-patch` once its switch-on task is merged. *(30 Dec 2026)* Or before it, the switch still off, when the owner's checks on a Mac need an app that has the stage; its switch-on commits then follow by themselves. Stage 1 went that way.
 2. Before a patch is applied there, its author and committer lines, its message and its changed lines are searched for the protected words, derived at run time and never saved (`HANDOVER.md`, *Rules in force*). Any hit stops the patch.
 3. `git am` applies the patches on a branch of that repository. A patch that does not apply is repaired there, in a commit of its own.
 4. That repository's own rules then apply: its secret scan over every tracked file and its privacy counts before every push, its gates, and its *Full check* at the merge.

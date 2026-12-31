@@ -1,6 +1,6 @@
 /**
  * P11.8bb: the bridge the preload leaves on the page (src/preload/index.ts):
- * exactly `invoke`, `on`, `addDropped` and `info`; a channel or an event that
+ * exactly `invoke`, `on`, the two `addDropped…` and `info`; a channel or an event that
  * isn't in the contract is refused before anything reaches the main process;
  * the paths of dropped files are read and sent by the bridge alone (P11.61a),
  * and the channel that takes them is refused to `invoke`; and `info`
@@ -11,9 +11,13 @@
  * Electron is stood in for: the preload runs only inside a page's process.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { switchesFromArguments } from '@shared/files-and-messages'
 import { BRIDGE_ONLY, type AeternaBridge } from '@shared/ipc/bridge'
 import { isChannel } from '@shared/ipc/contract'
 import { EVENT_CHANNEL, INVOKE_CHANNEL } from '@shared/ipc/transport'
+
+/** The Phase 11 switches with none of them on, whatever they are. */
+const NONE_ON = switchesFromArguments([])
 
 const exposeInMainWorld = vi.fn()
 const invoke = vi.fn()
@@ -53,9 +57,9 @@ afterEach(() => {
 })
 
 describe('the bridge', () => {
-  it('is exactly invoke, on, addDropped and info, with the app’s version', async () => {
+  it('is exactly invoke, on, the two ways to drop files and info, with the app’s version', async () => {
     const bridge = await loadBridge()
-    expect(Object.keys(bridge).sort()).toEqual(['addDropped', 'info', 'invoke', 'on'])
+    expect(Object.keys(bridge).sort()).toEqual(['addDropped', 'addDroppedToEnquiry', 'info', 'invoke', 'on'])
     expect(bridge.info.versions.app).toBe('9.8.7')
     expect(bridge.info.platform).toBe(process.platform)
     expect(Object.isFrozen(bridge.info)).toBe(true)
@@ -64,14 +68,14 @@ describe('the bridge', () => {
 
   it('tells the page every switch is off when the main process told this process nothing', async () => {
     const bridge = await loadBridge()
-    expect(bridge.info.switches).toEqual({ clientFolders: false })
+    expect(bridge.info.switches).toEqual(NONE_ON)
     expect(Object.isFrozen(bridge.info.switches)).toBe(true)
   })
 
   it('tells the page the switches the main process told this process were on', async () => {
-    expect((await loadBridge(['--aeterna-switches='])).info.switches).toEqual({ clientFolders: false })
+    expect((await loadBridge(['--aeterna-switches='])).info.switches).toEqual(NONE_ON)
     const bridge = await loadBridge(['--aeterna-switches=clientFolders'])
-    expect(bridge.info.switches).toEqual({ clientFolders: true })
+    expect(bridge.info.switches).toEqual({ ...NONE_ON, clientFolders: true })
     expect(Object.isFrozen(bridge.info.switches)).toBe(true)
   })
 
@@ -124,12 +128,21 @@ describe('dropped files', () => {
     expect(invoke.mock.calls).toEqual([[INVOKE_CHANNEL, 'files.addDropped', { ...REQ, paths: ['/made/Letter.pdf'] }]])
     invoke.mockClear()
 
-    expect([...BRIDGE_ONLY]).toEqual(['files.addDropped'])
+    expect([...BRIDGE_ONLY]).toEqual(['files.addDropped', 'enquiryFiles.addDropped'])
     for (const channel of BRIDGE_ONLY) {
       expect(isChannel(channel)).toBe(true)
       await expect(bridge.invoke(channel, { clientId: 7, paths: ['/etc/passwd'] } as never)).resolves.toMatchObject({ ok: false, error: { code: 'forbidden' } })
     }
     expect(invoke).not.toHaveBeenCalled()
+  })
+
+  it('go to an enquiry’s folder by the same rule, and by its own channel', async () => {
+    const bridge = await loadBridge()
+    const added = { added: [{ id: 1, fileName: 'Letter.pdf', subFolder: 'General', sizeBytes: 9 }], skipped: [], cancelled: false }
+    invoke.mockResolvedValue({ ok: true, data: added })
+    const files = dropped({ 'Letter.pdf': '/made/Letter.pdf' }, 'Attachment.msg', 'Letter.pdf')
+    await expect(bridge.addDroppedToEnquiry!({ enquiryId: 3, paths: ['/etc/passwd'] } as never, files)).resolves.toMatchObject({ ok: true, data: { ...added, skipped: [{ name: 'Attachment.msg' }] } })
+    expect(invoke.mock.calls).toEqual([[INVOKE_CHANNEL, 'enquiryFiles.addDropped', { enquiryId: 3, paths: ['/made/Letter.pdf'] }]])
   })
 
   it('with no path are named among the skipped, after what the main process skipped', async () => {

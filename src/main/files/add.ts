@@ -28,6 +28,12 @@
  * carry on. The answer lists what was added, what was skipped and why, and
  * for each added file where the same content was already filed (08 §5.4).
  *
+ * A file the app holds encrypted, one that came with a message (block 11C),
+ * is added in the same way: instead of a path it is given as a name, a size
+ * and what writes it (FileToWrite), so it never lies plain anywhere but in the
+ * folder it is meant for. It came from the internet, so it is marked so.
+ * recordSealedCopy() makes one a sealed file instead, once the store has it.
+ *
  * addSealedFiles() adds files sealed from the start (08 §5.5): how an
  * identity document is added. Each is looked at in the same way, then
  * encrypted straight into the documents store (storeSealedFile()) and
@@ -43,24 +49,25 @@ import { constants } from 'node:fs'
 import { chmod, copyFile, lstat, open, realpath, unlink } from 'node:fs/promises'
 import { basename, join, resolve } from 'node:path'
 import type { AddFilesResult, AddedFile, AlreadyFiled, FileSkipped } from '@shared/contracts/files'
-import { DOCUMENT_CATEGORIES, MAX_DOCUMENT_BYTES } from '@shared/domain/comms'
+import { DOCUMENT_CATEGORIES, MAX_DOCUMENT_BYTES, type DocumentCategory } from '@shared/domain/comms'
 import type { ClientFileSource } from '@shared/domain/files'
 import type { Actor } from '@shared/domain/roles'
-import { recordChange } from '../access/audit'
+import { recordChange, type ChangeRecord } from '../access/audit'
 import { assertClientAccess } from '../access/policy'
 import { hashFile } from '../backup/crypto'
 import type { Db } from '../db/connection'
 import { nowIso } from '../db/sql'
 import { invalid, UserFacingError } from '../ipc/errors'
 import { oneOf } from '../ipc/input'
-import { isInside, safeFileName, storeSealedFile, type DocumentDeps, type StoredForSealing } from '../records/comms/documents'
+import { isInside, markFromInternet, safeFileName, storeSealedFile, type DocumentDeps, type StoredCopy, type StoredForSealing } from '../records/comms/documents'
 import { fileIdOf } from './file-id'
-import { ensureFolderRow } from './folders'
+import { ensureFolderRow, type PlacedFolder } from './folders'
 import { fileIndex, type FileFacts } from './index-store'
 import { MOST_ELSEWHERE_NAMED, sameContentOf } from './listing'
 import { codeOf, REACH_LIMIT_MS, within } from './location'
 import { foldName, subFolderOf } from './names'
-import { folderOnDisk, freeName, isKept, placeNew, subFolderName, subFolderOnDisk, takenIn, type PlaceDeps } from './place'
+import { enquiryFolderOnDisk, folderOnDisk, freeName, isKept, placeNew, subFolderName, subFolderOnDisk, takenIn, type FolderOnDisk, type PlaceDeps, type SubFolderOnDisk } from './place'
+import { tagBySource } from './tags'
 import { modifiedInstant } from './walk'
 
 /** Where a file goes when no sub-folder is asked for. */
@@ -83,7 +90,7 @@ export const SKIPPED = {
 } as const
 
 /** A copy that failed, with the system's own code where it gave one: never its words, which can hold a path. */
-const notCopied = (err: unknown): string => `The file couldn’t be copied in${codeOf(err) ? ` (${codeOf(err)})` : ''}.`
+const notCopied = (err: unknown): string => (err instanceof UserFacingError ? err.message : `The file couldn’t be copied in${codeOf(err) ? ` (${codeOf(err)})` : ''}.`)
 
 /** What adding needs of this PC. */
 export interface AddDeps extends PlaceDeps {
@@ -98,6 +105,17 @@ export interface AddDeps extends PlaceDeps {
 export interface AddTarget {
   clientId: number
   subFolder?: unknown
+}
+
+/** A file the app holds itself, to be written into a folder: what came with a message. */
+export interface FileToWrite {
+  /** The name it is to have; made safe here, and numbered if the folder has one like it. */
+  fileName: string
+  sizeBytes: number
+  /** Writes it whole to a path where nothing is yet, or refuses in words and leaves nothing there. */
+  writeTo(target: string): Promise<void>
+  /** Called inside the change that writes the file's record, with its number. */
+  recorded(id: number): void
 }
 
 /** A minute, and a second for each megabyte, for a copy or a read of that size (as the scan allows a read). */
@@ -151,6 +169,16 @@ function withAlreadyFiled(db: Db, actor: Actor, clientId: number, added: readonl
   return added.map(({ sha256, ...file }) => ({ ...file, already: alreadyFiled({ ...file, sha256 }) }))
 }
 
+/** Where files are copied to: a sub-folder of a folder on the disk, and what the audit log is to say of each. */
+interface CopyTarget {
+  place: FolderOnDisk<PlacedFolder>
+  sub: SubFolderOnDisk
+  /** The audit entry for one file, once it has its record. */
+  audit(file: { id: number; fileName: string; sizeBytes: number }): ChangeRecord
+  /** What else is written with a file's record: a client's file takes the tag for how it came. An enquiry's takes it when it is a client's (hand-over.ts). */
+  also?(id: number): void
+}
+
 /**
  * Copies the files at `sources` into the client's folder and records each.
  * `source` says where they came from: `app` for files a person chose.
@@ -158,13 +186,55 @@ function withAlreadyFiled(db: Db, actor: Actor, clientId: number, added: readonl
  * may not see, a sub-folder that can't be one, more than MOST_FILES_ADDED
  * files, and a folder that is not there to add to.
  */
-export async function addFiles(db: Db, actor: Actor, target: AddTarget, sources: readonly string[], source: ClientFileSource, deps: AddDeps, now: Date = new Date()): Promise<AddFilesResult> {
+export async function addFiles(db: Db, actor: Actor, target: AddTarget, sources: ReadonlyArray<string | FileToWrite>, source: ClientFileSource, deps: AddDeps, now: Date = new Date()): Promise<AddFilesResult> {
   assertClientAccess(db, actor, target.clientId)
   const wanted = target.subFolder === undefined || target.subFolder === null ? DEFAULT_SUB_FOLDER : subFolderName(target.subFolder)
   if (sources.length > MOST_FILES_ADDED) throw invalid(TOO_MANY_FILES)
-  const limitMs = deps.limitMs ?? REACH_LIMIT_MS
   const place = await folderOnDisk(db, target.clientId, deps)
   const sub = await subFolderOnDisk(place.dir, wanted, deps)
+  const audit: CopyTarget['audit'] = ({ id, fileName, sizeBytes }) => ({
+    action: 'files.add', entity: 'client_file', entityId: id, clientId: target.clientId, summary: `Added the file ${fileName} to ${sub.name}`, after: { fileName, subFolder: sub.name, sizeBytes, source }
+  })
+  const { added, skipped } = await copyIn(db, actor, { place, sub, audit, also: (id) => tagBySource(db, { id }, now) }, sources, source, deps, now)
+  return { added: withAlreadyFiled(db, actor, target.clientId, added), skipped, cancelled: false }
+}
+
+/**
+ * Copies the files at `sources` into an enquiry's folder (block 11C) and
+ * records each, under the same rules as a client's: the caller has settled
+ * that this person may, and that the enquiry is open. The folder is made when
+ * it isn't there. The audit log is told that a file was added, and not its
+ * name, which is the enquirer's (docs/04_TRD.md §9.20).
+ */
+export async function addEnquiryFiles(
+  db: Db,
+  actor: Actor,
+  target: { folderId: number; subFolder?: unknown },
+  sources: ReadonlyArray<string | FileToWrite>,
+  source: ClientFileSource,
+  deps: AddDeps,
+  now: Date
+): Promise<{ added: Array<Omit<Added, 'sha256'>>; skipped: FileSkipped[] }> {
+  const wanted = target.subFolder === undefined || target.subFolder === null ? DEFAULT_SUB_FOLDER : subFolderName(target.subFolder)
+  if (sources.length > MOST_FILES_ADDED) throw invalid(TOO_MANY_FILES)
+  const place = await enquiryFolderOnDisk(db, target.folderId, deps, now)
+  const sub = await subFolderOnDisk(place.dir, wanted, deps)
+  const audit: CopyTarget['audit'] = ({ id, sizeBytes }) => ({ action: 'files.add', entity: 'client_file', entityId: id, summary: 'Added a file to an enquiry’s folder', after: { sizeBytes, source } })
+  const { added, skipped } = await copyIn(db, actor, { place, sub, audit }, sources, source, deps, now)
+  return { added: added.map(({ sha256: _sha256, ...file }) => file), skipped }
+}
+
+/** Copies each file into the sub-folder and records it, or says why it was skipped. */
+async function copyIn(
+  db: Db,
+  actor: Actor,
+  { place, sub, audit, also }: CopyTarget,
+  sources: ReadonlyArray<string | FileToWrite>,
+  source: ClientFileSource,
+  deps: AddDeps,
+  now: Date
+): Promise<{ added: Added[]; skipped: FileSkipped[] }> {
+  const limitMs = deps.limitMs ?? REACH_LIMIT_MS
   const copy = deps.copyFile ?? ((from: string, to: string): Promise<void> => copyFile(from, to, constants.COPYFILE_EXCL))
   const hash = deps.hashFile ?? hashFile
   const dataRoot = await within(limitMs, () => realpath(deps.dataRoot)).catch(() => resolve(deps.dataRoot))
@@ -177,19 +247,20 @@ export async function addFiles(db: Db, actor: Actor, target: AddTarget, sources:
   const skipped: FileSkipped[] = []
 
   for (const given of sources) {
-    const name = safeFileName(basename(given)).normalize('NFC')
+    const held = typeof given === 'string' ? null : given
+    const name = safeFileName(typeof given === 'string' ? basename(given) : given.fileName).normalize('NFC')
     const skip = (reason: string): void => void skipped.push({ name, reason })
     if (!isKept(name)) {
       skip(SKIPPED.notKept)
       continue
     }
-    const looked = await lookAt(given, limitMs, dataRoot)
+    const looked = typeof given === 'string' ? await lookAt(given, limitMs, dataRoot) : { size: given.sizeBytes, mode: 0o600, real: null }
     if ('skip' in looked) {
       skip(looked.skip)
       continue
     }
     const { size, mode, real } = looked
-    if (isInside(place.dir, real)) {
+    if (real !== null && isInside(place.dir, real)) {
       skip(SKIPPED.alreadyHere)
       continue
     }
@@ -199,7 +270,8 @@ export async function addFiles(db: Db, actor: Actor, target: AddTarget, sources:
     let facts: FileFacts
     let sha256: string
     try {
-      await within(timeFor(size), () => copy(given, working))
+      await within(timeFor(size), () => (typeof given === 'string' ? copy(given, working) : given.writeTo(working)))
+      if (held) markFromInternet(working)
       // The copy is this account's to change, whatever the file it came from allowed; then it is made durable.
       await within(limitMs, () => chmod(working, (mode & 0o777) | 0o600))
       const handle = await within(limitMs, () => open(working, 'r+'))
@@ -226,8 +298,9 @@ export async function addFiles(db: Db, actor: Actor, target: AddTarget, sources:
       recording = true
       id = db.transaction(() => {
         const newId = index.insertAdded({ folderId: place.folder.id, relPath: `${sub.name}/${fileName}` }, facts, sha256, source, now)
-        const after = { fileName, subFolder: sub.name, sizeBytes: facts.size, source }
-        recordChange(db, actor, { action: 'files.add', entity: 'client_file', entityId: newId, clientId: target.clientId, summary: `Added the file ${fileName} to ${sub.name}`, after }, now)
+        recordChange(db, actor, audit({ id: newId, fileName, sizeBytes: facts.size }), now)
+        also?.(newId)
+        held?.recorded(newId)
         return newId
       })()
     }
@@ -246,8 +319,7 @@ export async function addFiles(db: Db, actor: Actor, target: AddTarget, sources:
     taken.add(foldName(fileName))
     added.push({ id, fileName, subFolder: sub.name, sizeBytes: facts.size, sha256 })
   }
-
-  return { added: withAlreadyFiled(db, actor, target.clientId, added), skipped, cancelled: false }
+  return { added, skipped }
 }
 
 /** What adding a file sealed needs of this PC: the documents store's own folder and the app's data folder. No place has to be ready. */
@@ -302,7 +374,7 @@ export async function addSealedFiles(db: Db, actor: Actor, target: AddSealedTarg
     } catch (err) {
       // If it was not waited for any longer, whatever it stores is taken out again when it ends.
       void storing.then((late) => late.discard()).catch(() => undefined)
-      skip(err instanceof UserFacingError ? err.message : notCopied(err))
+      skip(notCopied(err))
       continue
     }
 
@@ -327,4 +399,22 @@ export async function addSealedFiles(db: Db, actor: Actor, target: AddSealedTarg
   }
 
   return { added: withAlreadyFiled(db, actor, target.clientId, added), skipped, cancelled: false }
+}
+
+/**
+ * Records a file the app held encrypted, now copied into the documents store
+ * (storeEncryptedCopy()), as a sealed file of the client's under the category
+ * named: its document and its own record, each with its audit entry. Run
+ * inside the change that says where the file went. Gives the record's id.
+ */
+export function recordSealedCopy(db: Db, actor: Actor, target: { clientId: number; category: DocumentCategory }, stored: StoredCopy, source: ClientFileSource, now: Date): number {
+  assertClientAccess(db, actor, target.clientId)
+  const folder = ensureFolderRow(db, target.clientId, actor, now)
+  const documentId = stored.record(target.clientId, target.category, now)
+  const sealed = { documentId, fileName: stored.fileName, size: stored.sizeBytes, sha256: stored.sha256, note: null, addedBy: actor.id, addedAt: nowIso(now) }
+  const id = fileIndex(db, actor.id).insertSealed(folder.id, sealed, source, now)
+  const after = { fileName: stored.fileName, sealedAs: target.category, sizeBytes: stored.sizeBytes, source }
+  recordChange(db, actor, { action: 'files.add', entity: 'client_file', entityId: id, clientId: target.clientId, summary: `Added the file ${stored.fileName} to the encrypted store`, after }, now)
+  tagBySource(db, { id }, now)
+  return id
 }
