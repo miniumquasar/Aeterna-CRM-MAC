@@ -252,6 +252,8 @@ export interface EmailSettings {
   smtp: { host: string; port: number; security: SmtpSecurity; username: string; from: string; hasPassword: boolean }
   microsoft365: { tenant: string; clientId: string; account: string | null; connected: boolean }
   resend: { from: string; hasKey: boolean }
+  /** The most an email's files may come to together, in MB; not there while the app sends none. */
+  filesMb?: number
   /** Partners and managers change the settings. */
   canChange: boolean
 }
@@ -264,6 +266,7 @@ export interface EmailSettingsInput {
   smtp?: { host?: string; port?: number; security?: SmtpSecurity; username?: string; from?: string; password?: string }
   microsoft365?: { tenant?: string; clientId?: string }
   resend?: { from?: string; apiKey?: string }
+  filesMb?: number
 }
 
 export interface EmailStatus {
@@ -276,6 +279,20 @@ export interface EmailStatus {
   /** What stops the chosen way from sending, or null. */
   problem: string | null
   canChange: boolean
+  /** Whether files can go with an email, and how; not there while the app sends none. */
+  files?: EmailFilesStatus
+}
+
+/**
+ * How a client's files go with an email:
+ *   attached  the app sends them with it (SMTP)
+ *   dragged   the mail app opens the email, and the files are shown for a person to drag in
+ *   refused   the way of sending that is chosen takes none
+ */
+export interface EmailFilesStatus {
+  how: 'attached' | 'dragged' | 'refused'
+  /** What they may come to together. */
+  mostBytes: number
 }
 
 // ── Records ─────────────────────────────────────────────────────────────────
@@ -318,6 +335,17 @@ export interface Communication {
   createdAt: string
   updatedAt: string
   can: { change: boolean; delete: boolean }
+  /** What came or went with it, for an email or a message; not there when nothing did. */
+  files?: CommunicationFile[]
+}
+
+/** A file that came or went with a message, or the email itself as it was. */
+export interface CommunicationFile {
+  /** The client's file it is; null when the client has no such file any more, or it was never kept. */
+  fileId: number | null
+  name: string
+  sizeBytes: number
+  part: 'file' | 'email'
 }
 
 export interface ConversationRow {
@@ -413,6 +441,10 @@ export interface SendEmailInput {
   body: string
   templateKey?: string | null
   followUpOn?: CivilDate | null
+  /** The client's files to send with it, by their records. */
+  files?: number[]
+  /** The email of the client's that it answers. */
+  answers?: number | null
 }
 
 export interface EmailSendResult {
@@ -423,6 +455,10 @@ export interface EmailSendResult {
   error: string | null
   /** The message was too long for a mailto: link, so it is on the clipboard to paste in. */
   onClipboard: boolean
+  /** The files were shown in a window, to be dragged into the email the mail app has open. */
+  filesShown?: true
+  /** Why no copy of the email is in the client's folder, in words, when there should be one. */
+  copyNotKept?: string
 }
 
 export interface EmailTestResult {
