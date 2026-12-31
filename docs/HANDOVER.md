@@ -25,7 +25,7 @@ Stage 1 of the combined plan (block 11B; `08_Client_Files_Messages_Onboarding.md
 - **How it got here.** Built in `miniumquasar/Aeterna-CRM` and carried by patch (OD-157): 176 commits with code, one for one, and the documents in one commit. The plan's rows are the Windows plan's, each ticked with the commit it became here.
 - **This repository's own part** is P11.70ma to P11.70mn: the Mac's words for a drive that fails while client folders are backed up, two long files split, and, on the Files tab, the Mac's icons, dragging a copy of a file out (`files.startDrag`) and filing a scan into the client's folder (`files.fromScanInbox`; `src/main/files/mac.ts`).
 - **What is left of the stage** is its switch (P11.71 to P11.71b in the Windows plan), which waits for the owner's checks (`RELEASING.md` §3c) on a Windows PC and on his Mac. The Mac's half needs a Mac installer built from a branch that turns the switch on, on his Mac, with his yes (OD-132 (4)).
-- **What comes next** is carried the same way, a stage at a time: group reminders, onboarding, letters, Microsoft 365 mailboxes.
+- **What comes next** is carried the same way, a stage at a time: onboarding, letters, Microsoft 365 mailboxes.
 
 ## Enquiries and the review list (from 31 December 2026)
 
@@ -41,6 +41,13 @@ Stage 3 of the combined plan (block 11D; `08_Client_Files_Messages_Onboarding.md
 
 - **How it got here.** As the stages before it: 48 commits with code by patch, one for one, two of them put right by hand, and the documents in one commit. It adds two packages, `imapflow` and `postal-mime`, so run `npm install` after the first pull.
 - **What is left of the stage** is its switch (P11.257 in the Windows plan), which waits for the owner's checks with a real mailbox (`RELEASING.md` §3e) and for the stages before it.
+
+## Group reminders by email (from 31 December 2026)
+
+Stage 4 of the combined plan (block 11E; `08_Client_Files_Messages_Onboarding.md` §7.5) is in `main` with its switch off (`11566ae`, pass 376). An installed copy shows none of it; a copy run from source does with `AETERNA_CLIENT_FOLDERS=1 AETERNA_ENQUIRIES=1 AETERNA_MAILBOXES=1 AETERNA_GROUP_REMINDERS=1`.
+
+- **How it got here.** As the stages before it: 34 commits with code by patch, one for one, one of them put in by hand, and the documents in one commit.
+- **What is left of the stage** is its switch (P11.296 in the Windows plan), which waits for the owner's checks (`RELEASING.md` §3f) and for the stages before it.
 
 ## The Licence Desk (from 29 December 2026)
 
