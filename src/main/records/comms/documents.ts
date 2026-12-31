@@ -60,7 +60,7 @@ import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 
 import type { AddDocumentsResult, ClientDocument, ClientDocuments, DocumentCategory, OpenDocumentResult } from '@shared/contracts/comms'
 import { DOCUMENT_CATEGORIES, DOCUMENT_CATEGORY_LABELS, MAX_DOCUMENT_BYTES } from '@shared/domain/comms'
 import { roleAtLeast, type Actor } from '@shared/domain/roles'
-import { assertClientAccess, requirePartnerToDelete } from '../../access/policy'
+import { assertClientAccess, personIdOf, requirePartnerToDelete, type Doer } from '../../access/policy'
 import { BackupCryptoError, decryptFile, hashFile, sealBuffer } from '../../backup/crypto'
 import type { Db } from '../../db/connection'
 import { UserFacingError, conflict, invalid, notFound } from '../../ipc/errors'
@@ -231,7 +231,7 @@ export function listDocuments(db: Db, actor: Actor, clientId: number, deps: Docu
 const categoryOf = (value: unknown, field = 'category'): DocumentCategory => optionalOneOf(value, DOCUMENT_CATEGORIES, field, 'The category') ?? 'general'
 
 /** Why a file is not stored, in words: the same for a file a person chose and for one being sealed. */
-const NOT_STORED = {
+export const NOT_STORED = {
   notFound: 'The file can’t be found.',
   notAFile: 'Only files can be stored, not folders or shortcuts.',
   tooLarge: 'The file is larger than 200 MB.',
@@ -262,8 +262,8 @@ type Destination = ReturnType<typeof destinationFor>
 export const GENERATED_ACTION = 'documents.generate'
 
 /** Writes a stored file's record and its audit entry, and gives the record's id. Run inside a transaction. */
-function recordStored(db: Db, actor: Actor, client: ClientColumns, dest: Destination, values: { category: DocumentCategory; sizeBytes: number; note: string | null; generated?: boolean }, now: Date): number {
-  const id = insertRow(db, 'documents', { client_id: client.client_id, file_name: dest.fileName, rel_path: dest.relPath, category: values.category, size_bytes: values.sizeBytes, note: values.note, added_by: actor.id }, actor, now)
+function recordStored(db: Db, actor: Doer, client: ClientColumns, dest: Destination, values: { category: DocumentCategory; sizeBytes: number; note: string | null; generated?: boolean }, now: Date): number {
+  const id = insertRow(db, 'documents', { client_id: client.client_id, file_name: dest.fileName, rel_path: dest.relPath, category: values.category, size_bytes: values.sizeBytes, note: values.note, added_by: personIdOf(actor) }, actor, now)
   const action = values.generated ? GENERATED_ACTION : 'documents.add'
   auditChange(db, actor, { action, entity: 'document', entityId: id, clientId: client.client_id, summary: `Stored the document “${dest.fileName}” for ${client.client_name}`, after: rowOf(db, id) as unknown as Row }, now)
   return id
@@ -440,7 +440,7 @@ export interface StoredCopy {
  * client is named by its code, since an enquiry's files are copied before the
  * enquiry is a client.
  */
-export async function storeEncryptedCopy(db: Db, actor: Actor, file: { clientCode: string; from: string; fileName: string; sizeBytes: number; sha256: string }, documentsRoot: string): Promise<StoredCopy> {
+export async function storeEncryptedCopy(db: Db, actor: Doer, file: { clientCode: string; from: string; fileName: string; sizeBytes: number; sha256: string }, documentsRoot: string): Promise<StoredCopy> {
   const keys = atRestKeys(db)
   if (!keys) throw new UserFacingError('unavailable', KEY_UNREADABLE)
   if (!existsSync(file.from)) throw notFound(missingWords(file.fileName))
@@ -558,6 +558,22 @@ export async function openDocument(db: Db, actor: Actor, req: unknown, deps: Doc
   const problem = await deps.platform.openPath(readable)
   if (problem) throw new UserFacingError('unavailable', `“${row.file_name}” couldn’t be opened: ${problem}`)
   return { shownInFolder: false }
+}
+
+/** A stored document's content, whole, for the app to send on: it is held to what the store has of it, and never lies plain on the disk. */
+export async function readDocument(db: Db, actor: Actor, id: number, deps: Pick<DocumentDeps, 'documentsRoot'>): Promise<Buffer> {
+  const { row, path } = documentFor(db, actor, id, deps)
+  if (!existsSync(path)) throw notFound(missingWords(row.file_name))
+  if (!(await isEncryptedAtRest(path))) return readFile(path)
+  const keys = atRestKeys(db)
+  if (!keys) throw new UserFacingError('unavailable', KEY_UNREADABLE)
+  const parts: Buffer[] = []
+  try {
+    await decryptFile(keys, 'stored', path, (plain) => void parts.push(Buffer.from(plain)))
+  } catch (err) {
+    throw err instanceof BackupCryptoError ? conflict(`“${row.file_name}” couldn’t be read: the stored file has been changed or damaged outside the app.`) : err
+  }
+  return Buffer.concat(parts)
 }
 
 export async function showDocumentInFolder(db: Db, actor: Actor, req: unknown, deps: DocumentDeps): Promise<void> {

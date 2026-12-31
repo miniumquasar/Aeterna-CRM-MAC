@@ -45,8 +45,8 @@
 | 7 | Deadline corrections (after P2.53, or earlier for OD-29's and OD-55's set): the workbook's periods, the year in progress and the next year's deadlines, roll-forward after filing, stopping deadlines, deadlines by hand, editable accounting periods, health checks (`07_Onboarding_Corrections.md` §21–§24, §36) | 139 of 139 done |
 | 8 | The HMRC integration (after P2.53 and OD-30): sandbox foundation, agent authorisation, VAT (MTD), sync with a shadow run and a pilot group, Income Tax read-only, production readiness, documents (`07_Onboarding_Corrections.md` §25–§35) | 331 of 339 done |
 | 9 | The four ways to keep the practice's data and the closed database (07 Parts D to F): blocks 9A, 9B and 9D now (OD-113), 9G, the Mac app, now (OD-132), 9I, the Mac enhancements, now (OD-142), the later blocks when the owner says yes | 298 of 300 done |
-| 11 | Client files, messages and onboarding (the owner's approval of 25 Dec 2026, OD-146, recorded in the Windows repository), built there and carried here by patch, stage by stage (OD-157). Here so far: block 11A's tasks that clear the way for a *Full check*: the unzipper override, what it changed in the packed app, what else the audits reported, and the plan tools; block 11B, client folders and tags (stage 1), behind its switch, off, with this repository's own rows for what it needs on a Mac *(30 Dec 2026)*; and block 11C, enquiries and the review list (stage 2), behind its own, off *(31 Dec 2026)* | 337 of 337 done |
-| **All** | | **2158 of 2171 done** |
+| 11 | Client files, messages and onboarding (the owner's approval of 25 Dec 2026, OD-146, recorded in the Windows repository), built there and carried here by patch, stage by stage (OD-157). Here so far: block 11A's tasks that clear the way for a *Full check*: the unzipper override, what it changed in the packed app, what else the audits reported, and the plan tools; block 11B, client folders and tags (stage 1), behind its switch, off, with this repository's own rows for what it needs on a Mac *(30 Dec 2026)*; block 11C, enquiries and the review list (stage 2), behind its own, off *(31 Dec 2026)*; and block 11D, email in and out (stage 3), the same *(31 Dec 2026)* | 389 of 389 done |
+| **All** | | **2210 of 2223 done** |
 | Build order | The owner's actions A1–A20 and the stage steps S2.1–S7.3 (*Build order*) | 16 of 44 done |
 
 ---
@@ -258,7 +258,7 @@ This is the order to take every task in, with the owner's actions and the checks
 | **2. Corrections before P2.53** | Four import-report corrections, a fix to two tests tied to one date (P1.2a) and the merge of the stacked branches with a full check (P3.94c); pass 34's fixes (P3.94d to P3.94l, P1.2b, P1.2c), pass 40's (P3.94m to P3.94s), pass 43's (P3.94t to P3.94v) and pass 46's (P3.94w to P3.94y); HMRC and AML as two screens (P3.175 to P3.180, OD-63); P7.6, then OD-55's first fixes; the rest of OD-29's deadline set; OD-55's period fixes; then a release, the re-import and the health checks | 83 (83 done) | P8.107 (the first group, `P3.94a, P1.2a, P3.94b–P3.94k, P3.94t–P3.94y, P3.175a, P3.175, P3.176–P3.180a`, needs nothing) | S2.4 |
 | **H. The shortest path to HMRC** | OD-65, under OD-64: the tasks HMRC's tasks name; HMRC's foundation, agent authorisation, VAT and the sync; the Companies House watch with OD-66's schedule; then Income Tax read-only and the rest of Phase 8 that needs neither HMRC nor the owner | 424 (424 done) | After P3.180a | Its last branch's merge |
 | **9. Phase 9, blocks 9A, 9B, 9D, 9G and 9I** | 07 Parts D to F under OD-113: the sync-folder guard, the audit fix after a restore on another PC, the first run in the owner's order, the PC's own mode file and identity (unused), then the database closing after the last sign-out; then 9D, the network folder (way 2), behind `networkFolders`; then 9G, the Mac app for Apple silicon, signed ad hoc until A13 (OD-132). *(9 Dec 2026)* Was: "blocks 9A, 9B and 9D", without 9G; then 9I, the Mac enhancements (OD-142). *(11 Dec 2026)* Was: "blocks 9A, 9B, 9D and 9G", without 9I | 324 (322 done) | Now (the owner's yes of 16 Nov 2026, A10; 9D's of 24 Nov 2026; 9G's of 9 Dec 2026, OD-132; 9I's of 11 Dec 2026, OD-142) | P9.10's and P9.32's Installer passes (A11); P9.69's Mac Installer pass on the owner's M4 Max (A15); P9.59's with two PCs and the Mac on A14's NAS (A14, A15) |
-| **11. Phase 11, carried by patch** | The Windows repository's Phase 11 (OD-146), carried here by patch (OD-157). First block 11A's tasks that clear the way: the unzipper override (OD-134), what it changed in the packed app, the audits and the plan tools, on `chore/phase-11-clear-the-way`, stacked on the Close's branch so that the Close's *Full check* can pass. Then block 11B, client folders and tags, on `feat/client-folders` *(30 Dec 2026)*, and block 11C, enquiries and the review list, on `feat/enquiries` *(31 Dec 2026)* | 337 (337 done) | 28 Dec 2026 (OD-157) | The *Full check* of the Close with these tasks |
+| **11. Phase 11, carried by patch** | The Windows repository's Phase 11 (OD-146), carried here by patch (OD-157). First block 11A's tasks that clear the way: the unzipper override (OD-134), what it changed in the packed app, the audits and the plan tools, on `chore/phase-11-clear-the-way`, stacked on the Close's branch so that the Close's *Full check* can pass. Then block 11B, client folders and tags, on `feat/client-folders` *(30 Dec 2026)*, block 11C, enquiries and the review list, on `feat/enquiries` *(31 Dec 2026)*, and block 11D, email in and out, on `feat/email` *(31 Dec 2026)* | 389 (389 done) | 28 Dec 2026 (OD-157) | The *Full check* of the Close with these tasks |
 | **3. Foundation** | Phases 1 and 2, then their own release | 171 (171 done) | After S2.1 (now, while OD-29 is open: rule 6) | S3.1 |
 | **4. What the practice sees** | 4B Part A's history and the rest of the workbook corrections, then the second re-import; 4C Phase 3's groundwork and the splits of every screen a later stage changes; 4D OD-46: the year in progress, roll-forward, stops, deadlines by hand, accounting periods; 4E the rest of Part A, then Part B, then the third re-import | 285 (285 done) | P2.53, merged after S3.1 | S4.7 |
 | **5. HMRC in the sandbox** | The foundation, agent authorisation, VAT, sync and verification, the data readiness counts, Income Tax read-only, the second factor under OD-33 (b), the weekly regression, the HMRC guide, then the production application and its paperwork; under OD-65 the code is on the HMRC path, and only what waits for HMRC or the owner is left here | 6 (2 done) | Stage 4 done; OD-30 to OD-45 recorded; P8.101–P8.104 written | S5.4 |
@@ -275,7 +275,7 @@ Only the code spans are the order; the words around them say what each group is.
 - **Stage 2.** Done, by group: the import-report corrections (P3.94a, P1.2a, P3.94b, P3.94c); pass 34's fixes (P3.94d to P3.94l, P1.2b, P1.2c); pass 43's and pass 46's (P3.94t to P3.94y); HMRC and AML as two screens (P3.175a, P3.175 to P3.180a). The import-report corrections: first P1.2a, which fixes two tests that pass only on 27 Oct 2026, so that the full test run ("How to use this plan" rule 5) passes for P3.94b and every task after it; then P3.94b on P3.94a's branch, so that the two ship together; then P3.94c, which merges the stacked branches and runs the first full check since pass 18. Then the fixes, each group under the pass that found it: pass 34's, the plan's rules after the merge (P3.94d) and the smoke script and the screens pass 33 looked at, on one branch (P3.94e to P3.94k, OD-58); then pass 43's six, which the owner asked for next, on a branch of their own (P3.94t to P3.94v, OD-62), with pass 46's after them on that branch (P3.94w to P3.94y); then HMRC and AML as two screens, which the owner also asked for next, on a branch of their own (P3.175 to P3.180a, OD-63): `P3.94a, P1.2a, P3.94b–P3.94k, P3.94t–P3.94y, P3.175a, P3.175, P3.176–P3.180a`. Then the shortest path to HMRC (OD-65, the next bullet), and after it the rest of this stage (*Stage 2, continued*): the rest of pass 34's fixes, the import's read (P3.94l) and two tests that depend on their order (P1.2b, P1.2c); then pass 40's, on a branch started once HMRC and AML's has merged (P3.94m's *Branch*): the plan's lists (P3.94m), four screen fixes (P3.94n to P3.94q, OD-58), the smoke run's description and the documents (P3.94r, P3.94s).
 - **The shortest path to HMRC (OD-65), taken now.** OD-64 lifts the freeze for the HMRC integration and the Companies House watch, so these come straight after HMRC and AML's split: the tasks HMRC's tasks name (the foundation's schema, row types, value rules and permissions, the IPC errors and proxy, the records services in SQL, the deadline planner HMRC's dates feed, Part A's history flag and the data folder's lease), each as early as it is needed, with HMRC's foundation, agent authorisation, VAT and the sync (8A to 8D); then the Companies House watch, with OD-66's schedule (6B, P6.17a); then Income Tax read-only, the second factor and the HMRC guide (8E to 8G). Stage 0's HMRC documents (P8.101 to P8.104, P8.107) come before the code that names them. What waits for HMRC or the owner stays in Stages 5 to 7 (P8.91 to P8.94, P8.96 to P8.100, P8.1b, and P8.65c, which records from the sandbox the fixtures P8.65 builds from HMRC's published examples). The follow-ups batch 7's build agents reported (P1.40c and P1.40d, P8.1e to P8.1g, P8.16d, P8.17b, P8.18f, P8.29b to P8.29e) are the first of the path still to do: the two date-check fixes first, as data-integrity fixes, then the HMRC ones in their places. Batch 8's (P8.1h and P8.1i, which re-cut P8.1f; P8.41a, P8.42b, P8.46b and P8.47a) sit in their places too, and so do batch 9's (P8.47c, P8.56c, P8.56d, P8.58a, P8.58b and P8.59b), on one branch before the sync's notifications, previews and shadow mode. Batch 10's (P8.61b to P8.61d, P8.62d, P8.62e, P8.64c and P8.66b, on one branch before the verification suites; P6.16a and P6.16b before the Companies House schedule) sit in their places too; P8.65 was re-cut to HMRC's published examples, with P8.65c off the path. Batch 11's (P8.61e; P8.62f to P8.62h; P8.65e to P8.65k; P8.80a and P8.81a) sit in their places too, on `fix/hmrc-batch11-followups`. Batch 12's and 13's (P8.65m to P8.65s, after P8.65k; P8.95i and P8.95j, after P8.95d) sit in their places too, on `fix/hmrc-batch12-followups`. Pass 142's deviations (the clean-slate review since pass 46) sit in their places too: P7.18e, P1.28a to P1.28e, P1.51b and P1.16g (whose entry sits in 1C) on `fix/review-142-foundation`; P8.11b, P8.16e, P8.18g, P8.28c, P8.29g, P8.29h, P8.38a, P8.42c and P8.45d on `fix/review-142-hmrc`; P8.55a, P8.58c, P8.59c to P8.59h, P8.60c, P8.60d, P8.61f, P8.63f to P8.63m, P8.64d, P8.65t to P8.65w and P8.80b on `fix/review-142-hmrc-sync` (P8.80b comes after the Income Tax planner it needs, so that branch is met again there); P6.17c and P6.17d on `fix/review-142-screens`; and the documents, P8.105a to P8.105i, last, on `fix/review-142-docs`. The tasks the owner's ruling on OD-68 to OD-80 needs (10 Nov 2026) sit in their places too, each decision on its own branch: P8.45e to P8.45i on `feat/od-68-vat-drafts`; P8.59i to P8.59k on `fix/od-72-identity-column`; P8.62i to P8.62p, which let a VAT client be confirmed and fed in production, on `fix/od-78-vat-identity`; P8.63n to P8.63q on `fix/od-71-rejected-held`; P8.65x and P8.65y on `fix/od-80-withdrawn-accept`; P8.83b to P8.83d on `feat/od-74-itsa-identity`; P8.83e to P8.83i on `feat/od-73-biss`; P8.95k and P8.95l on `fix/od-75-wrong-code-label`; and P8.105j on `docs/od-76-migration-pairs`. Pass 142 also found Stage 0's P8.102 to P8.104 still open behind the code they describe, so the next batch takes them first, as its prelude. One branch is open at a time: when the next task's branch differs, the open one merges with its *Full check* (OD-64), and a branch name met again starts again from the integration branch, as rule 7 allows: `P7.21–P7.23, P7.25, P7.25a, P7.7–P7.7b, P7.18, P7.18a, P7.18e, P1.25, P1.26, P1.28, P1.28a, P1.28b, P1.28c, P1.28d, P1.28e, P1.33–P1.39, P1.40a, P1.40, P1.40b, P1.40c, P1.40d, P1.40e, P1.42–P1.47a, P1.51–P1.55, P1.16g, P1.16h, P1.16ha, P2.6–P2.8b, P2.13–P2.19, P5.2, P5.2a, P7.25c, P7.25d, P7.28, P7.28a, P7.20, P7.29, P7.29c, P6.1, P6.2, P6.2a, P6.2e, P8.20, P8.1, P8.1a, P8.1aa, P8.1c, P8.1ca, P8.1d, P8.2–P8.14b, P8.1e, P8.1h, P8.1i, P8.1f, P8.1g, P8.15–P8.19, P8.21–P8.41a, P8.46–P8.47, P8.47b, P8.47a, P8.47c, P8.48, P8.42–P8.45i, P8.51–P8.59g, P8.59ha, P8.59hc, P8.59h, P8.59hb, P8.59i, P8.59j, P8.59k, P8.60a, P8.60, P8.60b, P8.60c, P8.60ca, P8.60d, P8.61–P8.62p, P8.64, P8.63–P8.63q, P8.64a, P8.64b, P8.64c, P8.64d, P8.66, P8.66a, P8.66b, P8.65–P8.65b, P6.11–P6.12a, P6.14–P6.16b, P6.13, P6.17, P6.17a, P6.17b, P6.17c, P6.17d, P8.71–P8.83i, P8.95–P8.95l, P8.105, P8.105a, P8.105b, P8.105c, P8.105d, P8.105e, P8.105f, P8.105g, P8.105h, P8.105i, P8.105j`.
 - **Stage 9. Phase 9's blocks 9A, 9B, 9D, 9G and 9I (OD-113, OD-132, OD-142), taken now.** The owner's yes of 16 Nov 2026 (A10) lifts the freeze for 9A and 9B, his yes of 24 Nov 2026 for 9D, his yes of 9 Dec 2026 for 9G, and his yes of 11 Dec 2026 for 9I, so they come straight after the HMRC path. First the records, then 9A's guard, audit fix and first-run question, the PC's mode file and identity, and 9A's switch: `P9.1, P9.20, P9.40, P9.40a, P9.40b, P9.40c, P9.40d, P9.2, P9.3, P9.4, P9.6, P9.8–P9.8b, P9.9, P9.9a, P6.9a–P6.9h, P9.41, P9.42, P9.10, P9.10b, P9.9b, P9.9c`. Then 9B, P2.50a (done) before the controller that relies on it: `P9.21–P9.28, P2.50a, P9.29–P9.32`. The Installer passes of P9.10 and P9.32 are A11. Then 9D, on the owner's yes of 24 Nov 2026 (OD-113), once P9.40d (with the records above) names it in `CLAUDE.md`: the safe lease, the key on each PC and the licence's shared copies; start-up's choices, the in-use window (P6.3 to P6.3b, done) with its *Checking…* state, and the strict lease at start-up; losing the folder (the lease gate, wake and job checks, an I/O error); the audit log in stretches and older data refused; letting the folder go at the last sign-out, and the second lock; the network-folder channels, question 2, the first run's network folder and the Settings block; the NAS guide, the way-2 privacy notice and the records: `P9.43, P9.44, P9.45, P9.45a, P9.46, P9.47, P9.47a, P9.48, P6.3, P6.3a, P6.3b, P6.3c, P6.3d, P9.49, P9.49a, P9.49b, P9.50, P9.50a, P9.51, P9.51a, P9.54, P9.54a, P9.54b, P9.52, P9.52a, P9.52b, P9.52c, P9.53, P9.55, P9.55a, P9.55b, P9.55c, P9.55d, P9.55e, P9.56, P6.4, P6.4a, P6.5, P6.5a, P6.6, P6.6a, P9.57, P9.57a, P6.7, P6.7a, P6.8, P9.58, P6.33`. Then 9G, on the owner's yes of 9 Dec 2026 (OD-132): the records; the Apple-silicon disk image, its builds and checks on a Mac and here; the Mac's run-time fixes; the words and keys a Mac user expects; the window for the Pro Display XDR and the Mac's scalings, and full screen; Display P3 for the status tones; then the Mac Installer pass on the owner's M4 Max: `P9.60, P9.61, P9.61a, P9.62, P9.62a, P9.62b, P9.62c, P9.62d, P9.63, P9.63a, P9.63b, P9.63c, P9.63d, P9.63e, P9.64, P9.64a, P9.64b, P9.65, P9.65a, P9.65b, P9.65c, P9.66, P9.66a, P9.66b, P9.67, P9.67a, P9.67b, P9.67c, P9.67d, P9.67e, P9.67f, P9.67g, P9.68, P9.68a, P9.68b, P9.68c, P9.68d, P9.68e, P9.68f, P9.68g, P9.68h, P9.68i, P9.68j, P9.68k, P9.68l, P9.68m, P9.68n, P9.68o, P9.68p, P9.68q, P9.68r, P9.68s, P9.69`. Then 9I, on the owner's yes of 11 Dec 2026 (OD-142), its five code lanes side by side after the records, listed here lane by lane: the records, `P9.70`; lane A, the shell (the right-click menu, the window, the menus, the Dock, start-up, links and the Backups screen), `P9.71–P9.71h`, `P9.71j–P9.72u`; lane B, documents and the new channels, with the Microsoft sign-in's return to the front, `P9.73–P9.73c`, `P9.71i`, `P9.73d–P9.73ab`; lane C, the look, `P9.74–P9.74zd`; lane D, performance and power, `P9.75–P9.75l`; lane E, notices and security, `P9.76–P9.76r`; then the guides and the Close's preparation in this repository (P9.77b, the size splits P9.77c to P9.77nb (*(13 Dec 2026, pass 366, review F1)* was "P9.77c to P9.77n") and the plan runner's main line, P9.77o, OD-144; *(13 Dec 2026, pass 366)* was "then the guides"; P9.77o lets the plan runner tick tasks here), `P9.77, P9.77a, P9.77b, P9.77c, P9.77d, P9.77e, P9.77f, P9.77g, P9.77h, P9.77i, P9.77j, P9.77k, P9.77l, P9.77m, P9.77n, P9.77na, P9.77nb, P9.77o, P9.77oa, P9.77ob, P9.77oc, P9.77od, P9.77oe, P9.77of, P9.77og, P9.77oh, P9.77oi`. Then 9D's switch, whose Installer pass with two PCs and the owner's Mac on A14's NAS waits for A14, A15 and P9.69: `P9.59`. *(9 Dec 2026)* Was: "Phase 9's blocks 9A, 9B and 9D (OD-113), taken now.", without 9G, and 9D's last sentence ended "and the records; then the switch, whose Installer pass with two PCs on A14's NAS waits for A14 and A15", its list ending with P9.59 straight after P6.33. *(11 Dec 2026)* Was: "Phase 9's blocks 9A, 9B, 9D and 9G (OD-113, OD-132), taken now.", without 9I, and 9G's list was followed straight by 9D's switch.
-- **Stage 11. Phase 11 (OD-146), carried from the Windows repository by patch (OD-157).** Block 11A's tasks that clear the way, on `chore/phase-11-clear-the-way`, stacked on `fix/mac-close-prep`: `P11.2, P11.2a, P11.2b, P11.3, P11.3a, P11.4`. P11.3a is this repository's own, found by the branch's first *Full check* here; so is P11.2c, found by the first run of the tests on a Mac and built on `fix/tests-on-a-mac`: `P11.2c`. Block 11B, client folders and tags, on `feat/client-folders` (30 Dec 2026), its switch off: `P11.7, P11.8, P11.8a, P11.8aa, P11.8ab, P11.8b, P11.8ba, P11.8bb, P11.8c, P11.8d, P11.9, P11.9a, P11.9b, P11.10, P11.11, P11.12, P11.13, P11.14, P11.14a, P11.15, P11.15a, P11.14b, P11.15b, P11.16, P11.16a, P11.16b, P11.17, P11.17a, P11.18, P11.18a, P11.18b, P11.19, P11.19a, P11.20, P11.21, P11.22, P11.23, P11.24, P11.24a, P11.24b, P11.24c, P11.25, P11.26, P11.27, P11.28, P11.28a, P11.28b, P11.28ba, P11.28c, P11.29, P11.29a, P11.29b, P11.29c, P11.30, P11.30a, P11.31, P11.31a, P11.31b, P11.32, P11.33, P11.34, P11.34a, P11.34b, P11.34c, P11.35, P11.36, P11.36a, P11.37, P11.38, P11.38a, P11.38b, P11.39, P11.39a, P11.40, P11.40a, P11.41, P11.41a, P11.42, P11.42a, P11.43, P11.43a, P11.43c, P11.43b, P11.44, P11.44a, P11.44b, P11.45, P11.45a, P11.46, P11.46a, P11.46b, P11.47, P11.47a, P11.47b, P11.48, P11.48a, P11.49, P11.49a, P11.49b, P11.50, P11.50a, P11.50b, P11.51, P11.51a, P11.51b, P11.51c, P11.51d, P11.52, P11.52a, P11.53, P11.53a, P11.53b, P11.53c, P11.53d, P11.54, P11.54a, P11.54b, P11.55, P11.55a, P11.56, P11.56a, P11.57, P11.57a, P11.58, P11.58a, P11.58b, P11.59, P11.59a, P11.59c, P11.59b, P11.59d, P11.60, P11.60a, P11.61, P11.61d, P11.61a, P11.61e, P11.61f, P11.61b, P11.61c, P11.62, P11.62a, P11.63c, P11.63d, P11.63, P11.63a, P11.63b, P11.63e, P11.64, P11.64a, P11.64b, P11.64c, P11.65, P11.65c, P11.65d, P11.65e, P11.65f, P11.65a, P11.65l, P11.65g, P11.65h, P11.65i, P11.65b, P11.65j, P11.65k, P11.66b, P11.66, P11.66a, P11.67, P11.68, P11.69, P11.70, P11.70a, P11.70b, P11.70c, P11.70d, P11.70e, P11.70f, P11.70ma, P11.70mb, P11.70mc, P11.70md, P11.70me, P11.70mf, P11.70mg, P11.70mh, P11.70mi, P11.70mj, P11.70mk, P11.70ml, P11.70mm, P11.70mn`. P11.70ma to P11.70mn are this repository's own. The other tasks of 11A are the Windows repository's own records and are not carried; each later block is carried when its stage is built there, its switch off, and the switch follows once the owner's checks have passed (08 §12.3). Block 11C, enquiries and the review list, on `feat/enquiries` (31 Dec 2026), its switch off: `P11.73, P11.74, P11.75, P11.76, P11.77, P11.78, P11.79, P11.80, P11.81, P11.82, P11.83, P11.84, P11.85, P11.86, P11.87, P11.88, P11.89, P11.89a, P11.89b, P11.90, P11.91, P11.92, P11.93, P11.94, P11.95, P11.96, P11.97, P11.98, P11.99, P11.100, P11.101, P11.102, P11.102a, P11.103, P11.104, P11.105, P11.106, P11.107, P11.108, P11.109, P11.110, P11.111, P11.112, P11.113, P11.114, P11.115, P11.116, P11.117, P11.118, P11.119, P11.120, P11.121, P11.122, P11.123, P11.124, P11.125, P11.125a, P11.126, P11.127, P11.128, P11.129, P11.130, P11.131, P11.132, P11.133, P11.134, P11.135, P11.136, P11.137, P11.138, P11.139, P11.140, P11.141, P11.142, P11.143, P11.144, P11.145, P11.146, P11.147, P11.148, P11.149, P11.150, P11.151, P11.152, P11.153, P11.154, P11.155, P11.156, P11.157, P11.158, P11.159, P11.160, P11.161, P11.162, P11.163, P11.164, P11.165, P11.166, P11.167, P11.168, P11.169, P11.170, P11.171, P11.172, P11.173, P11.174, P11.175, P11.176, P11.177, P11.178, P11.178a, P11.178b, P11.178c, P11.179, P11.180, P11.181, P11.182, P11.183, P11.184, P11.185, P11.186, P11.187, P11.188, P11.189, P11.190, P11.191, P11.192, P11.193, P11.194, P11.195, P11.196, P11.197, P11.197a, P11.198, P11.199, P11.200, P11.201, P11.201ma`.
+- **Stage 11. Phase 11 (OD-146), carried from the Windows repository by patch (OD-157).** Block 11A's tasks that clear the way, on `chore/phase-11-clear-the-way`, stacked on `fix/mac-close-prep`: `P11.2, P11.2a, P11.2b, P11.3, P11.3a, P11.4`. P11.3a is this repository's own, found by the branch's first *Full check* here; so is P11.2c, found by the first run of the tests on a Mac and built on `fix/tests-on-a-mac`: `P11.2c`. Block 11B, client folders and tags, on `feat/client-folders` (30 Dec 2026), its switch off: `P11.7, P11.8, P11.8a, P11.8aa, P11.8ab, P11.8b, P11.8ba, P11.8bb, P11.8c, P11.8d, P11.9, P11.9a, P11.9b, P11.10, P11.11, P11.12, P11.13, P11.14, P11.14a, P11.15, P11.15a, P11.14b, P11.15b, P11.16, P11.16a, P11.16b, P11.17, P11.17a, P11.18, P11.18a, P11.18b, P11.19, P11.19a, P11.20, P11.21, P11.22, P11.23, P11.24, P11.24a, P11.24b, P11.24c, P11.25, P11.26, P11.27, P11.28, P11.28a, P11.28b, P11.28ba, P11.28c, P11.29, P11.29a, P11.29b, P11.29c, P11.30, P11.30a, P11.31, P11.31a, P11.31b, P11.32, P11.33, P11.34, P11.34a, P11.34b, P11.34c, P11.35, P11.36, P11.36a, P11.37, P11.38, P11.38a, P11.38b, P11.39, P11.39a, P11.40, P11.40a, P11.41, P11.41a, P11.42, P11.42a, P11.43, P11.43a, P11.43c, P11.43b, P11.44, P11.44a, P11.44b, P11.45, P11.45a, P11.46, P11.46a, P11.46b, P11.47, P11.47a, P11.47b, P11.48, P11.48a, P11.49, P11.49a, P11.49b, P11.50, P11.50a, P11.50b, P11.51, P11.51a, P11.51b, P11.51c, P11.51d, P11.52, P11.52a, P11.53, P11.53a, P11.53b, P11.53c, P11.53d, P11.54, P11.54a, P11.54b, P11.55, P11.55a, P11.56, P11.56a, P11.57, P11.57a, P11.58, P11.58a, P11.58b, P11.59, P11.59a, P11.59c, P11.59b, P11.59d, P11.60, P11.60a, P11.61, P11.61d, P11.61a, P11.61e, P11.61f, P11.61b, P11.61c, P11.62, P11.62a, P11.63c, P11.63d, P11.63, P11.63a, P11.63b, P11.63e, P11.64, P11.64a, P11.64b, P11.64c, P11.65, P11.65c, P11.65d, P11.65e, P11.65f, P11.65a, P11.65l, P11.65g, P11.65h, P11.65i, P11.65b, P11.65j, P11.65k, P11.66b, P11.66, P11.66a, P11.67, P11.68, P11.69, P11.70, P11.70a, P11.70b, P11.70c, P11.70d, P11.70e, P11.70f, P11.70ma, P11.70mb, P11.70mc, P11.70md, P11.70me, P11.70mf, P11.70mg, P11.70mh, P11.70mi, P11.70mj, P11.70mk, P11.70ml, P11.70mm, P11.70mn`. P11.70ma to P11.70mn are this repository's own. The other tasks of 11A are the Windows repository's own records and are not carried; each later block is carried when its stage is built there, its switch off, and the switch follows once the owner's checks have passed (08 §12.3). Block 11C, enquiries and the review list, on `feat/enquiries` (31 Dec 2026), its switch off: `P11.73, P11.74, P11.75, P11.76, P11.77, P11.78, P11.79, P11.80, P11.81, P11.82, P11.83, P11.84, P11.85, P11.86, P11.87, P11.88, P11.89, P11.89a, P11.89b, P11.90, P11.91, P11.92, P11.93, P11.94, P11.95, P11.96, P11.97, P11.98, P11.99, P11.100, P11.101, P11.102, P11.102a, P11.103, P11.104, P11.105, P11.106, P11.107, P11.108, P11.109, P11.110, P11.111, P11.112, P11.113, P11.114, P11.115, P11.116, P11.117, P11.118, P11.119, P11.120, P11.121, P11.122, P11.123, P11.124, P11.125, P11.125a, P11.126, P11.127, P11.128, P11.129, P11.130, P11.131, P11.132, P11.133, P11.134, P11.135, P11.136, P11.137, P11.138, P11.139, P11.140, P11.141, P11.142, P11.143, P11.144, P11.145, P11.146, P11.147, P11.148, P11.149, P11.150, P11.151, P11.152, P11.153, P11.154, P11.155, P11.156, P11.157, P11.158, P11.159, P11.160, P11.161, P11.162, P11.163, P11.164, P11.165, P11.166, P11.167, P11.168, P11.169, P11.170, P11.171, P11.172, P11.173, P11.174, P11.175, P11.176, P11.177, P11.178, P11.178a, P11.178b, P11.178c, P11.179, P11.180, P11.181, P11.182, P11.183, P11.184, P11.185, P11.186, P11.187, P11.188, P11.189, P11.190, P11.191, P11.192, P11.193, P11.194, P11.195, P11.196, P11.197, P11.197a, P11.198, P11.199, P11.200, P11.201, P11.201ma`. Block 11D, email in and out, on `feat/email` (31 Dec 2026), its switch off: `P11.204, P11.205, P11.206, P11.207, P11.208, P11.209, P11.210, P11.211, P11.212, P11.213, P11.214, P11.215, P11.216, P11.217, P11.218, P11.219, P11.220, P11.221, P11.222, P11.223, P11.224, P11.225, P11.226, P11.227, P11.228, P11.229, P11.230, P11.231, P11.232, P11.233, P11.234, P11.235, P11.236, P11.237, P11.238, P11.239, P11.240, P11.241, P11.242, P11.243, P11.244, P11.245, P11.246, P11.247, P11.248, P11.249, P11.250, P11.251, P11.252, P11.253, P11.254, P11.255`.
 - **Stage 2, continued.** The import's read, the two tests and pass 40's fixes, as above: `P3.94l, P1.2b, P1.2c, P3.94m–P3.94s, P3.111a, P3.111b`. P7.6, the one correction that changes a decision of the deadline engine, so that the single planner's golden output includes it: `P7.6, P7.6a`. OD-55's first fixes, so that every later change retires a touched deadline instead of deleting it: `P7.23a–P7.24, P7.25b`. The rest of OD-29's deadline set: `P7.1, P7.2, P7.2a, P7.3, P7.3a, P7.4–P7.5, P7.8–P7.11, P7.14–P7.14b, P7.17, P7.18d, P7.18da, P7.19`. OD-55's period fixes: `P7.26, P7.26a, P7.26c, P7.27, P7.33`. Then S2.1 to S2.4.
 - **Stage 3.** Phases 1 and 2 (P1.2 and P1.3 are done; P1.1, P1.16a and P1.16b are in Stage 0, P1.2a in Stage 2, P1.3b to P1.3g in 6A after P4.1, whose test of the scan they extend), with the one Phase 3 ratchet that waits only for Phase 2's contract-logic move: `P1.2, P1.3, P1.3a, P1.4–P1.16, P1.16i–P1.16r, P1.17–P1.24, P1.27, P1.29–P1.32, P1.41, P1.41a, P1.41b, P1.41c, P1.41d, P1.41e, P1.41f, P1.41g, P1.50, P1.48, P1.49, P1.56–P2.5, P2.9–P2.12c, P2.20–P2.40b, P3.171, P3.171a, P2.41–P2.50, P2.50b–P2.50e, P2.51–P2.53` (P2.50a is in Stage 9). Then S3.1.
 - **Stage 4.**
@@ -24679,6 +24679,533 @@ Stage 2 of the combined plan (08 §6): people who have asked about the practice'
   - Branch: `feat/enquiries`
   - Commit: `test(design): give the menu under a dialog a test file of its own`
   - Note: *(31 Dec 2026)* `586683b`. 758 lines and 111.
+
+### 11D. Email in and out (carried 31 Dec 2026)
+
+Stage 3 of the combined plan (08 §7.1 to §7.4): the practice's own mailboxes, read by IMAP once an hour while the app is open; each email filed with the client or the enquiry it is from, or left waiting in the review list with why; and files sent with an email. It is behind the switch `mailboxes`, off here as there (`AETERNA_MAILBOXES=1` for a copy run from source, beside `AETERNA_CLIENT_FOLDERS=1` and `AETERNA_ENQUIRIES=1`), and it adds two packages to what ships, `imapflow` and `postal-mime`. The 52 rows below are the Windows plan's, in its order: 48 with code, applied one by one, and 4 of documents, whose text came with the block's documents in one commit. Two of the commits met a line this repository had changed. Nothing of this repository's own was needed. The stage's switch (P11.257 there) is not here yet: it waits for the owner's checks on real PCs with a real mailbox (`RELEASING.md` §3e).
+
+- [x] P11.204 Say what a mailbox is, for both processes — 7b5b28d
+  - Why: OD-150; 08 §7.1; US-MAIL-01.
+  - Files: `src/shared/domain/mailboxes.ts` (new), `src/shared/domain/messages.ts`, `tests/shared/aml/words.test.ts`
+  - Depends on: P11.201 (and tasks that are the Windows repository’s alone)
+  - Acceptance: The two ways of connecting, never without TLS, each with its usual port; the two folders that are read; how far back a new mailbox is read (from today, or 7, 30 or 90 days); the limits, ten mailboxes among them; why a message waits (nobody, several, the folder, too large, unreadable); and what a file of a message is, one that came with it or the email itself.
+  - Verify: `npm run gate`; `npm test -- tests/shared/messages`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): say what a mailbox is, for both processes`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `69a939a`, applied here as `7b5b28d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.205 Write the migration for mailboxes and for files with messages — f2bd3eb
+  - Why: `CLAUDE.md` (*Schema changes only through migrations*); OD-76: one unit with the row that follows.
+  - Files: `src/main/db/migrations/1500_messages/1502_mailboxes.ts` (new)
+  - Depends on: P11.204
+  - Acceptance: Three tables: `mailboxes`, `mailbox_folders` and `communication_files`. Four columns: a held message’s mailbox, the email it answers, and why it waits; and on a message’s file, whether it is the email itself. An index for looking an email up by its Message-ID. A mailbox’s password can only be a sealed value. A message outlives its mailbox. Nothing applies it yet.
+  - Verify: `npm run gate`; `npm test -- tests/main/migrate.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): add the tables for mailboxes and for files with messages`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `a799f2e`, applied here as `f2bd3eb` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.206 Apply it, and describe the three mailbox tables — e1f80b6
+  - Why: OD-76: the second half of the pair; the branch does not merge with only the first done.
+  - Files: `src/main/db/migrations/1500_messages/index.ts`, `src/shared/contracts/import-dictionary.ts`, `tests/main/schema-enums.test.ts`; `src/main/db/schema.generated.ts` is regenerated
+  - Depends on: P11.205
+  - Acceptance: The dictionary names every new column in words; the mailboxes are for managers and partners in the data explorer, their password shown as sealed. The enums test holds the new lists to the domain’s.
+  - Verify: `npm run gate`; `npm test -- tests/main/schema.test.ts tests/main/schema-enums.test.ts tests/main/import/explorer.test.ts tests/docs/schema-doc.test.ts tests/main/schema-generated.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): apply the mailbox tables, and describe them`
+  - Documents in the same commit: `05_Schema.md` (§4, §5.2, §6.7.14 to §6.7.16), `04_TRD.md` §7
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8d17ed2`, applied here as `e1f80b6` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.207 Say what a mailbox gives to whoever reads one, and add the two packages — a355810
+  - Why: 08 §3: `imapflow` (MIT) and `postal-mime` (MIT-0). An interface apart from the library lets the rules be tested without a server, and lets stage 8 read a Microsoft 365 mailbox by the same rules.
+  - Files: `package.json`, `package-lock.json`, `src/main/messages/mail/reader.ts` (new)
+  - Depends on: P11.206
+  - Acceptance: An account, an open folder with its numbering and its newest message, a session that lists what is newer and reads one message or its heading alone, and an error that says whether trying again later can help. Exact versions; the dependency audit shows nothing new, and neither package has an install script.
+  - Verify: `npm run gate`; `npm test -- tests/repo`; `node scripts/audit-gate.mjs`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): say what a mailbox gives, and add the packages that read one`
+  - Documents in the same commit: `04_TRD.md` §2.2 (the two packages)
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `33c85d2`, applied here as `a355810` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.208 Register the mailbox’s server before anything calls it — 5ba6163
+  - Why: 08 §7.1; `04_TRD.md` §10.1: no destination is called before it is in the register.
+  - Files: `src/main/app/egress.ts`, `tests/main/egress.test.ts`
+  - Depends on: P11.207
+  - Acceptance: The register has the firm’s IMAP server, by host and port, as it has its SMTP server: what is sent (the user name, the password and what the protocol asks), when, and that it takes the PC’s proxy.
+  - Verify: `npm run gate`; `npm test -- tests/main/egress.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): register the mail server that is read`
+  - Documents in the same commit: `04_TRD.md` §10.1
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `043086a`, applied here as `5ba6163` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.209 Read a mailbox by IMAP — 674a509
+  - Why: 08 §7.2; US-MAIL-02.
+  - Files: `src/main/messages/mail/imap.ts` (new), `tests/main/messages/mail/imap.test.ts` (new), `tests/main/messages/mail/imap-server.ts` (new)
+  - Depends on: P11.208
+  - Acceptance: Signs in over TLS, or over STARTTLS and never without it, by the PC’s proxy where it names one. A folder is opened with EXAMINE, which the server itself holds read-only, and a message is fetched with PEEK: a stand-in server writes down every command, and none changes anything. The Sent folder is the one the server says is, or one of a usual name. What goes wrong is said in words, with no address, password or text of a message in them; a certificate that isn’t trusted ends it before the password is sent.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages/mail/imap.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): read a mailbox by IMAP`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5b9f12f`, applied here as `674a509` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.210 Turn an email’s HTML into text — 3c97b48
+  - Why: `04_TRD.md` §9.21: no HTML is drawn, no link followed, no picture fetched. Many emails come with nothing but HTML.
+  - Files: `src/main/messages/mail/html-text.ts` (new), `tests/main/messages/mail/html-text.test.ts` (new)
+  - Depends on: P11.209
+  - Acceptance: One pass from start to end, whatever is in it: paragraphs, lists, tables and links as text; scripts, styles and what is hidden left out. An email of 5 MB made to be slow isn’t.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages/mail/html-text.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): turn an email's HTML into text`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `1dbdd37`, applied here as `3c97b48` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.211 Read what an email says — c95957a
+  - Why: 08 §7.3; everything in an email was written by whoever sent it.
+  - Files: `src/main/messages/mail/parse.ts` (new), `tests/main/messages/mail/parse.test.ts` (new)
+  - Depends on: P11.210
+  - Acceptance: Its id, or one made of its bytes; what it answers; who it is from, who an answer goes to, and who it went to; the subject, the text and the day; its files, a picture shown in the text only when nothing else says it is one; and whether it went to a list. A date, an address or a name that isn’t one is none.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages/mail/parse.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): read what an email says`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `28ffbb1`, applied here as `c95957a` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.212 Set a mailbox up, try it and stop reading it — 971e9a9
+  - Why: 08 §7.1; US-MAIL-01. The contract starts with its shapes; its channels come with their handlers.
+  - Files: `src/main/messages/mail/mailboxes.ts` (new), `src/shared/contracts/mailboxes.ts` (new), `tests/main/messages/mail/mailboxes.test.ts` (new)
+  - Depends on: P11.211
+  - Acceptance: Partners set mailboxes up; managers see them. The password is sealed with the field keys, is never given back, and has to be typed again when the server or the user name changes, so that nobody can have it sent somewhere else. The same mailbox can’t be added twice. The audit log is told that a password was changed and never what it is. Stopping forgets the password and how far it was read; what came from it stays.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages/mail/mailboxes.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): set a mailbox up, try it and stop reading it`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `c5768d0`, applied here as `971e9a9` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.213 Let the app itself act where nobody is signed in to do it — 176c70d
+  - Why: 08 §7.3: an email that is plainly one client’s is filed with nobody asking. Until now each rule took a person.
+  - Files: `src/main/access/policy.ts`, `src/main/intake/access.ts`, `tests/main/policy.test.ts`
+  - Depends on: P11.212
+  - Acceptance: Three rules take the app itself beside a person: seeing a client, seeing all of them, and seeing an enquiry. What the app does is written as done by nobody. Every other rule still takes a person and nothing else, which the type says.
+  - Verify: `npm run gate`; `npm test -- tests/main/policy.test.ts tests/main/access`
+  - Branch: `feat/email`
+  - Commit: `refactor(access): let the app itself act where the rules say it may`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `245dd59`, applied here as `176c70d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.214 Let the app itself put a file in a client’s folder — 4c98898
+  - Why: The task before.
+  - Files: `src/main/files/add.ts`, `src/main/files/listing.ts`, `tests/main/files/listing.test.ts`
+  - Depends on: P11.213
+  - Acceptance: Adding a file takes the app itself. A file with the same content in the client’s folder can be asked for, so that what the practice sent them isn’t kept twice.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/email`
+  - Commit: `refactor(files): let the app itself put a file in a client's folder`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f093936`, applied here as `4c98898` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.215 Let the app itself write in a client’s conversation — cad8ab4
+  - Why: The task before.
+  - Files: `src/main/records/comms/common.ts`, `src/main/records/comms/communications.ts`, `src/main/records/comms/documents.ts`
+  - Depends on: P11.214
+  - Acceptance: A message can be filed in a conversation as received or as sent, with its Message-ID. One that has a Message-ID is a record of an email: its words can’t be changed, though its follow-up can.
+  - Verify: `npm run gate`; `npm test -- tests/main/comms`
+  - Branch: `feat/email`
+  - Commit: `refactor(comms): let the app itself write in a client's conversation`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `07fea72`, applied here as `cad8ab4` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.216 Find who has an address — 1f7e9b7
+  - Why: 08 §7.3.
+  - Files: `src/main/intake/duplicates.ts`, `tests/main/intake/duplicates.test.ts`
+  - Depends on: P11.215
+  - Acceptance: The clients with it, on their record or a contact’s, and the open enquiries with it, compared as addresses are; a client who has left is among them, a lost enquiry isn’t.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake/duplicates.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(intake): find who has an address`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5ba866c`, applied here as `1f7e9b7` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.217 Encrypt what was never a file on this PC — 105661b
+  - Why: An email comes from the server as bytes. Writing it plain to the disk to encrypt it from there would leave it lying open.
+  - Files: `src/main/backup/crypto.ts`, `src/main/records/comms/at-rest.ts`
+  - Depends on: P11.216
+  - Acceptance: The encrypted store takes bytes as it takes a file, in the same format and read back the same way.
+  - Verify: `npm run gate`; `npm test -- tests/main/comms tests/main/backup`
+  - Branch: `feat/email`
+  - Commit: `feat(comms): encrypt what was never a file on this PC`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `71920d5`, applied here as `105661b` with `git am`. It met a line this repository had changed, and was put in by hand there: both changes stand. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.218 Hold files that come as bytes — aa7645f
+  - Why: The task before.
+  - Files: `src/main/messages/held-files.ts`, `tests/main/messages/held-files.test.ts`
+  - Depends on: P11.217
+  - Acceptance: A held file can be given as its name and its bytes, by the same rules: a program or a script is named and not kept.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages/held-files.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): hold files that come as bytes`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7054c08`, applied here as `aa7645f` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.219 Hold an email whole — b28881b
+  - Why: 08 §7.3.
+  - Files: `src/main/messages/messages.ts`, `src/shared/contracts/messages.ts`
+  - Depends on: P11.218
+  - Acceptance: Which mailbox it came from, whether it came or was sent, what it answers, why it waits, and the email itself beside its files. The contract’s new fields are there only when there is something to say, so what was drawn before is unchanged.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): hold an email whole`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `3ee2f69`, applied here as `b28881b` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.220 File an email with its files and itself — 1c5abfb
+  - Why: 08 §7.3; US-MAIL-03.
+  - Files: `src/main/messages/filing.ts`, `src/main/messages/file-to-client.ts`, `src/main/messages/file-to-enquiry.ts`
+  - Depends on: P11.219
+  - Acceptance: By the same steps for a person and for the app: what came goes in *Incoming*, the email itself and what the practice sent in *Correspondence*. For a person an email that can’t be put there is said and holds nothing up; for the app it does, and the message waits. A file the practice sent that the client’s folder has already isn’t put there twice.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): file an email with its files and itself`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `26b21a7`, applied here as `1c5abfb` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.221 Know the practice’s own addresses — 13c6e01
+  - Why: 08 §7.3: what the practice’s people send each other is nobody’s enquiry.
+  - Files: `src/main/messages/mail/own.ts` (new), `src/main/email/service.ts`, `tests/main/messages/mail/own.test.ts` (new)
+  - Depends on: P11.220
+  - Acceptance: The mailboxes’, the people’s, and what the app sends as.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages/mail/own.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): know the practice's own addresses`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `01b8330`, applied here as `13c6e01` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.222 Decide what becomes of an email — fa2b6d9
+  - Why: 08 §7.3; OD-151; US-MAIL-03, US-MAIL-04. The rules are `04_TRD.md` §9.22’s.
+  - Files: `src/main/messages/mail/take.ts` (new), `tests/main/messages/mail/take.test.ts` (new), `tests/main/messages/mail/kit.ts` (new)
+  - Depends on: P11.221
+  - Acceptance: Held first, encrypted, and only then filed, so that it is never nowhere. Exactly one client or open enquiry with the address: theirs. Several: theirs whose email it answers, or it waits. Nobody: it waits. Left on the server and not held: the practice’s own, a blocked sender’s, a newsletter from somebody nobody knows, and what was sent to nobody the practice knows. A website’s form that sends as the practice goes by who an answer goes to. Known already: nothing. Too large, or not readable: it waits, and says so.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages/mail/take.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): decide what becomes of an email`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `76c46ad`, applied here as `fa2b6d9` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.223 Check every mailbox for what is new — fc86f73
+  - Why: 08 §7.2; US-MAIL-02.
+  - Files: `src/main/messages/mail/check.ts` (new), `tests/main/messages/mail/check.test.ts` (new), `tests/main/messages/mail/kit.ts`
+  - Depends on: P11.222
+  - Acceptance: What was sent before what came, so that an answer finds its email. How far a folder has been read is remembered after each message; one that is numbered anew is read again from its first day and nothing comes twice. One mailbox that can’t be read holds up no other, and says why. A mailbox changed or stopped meanwhile is left where it is. An email over 60 MB is read by its heading alone.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages/mail/check.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): check every mailbox for what is new`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8261c2f`, applied here as `fc86f73` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.224 Make a new client’s folder for the first thing filed there — 28b3e02
+  - Why: Found by running the built app: a client added since the last scan has no folder yet, so their first email waited on the review list for no reason a person could see.
+  - Files: `src/main/files/folders.ts`, `src/main/messages/file-to-client.ts`, `tests/main/messages/mail/take.test.ts`
+  - Depends on: P11.223
+  - Acceptance: A folder that was never made is made, by the pass the next scan would make. One that was made and has gone isn’t made again: a person says where it went.
+  - Verify: `npm run gate`; `npm test -- tests/main/files tests/main/messages`
+  - Branch: `feat/email`
+  - Commit: `fix(messages): make a new client's folder for the first thing filed there`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `9196570`, applied here as `28b3e02` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.225 Add the `mailboxes` switch, off — 4288e0a
+  - Why: OD-146 (2): each stage merges behind a switch that is off.
+  - Files: `src/shared/files-and-messages.ts`, `src/main/files/switch.ts`, `tests/shared/files/switches.test.ts`
+  - Depends on: P11.224
+  - Acceptance: `mailboxes`, off, with `AETERNA_MAILBOXES=1` for a copy run from source. A mailbox is read only while the review list is on too, since that is where an email nobody can place waits; the switch turns on neither of the others.
+  - Verify: `npm run gate`; `npm test -- tests/shared/files tests/main/files/switch.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): add the mailboxes switch, off`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7e02201`, applied here as `4288e0a` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.226 Read the mailboxes switch in the page and under Node — a523ee3
+  - Why: As the enquiries switch.
+  - Files: `src/renderer/src/lib/switches.ts`, `tests/main/files/switch.test.ts`
+  - Depends on: P11.225
+  - Acceptance: The page is told it; Node reads its variable; an installed copy ignores it and says so once.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/switch.test.ts tests/renderer/files/switches.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): read the mailboxes switch in the page`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `fb953ce`, applied here as `a523ee3` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.227 Start the mailboxes’ handlers — 645adfa
+  - Why: Each channel arrives with its handler and its class.
+  - Files: `src/main/ipc/mailboxes.ts` (new), `src/main/ipc/register-all.ts`, `src/shared/ipc/contract.ts`
+  - Depends on: P11.226
+  - Acceptance: The handlers file and the contract, wired in with no channel.
+  - Verify: `npm run gate`; `npm test -- tests/contract.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): start the mailboxes' handlers`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `3f4f262`, applied here as `645adfa` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.228 Say when the mail’s state has changed, and share what filing needs — 52a0934
+  - Why: US-MAIL-02.
+  - Files: `src/shared/ipc/events.ts`, `src/main/ipc/messages.ts`
+  - Depends on: P11.227
+  - Acceptance: The event the screens listen for, and what filing needs of this PC, for the check to use as a person’s attaching does.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): say when the mail's state has changed`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8bac96d`, applied here as `52a0934` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.229 Add the mailboxes’ channels and the hourly check — 943c046
+  - Why: 08 §7.1, §7.2.
+  - Files: `src/shared/contracts/mailboxes.ts`, `src/main/ipc/mailboxes.ts`, `tests/main/access-matrix.test.ts`
+  - Depends on: P11.228
+  - Acceptance: Six channels: partners try, save and stop; managers see, ask where the mail stands and check now. The check runs two minutes after start-up and then hourly, one at a time, ten minutes at most, and stops between two emails when the app closes, another PC takes the data over or the licence lapses. Nothing is read while the client folders’ place can’t be reached: the mail waits on the server, and it is said.
+  - Verify: `npm run gate`; `npm test -- tests/main/access-matrix.test.ts tests/contract.test.ts tests/main/access`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): add the mailboxes' channels and the hourly check`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f046874`, applied here as `943c046` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.230 Hold the channels and the check — 6907fc4
+  - Why: Split from the task before under plan rule 2.
+  - Files: `tests/main/messages/mail/channels.test.ts` (new)
+  - Depends on: P11.229
+  - Acceptance: Who may do what; that every channel answers `unavailable` while either switch is off, and no job runs; one check at a time; nothing read while read-only or while the place is out of reach; and that no address, name, subject or password reaches the log or the audit log.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages/mail/channels.test.ts`
+  - Branch: `feat/email`
+  - Commit: `test(messages): hold the mailboxes' channels and the check`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `41b23b6`, applied here as `6907fc4` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.231 Let an email have files, and an email it answers — 0cb8c47
+  - Why: 08 §7.4.
+  - Files: `src/main/email/files.ts` (new), `src/main/email/message.ts`
+  - Depends on: P11.230
+  - Acceptance: `files.ts` is where the files domain hands its side over, so that comms still knows nothing of it. Nothing hands it over yet.
+  - Verify: `npm run gate`; `npm test -- tests/main/comms`
+  - Branch: `feat/email`
+  - Commit: `feat(comms): let an email have files, and an email it answers`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `d0432b4`, applied here as `0cb8c47` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.232 Write an email whole before it is sent — 4b2785c
+  - Why: 08 §7.4: the copy kept is the email itself, not an account of it.
+  - Files: `src/main/email/compose.ts` (new), `src/main/app/egress.ts`
+  - Depends on: P11.231
+  - Acceptance: Its headers, its text and its files in the bytes the server is given, with a Message-ID of the app’s own on the practice’s domain. The library that writes it can read no path and no address, and opens no connection; the egress register names the module beside the one that sends.
+  - Verify: `npm run gate`; `npm test -- tests/main/comms`
+  - Branch: `feat/email`
+  - Commit: `feat(comms): write an email whole before it is sent`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f72f7d7`, applied here as `4b2785c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.233 Send those bytes by SMTP — 1d75b54
+  - Why: The task before.
+  - Files: `src/main/email/transports.ts`, `src/shared/domain/comms.ts`
+  - Depends on: P11.232
+  - Acceptance: By SMTP what goes out is what was written. The limits: 20 files, and 20 MB together to start with, 1 to 50.
+  - Verify: `npm run gate`; `npm test -- tests/main/comms`
+  - Branch: `feat/email`
+  - Commit: `feat(comms): send an email as it was written`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7dabbab`, applied here as `1d75b54` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.234 Record the files that go with a message — 0fd0430
+  - Why: 08 §7.4; US-MAIL-05.
+  - Files: `src/shared/contracts/comms.ts`, `src/main/records/comms/communications.ts`, `src/main/messages/file-to-client.ts`
+  - Depends on: P11.233
+  - Acceptance: A conversation’s item names what came or went with it. A file deleted since is still named. Nothing is there for an item with none.
+  - Verify: `npm run gate`; `npm test -- tests/main/comms tests/main/messages`
+  - Branch: `feat/email`
+  - Commit: `feat(comms): record the files that go with a message`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `9d5abcd`, applied here as `0fd0430` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.235 Send a client’s files with an email, and answer one of theirs — 8b7d82d
+  - Why: 08 §7.4; US-MAIL-05, US-MAIL-06.
+  - Files: `src/main/email/service.ts`
+  - Depends on: P11.234
+  - Acceptance: By SMTP they go with it; for the mail app they are shown for a person to drag in; Microsoft 365 and Resend take none, and it is said before anything goes. An answer has the headers that say so, and only to an email of the same client’s. A copy of what was sent is kept; one that can’t be is said, and the email stays sent. The limit is a setting. While the files domain has handed nothing over, everything is as it was.
+  - Verify: `npm run gate`; `npm test -- tests/main/comms`
+  - Branch: `feat/email`
+  - Commit: `feat(comms): send a client's files with an email, and answer one of theirs`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `e2f086e`, applied here as `8b7d82d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.236 Give the email service the client’s files — 44f80db
+  - Why: The task before; `04_TRD.md` §9.19.
+  - Files: `src/main/files/for-email.ts` (new), `src/main/ipc/files.ts`, `src/main/records/comms/documents.ts`
+  - Depends on: P11.235
+  - Acceptance: Named by their records, and only the client’s the email is for: a file of another client’s never goes. A sealed one goes from the encrypted store and never lies plain on this PC’s disk on the way. Handed over at start-up only while client folders are on and mailboxes are read.
+  - Verify: `npm run gate`; `npm test -- tests/main/comms tests/main/files`
+  - Branch: `feat/email`
+  - Commit: `feat(files): give the email service the client's files`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f0631ca`, applied here as `44f80db` with `git am`. It met a line this repository had changed, and was put in by hand there: both changes stand. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.237 Hold what goes out, and what is kept — dc99881
+  - Why: Split from the tasks before under plan rule 2.
+  - Files: `tests/main/messages/mail/send.test.ts` (new)
+  - Depends on: P11.236
+  - Acceptance: Against a mail server on this computer: the files arrive as they were; a copy is in *Correspondence*, the same bytes; the email is known when the Sent folder is read; an answer names what it answers; another client’s file, one that has gone and too much are each refused before anything goes; staff send to their own clients alone.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages/mail/send.test.ts`
+  - Branch: `feat/email`
+  - Commit: `test(comms): hold what goes out with an email, and what is kept`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `4064a86`, applied here as `dc99881` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.238 Keep the first email sent to a new client — 2f1205b
+  - Why: As the fix for what comes in.
+  - Files: `src/main/files/for-email.ts`, `tests/main/messages/mail/send.test.ts`
+  - Depends on: P11.237
+  - Acceptance: A client added since the last scan has their folder made for the copy.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages/mail/send.test.ts`
+  - Branch: `feat/email`
+  - Commit: `fix(comms): keep the first email sent to a new client`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `b66dc54`, applied here as `2f1205b` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.239 Draw adding and changing a mailbox — fe29238
+  - Why: US-MAIL-01; `02_AppFlow.md` §12.4.
+  - Files: `src/renderer/src/screens/settings/MailboxDialogView.tsx` (new), `src/renderer/src/screens/settings/useMailboxDialog.ts` (new), `src/renderer/src/screens/messages/useCheckMail.ts` (new)
+  - Depends on: P11.238
+  - Acceptance: The address, the server and its port, which follows the connection chosen; the user name, which follows the address until it is typed; the password, never shown again; how far back; whether what is sent is read. **Try it** says what was found. Checking the mail from any screen says what it brought in the same words.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`; `npm run smoke`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): draw adding and changing a mailbox`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5b8d572`, applied here as `fe29238` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.240 Draw the mailboxes that are read — eb179ce
+  - Why: The task before.
+  - Files: `src/renderer/src/screens/settings/MailboxesSectionView.tsx` (new), `src/renderer/src/screens/settings/useMailboxesSection.ts` (new), `src/renderer/src/screens/settings/MailboxDialog.tsx` (new)
+  - Depends on: P11.239
+  - Acceptance: Each with what is read, whether it was read to the end, when, and what stood in the way; **Check now**; what stands in the way of all of them, above the list.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`; `npm run smoke`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): draw the mailboxes that are read`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `bff0182`, applied here as `eb179ce` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.241 List Mailboxes in Settings — ca1d0e3
+  - Why: US-MAIL-01.
+  - Files: `src/renderer/src/screens/settings/MailboxesSection.tsx` (new), `src/renderer/src/screens/settings/sections.ts`, `tests/renderer/messages/mailboxes-section.test.tsx` (new)
+  - Depends on: P11.240
+  - Acceptance: After *Email*, for managers and partners, and only while mailboxes are read. The test covers a partner’s and a manager’s way through it.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/messages`; `npm run smoke`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): list Mailboxes in Settings`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `a7a271a`, applied here as `ca1d0e3` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.242 Offer the client whose email is answered first — e25bcb2
+  - Why: US-MAIL-04.
+  - Files: `src/shared/contracts/messages.ts`, `src/main/messages/match.ts`, `tests/main/messages/mail/take.test.ts`
+  - Depends on: P11.241
+  - Acceptance: A message that waits and answers an email of a client’s is offered to that client first, with that as the reason.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): offer the client whose email is answered first`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `cc3a80d`, applied here as `e25bcb2` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.243 Say why a message waits, and what it answers — c1977e9
+  - Why: US-MAIL-04.
+  - Files: `src/renderer/src/screens/messages/messagesKit.tsx`, `src/renderer/src/screens/messages/HeldMessageView.tsx`, `src/renderer/src/screens/messages/useAttachDialog.ts`
+  - Depends on: P11.242
+  - Acceptance: One sentence for each reason; what it answers, by its subject, its day and the client; an email the practice sent says whom it went to; and after attaching, that the email itself couldn’t be put in the folder.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/messages`; `npm run smoke`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): say why a message waits, and what it answers`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `2b0d45d`, applied here as `c1977e9` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.244 Say when the mail was checked, on the review list — f9168ed
+  - Why: US-MAIL-02.
+  - Files: `src/renderer/src/screens/messages/useReviewTab.ts`, `src/renderer/src/screens/messages/ReviewTabView.tsx`, `tests/renderer/messages/mail-on-review.test.tsx` (new)
+  - Depends on: P11.243
+  - Acceptance: A line under the list, with **Check now**, and what stands in the way when something does; not there while no mailbox is set up.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/messages`; `npm run smoke`
+  - Branch: `feat/email`
+  - Commit: `feat(messages): say when the mail was checked, on the review list`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `aa5d3e2`, applied here as `f9168ed` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.245 Set how much a client’s files may come to with one email — b5822eb
+  - Why: 08 §7.4.
+  - Files: `src/renderer/src/screens/settings/useEmailSection.ts`, `src/renderer/src/screens/settings/EmailSectionView.tsx`
+  - Depends on: P11.244
+  - Acceptance: In *Settings → Email*, for the SMTP server, which is the way files go. Not there, and nothing about it sent, while the app sends none.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/comms`; `npm run smoke`
+  - Branch: `feat/email`
+  - Commit: `feat(comms): set how much files may come to with one email`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `2eefdd2`, applied here as `b5822eb` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.246 Show a message’s files in a conversation — 98f7dde
+  - Why: US-MAIL-03.
+  - Files: `src/renderer/src/screens/comms/useTimeline.ts`, `src/renderer/src/screens/comms/TimelineView.tsx`
+  - Depends on: P11.245
+  - Acceptance: Each file that came or went, and the email itself, opened from there; one the client no longer has is only named.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/comms`; `npm run smoke`
+  - Branch: `feat/email`
+  - Commit: `feat(comms): show a message's files in a conversation`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8d17458`, applied here as `98f7dde` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.247 Choose a client’s files for an email — ae416ce
+  - Why: US-MAIL-05.
+  - Files: `src/renderer/src/screens/comms/useAttachedFiles.ts` (new), `src/renderer/src/screens/comms/AttachedFilesView.tsx` (new), `src/renderer/src/screens/comms/reply.ts` (new)
+  - Depends on: P11.246
+  - Acceptance: Found by name or folder, the newest first; what they come to, and that it is too much; how they go, said beside them, a sealed one’s ordinary copy included. `reply.ts` is what an answer starts from: whom it goes to, its subject, and the email it answers, quoted.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/email`
+  - Commit: `feat(comms): choose a client's files for an email`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `a0413ad`, applied here as `ae416ce` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.248 Send those files, and answer an email — e611249
+  - Why: The task before; US-MAIL-05, US-MAIL-06.
+  - Files: `src/renderer/src/screens/comms/useComposeDialog.ts`, `tests/repo/size-ratchet.test.ts`
+  - Depends on: P11.247
+  - Acceptance: An answer starts from the email; what is quoted isn’t something left to fill in, and isn’t a message by itself. What came of sending says whether files are to be dragged in, and whether the copy was kept.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/comms tests/repo`
+  - Branch: `feat/email`
+  - Commit: `feat(comms): send files with an email, and answer one`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `d144b52`, applied here as `e611249` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.249 Draw the files in the email dialog — bc6f4a0
+  - Why: The task before.
+  - Files: `src/renderer/src/screens/comms/ComposeDialog.tsx`, `src/renderer/src/screens/comms/ComposeDialogView.tsx`
+  - Depends on: P11.248
+  - Acceptance: Under the message, for an email alone.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/comms`; `npm run smoke`
+  - Branch: `feat/email`
+  - Commit: `feat(comms): draw the files in the email dialog`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `58955d4`, applied here as `bc6f4a0` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.250 Answer an email from the conversation — 6aa3355
+  - Why: US-MAIL-06.
+  - Files: `src/renderer/src/screens/comms/useClientConversation.ts`, `src/renderer/src/screens/comms/ClientConversationView.tsx`, `tests/renderer/comms/email-files.test.tsx` (new)
+  - Depends on: P11.249
+  - Acceptance: **Reply** on each email a client sent, while mailboxes are read. The conversation shows by itself an email that comes while it is open. The test covers the files, the answer and the limit.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/comms`; `npm run smoke`
+  - Branch: `feat/email`
+  - Commit: `feat(comms): answer an email from the conversation`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `d0c989e`, applied here as `6aa3355` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.251 Drive a mailbox from Settings to an answer in the built app — f5c8bda
+  - Why: `CLAUDE.md` (*Verification gates, exactly*).
+  - Files: `e2e/flows/mailbox.mjs` (new), `tsconfig.scripts.json`
+  - Depends on: P11.250
+  - Acceptance: Against two mail servers on this computer, over TLS with a certificate made for the run that only this copy of the app trusts: a wrong password is refused in words, the mailbox is added and checked; a client’s email is on their record with its file in *Incoming* and itself in *Correspondence*, as is what was sent from another program; a stranger’s waits, with why, and is made an enquiry; a newsletter is left; the client’s is answered with a file; and a second check brings nothing twice. No command changed anything on the server.
+  - Verify: `npx electron-vite build`; `npm run smoke -- --flows`
+  - Branch: `feat/email`
+  - Commit: `test(messages): drive a mailbox in the built app`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `85ebf2e`, applied here as `f5c8bda` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.252 Write mailboxes, and files with emails, into the guides — 9ed89fa
+  - Why: `01_PRD.md` §4.19.
+  - Files: `docs/USER-GUIDE.md`, `docs/ADMIN-GUIDE.md`, `docs/legal/PRIVACY-NOTICE.md` — documentation only
+  - Depends on: P11.251
+  - Acceptance: Setting one up, with where the common providers keep an app password; what is read, what is left and what waits; that nothing on the server changes and that a mailbox on a PC that is off isn’t read; answering, and sending files; what a partner should tell the practice’s people about emails of their own sent from a shared mailbox.
+  - Verify: `node scripts/secret-scan.mjs --all`
+  - Branch: `feat/email`
+  - Commit: `docs(messages): write mailboxes and files with emails into the guides`
+  - Note: *(31 Dec 2026)* Documents only in the Windows repository (`1578eea`): their text came here with the block's documents, `9ed89fa`.
+
+- [x] P11.253 List the block’s checks for a real mailbox, a real Windows PC and a real Mac — 9ed89fa
+  - Why: 08 §12.4.
+  - Files: `docs/RELEASING.md` — documentation only
+  - Depends on: P11.252
+  - Acceptance: §3e: a mailbox of the practice’s own provider, tried, checked and paused; an email with files in and out; a network that ends mid-check; the PC asleep for hours; the marks a file from an email has in Word and in Preview; the mail app’s window with files to drag, in Outlook and in Apple Mail.
+  - Verify: `node scripts/secret-scan.mjs --all`
+  - Branch: `feat/email`
+  - Commit: `docs(messages): list the block's checks for a real mailbox and real PCs`
+  - Note: *(31 Dec 2026)* Documents only in the Windows repository (`b18b9a5`): their text came here with the block's documents, `9ed89fa`.
+
+- [x] P11.254 Bring the specifications in line with email as built — 9ed89fa
+  - Why: `CLAUDE.md`; 08 §12.1.
+  - Files: `docs/01_PRD.md`, `docs/02_AppFlow.md`, `docs/03_UI_Spec.md`, `docs/04_TRD.md`, `docs/05_Schema.md`, `docs/DOMAINS.md`, `docs/08_Client_Files_Messages_Onboarding.md` — documentation only
+  - Depends on: P11.253
+  - Acceptance: Every *target* entry of this design read against the code and made *current*, or corrected; 08 §7 gains what was learnt.
+  - Verify: `npm test -- tests/docs`
+  - Branch: `feat/email`
+  - Commit: `docs(messages): bring the specifications in line with email as built`
+  - Note: *(31 Dec 2026)* Documents only in the Windows repository (`9f0ccc5`): their text came here with the block's documents, `9ed89fa`.
+
+- [x] P11.255 Review email in and out before it is switched on — 9ed89fa
+  - Why: As P11.70 for stage 1.
+  - Files: `docs/PASSES.md`, `docs/06_Plan.md` — documentation only
+  - Depends on: P11.254
+  - Acceptance: A clean-slate review, recorded as a *Review* pass: the code against 08 §7 and `01` to `05`; that nothing on a server can be changed; that no password, address, name or subject reaches a log; that a file goes to nobody but the client it belongs to; the two packages’ audit; the switch off changes nothing. Each deviation is filed as a lettered task and closed first.
+  - Verify: `git diff --stat <last-pass-commit> HEAD -- . ':!docs/PASSES.md'` before recording
+  - Branch: `feat/email`
+  - Commit: `docs(passes): record the review of email in and out`
+  - Note: *(31 Dec 2026)* Documents only in the Windows repository (`da6a9c4`): their text came here with the block's documents, `9ed89fa`.
 
 ## Parked until Phases 1 and 2 are complete
 

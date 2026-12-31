@@ -14,6 +14,7 @@ import type {
   CommStatus,
   CommsSummary,
   Communication,
+  CommunicationFile,
   ConversationFilter,
   ConversationList,
   ConversationRow,
@@ -26,7 +27,7 @@ import { daysBetween, formatCivilDate, todayInLondon, type CivilDate } from '@sh
 import { roleAtLeast, type Actor, type Role } from '@shared/domain/roles'
 import { SYSTEM_ACTOR } from '../../access/audit'
 import { completeSubject, handOverSubject, notify, type NotificationRecipient } from '../../access/notify'
-import { assertClientAccess, clientScopeSql } from '../../access/policy'
+import { assertClientAccess, clientScopeSql, personIdOf, type Doer } from '../../access/policy'
 import type { Db } from '../../db/connection'
 import { UserFacingError, notFound } from '../../ipc/errors'
 import { oneOf, optionalDate, optionalInteger, optionalOneOf, optionalText, record, requiredId, requiredText } from '../../ipc/input'
@@ -77,6 +78,9 @@ function followUp(r: Pick<CommRow, 'follow_up_on' | 'follow_up_done_at'>, today:
   return { state: daysLeft < 0 ? 'overdue' : 'due', daysLeft }
 }
 
+/** Written down by a person, who may put it right; a message that was sent, or read from a mailbox, is a record of what it said. */
+const isTyped = (r: Pick<CommRow, 'status' | 'message_id'>): boolean => r.status === 'logged' && r.message_id === null
+
 function toCommunication(r: CommRow, actor: Actor, today: CivilDate): Communication {
   const manager = roleAtLeast(actor.role, 'manager')
   const mine = r.author_id === actor.id
@@ -105,8 +109,24 @@ function toCommunication(r: CommRow, actor: Actor, today: CivilDate): Communicat
     author: person(r.author_id, r.author_name),
     createdAt: r.created_at,
     updatedAt: r.updated_at,
-    can: { change: r.status === 'logged' && (mine || manager), delete: mine || manager }
+    can: { change: isTyped(r) && (mine || manager), delete: mine || manager }
   }
+}
+
+/** What came or went with each of these, by its number. */
+function filesWith(db: Db, ids: readonly number[]): Map<number, CommunicationFile[]> {
+  const found = new Map<number, CommunicationFile[]>()
+  const rows = db
+    .prepare('SELECT communication_id, client_file_id, file_name, size_bytes, part FROM communication_files WHERE communication_id IN (SELECT value FROM json_each(?)) ORDER BY id')
+    .all(JSON.stringify(ids)) as Array<{ communication_id: number; client_file_id: number | null; file_name: string; size_bytes: number; part: CommunicationFile['part'] }>
+  for (const r of rows) found.set(r.communication_id, [...(found.get(r.communication_id) ?? []), { fileId: r.client_file_id, name: r.file_name, sizeBytes: r.size_bytes, part: r.part }])
+  return found
+}
+
+/** Records what came or went with a message. Run inside the change that writes the message, or says what became of it. */
+export function recordFilesWith(db: Db, id: number, files: ReadonlyArray<Omit<CommunicationFile, 'part'> & { part?: CommunicationFile['part'] }>, now: Date): void {
+  const add = db.prepare('INSERT INTO communication_files (communication_id, client_file_id, file_name, size_bytes, part, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+  for (const file of files) add.run(id, file.fileId, file.name, file.sizeBytes, file.part ?? 'file', now.toISOString())
 }
 
 function rowOf(db: Db, id: number): CommRow {
@@ -118,7 +138,8 @@ function rowOf(db: Db, id: number): CommRow {
 export function getCommunication(db: Db, actor: Actor, id: number, now: Date): Communication {
   const row = rowOf(db, id)
   assertClientAccess(db, actor, row.client_id)
-  return toCommunication(row, actor, todayInLondon(now))
+  const files = filesWith(db, [id]).get(id)
+  return { ...toCommunication(row, actor, todayInLondon(now)), ...(files ? { files } : {}) }
 }
 
 /** What an item is, for an audit summary: 'a call with', 'an email to', 'a note about'. */
@@ -218,7 +239,8 @@ export function clientTimeline(db: Db, actor: Actor, clientId: number, now: Date
   const client = clientFor(db, actor, clientId)
   const today = todayInLondon(now)
   const rows = db.prepare(`${SELECT} WHERE x.client_id = ? ORDER BY x.happened_at DESC, x.id DESC LIMIT ?`).all(clientId, TIMELINE_LIMIT) as CommRow[]
-  const items = rows.map((r) => toCommunication(r, actor, today))
+  const files = filesWith(db, rows.map((r) => r.id))
+  const items = rows.map((r) => ({ ...toCommunication(r, actor, today), ...(files.has(r.id) ? { files: files.get(r.id) } : {}) }))
   const followUps = items.filter((i) => i.followUpState === 'due' || i.followUpState === 'overdue').sort((a, b) => (a.followUpOn! < b.followUpOn! ? -1 : a.followUpOn! > b.followUpOn! ? 1 : a.id - b.id))
   const contacts = db
     .prepare('SELECT id, name, role, email, phone, mobile, is_primary FROM client_contacts WHERE client_id = ? ORDER BY is_primary DESC, name COLLATE NOCASE, id')
@@ -297,8 +319,9 @@ export function updateCommunication(db: Db, actor: Actor, req: unknown, now: Dat
   if (has(values, 'followUpOn')) next.follow_up_on = optionalDate(values.followUpOn, 'followUpOn', 'The follow-up date')
   const changes = onlyChanged(before as unknown as Row, next)
   const record_ = Object.keys(changes).filter((k) => k !== 'follow_up_on')
-  if (record_.length && before.status !== 'logged') {
-    throw new UserFacingError('conflict', 'A message sent from the app is a record of what went out, so its wording and details can’t be changed. Add a note instead, or change its follow-up.')
+  if (record_.length && !isTyped(before)) {
+    const which = before.status === 'logged' ? 'An email read from a mailbox is a record of what it said' : 'A message sent from the app is a record of what went out'
+    throw new UserFacingError('conflict', `${which}, so its wording and details can’t be changed. Add a note instead, or change its follow-up.`)
   }
   if (record_.length && before.author_id !== actor.id && !roleAtLeast(actor.role, 'manager')) {
     throw new UserFacingError('forbidden', `Only ${before.author_name ?? 'the person who logged it'}, a manager or a partner can change this item.`)
@@ -374,6 +397,37 @@ export interface MessageRecord {
   sentVia: SentVia
   templateKey: string | null
   followUpOn: CivilDate | null
+}
+
+/** A message as it was sent, from the review list or from a mailbox the app reads (src/main/messages/). */
+export interface MessageToFile {
+  clientId: number
+  channel: 'email' | 'whatsapp'
+  direction: CommDirection
+  subject: string | null
+  body: string
+  happenedAt: string
+  withWhom: string
+  /** What an email is known by, where it was read from a mailbox: an answer to it names it, and its words are then a record nobody changes. */
+  messageId: string | null
+}
+
+/**
+ * Puts a message in a client's conversation as it was sent, and gives its
+ * number. Run inside the change that says the message was dealt with. The app
+ * itself can do it, for one that is plainly a client's; then nobody is its
+ * author.
+ */
+export function fileMessage(db: Db, who: Doer, m: MessageToFile, now: Date): number {
+  const client = clientFor(db, who, m.clientId)
+  const values = {
+    client_id: m.clientId, channel: m.channel, direction: m.direction, subject: m.subject, body: m.body, status: 'logged',
+    happened_at: m.happenedAt, with_whom: m.withWhom.slice(0, COMMS_LIMITS.withWhom), message_id: m.messageId, author_id: personIdOf(who)
+  }
+  const id = insertRow(db, 'communications', values, who, now)
+  const row = rowOf(db, id)
+  auditChange(db, who, { action: 'comms.log', entity: 'communication', entityId: id, clientId: m.clientId, summary: `Logged ${describe(row)} ${client.client_name}`, after: row as unknown as Row }, now)
+  return id
 }
 
 /** Records a message as it goes out (the email service and WhatsApp call this); returns its id. */
