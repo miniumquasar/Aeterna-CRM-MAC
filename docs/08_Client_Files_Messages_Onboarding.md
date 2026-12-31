@@ -2,7 +2,7 @@
 
 **Product:** AETERNA CRM · **Document date:** 25 Dec 2026 · **Status:** **approved, not built.** The owner approved this plan on 25 Dec 2026 (OD-146, `docs/06_Plan.md`). It is the design reference for Phase 11 of the plan, as `07_Onboarding_Corrections.md` is for Phases 5 to 9. Nothing here exists in the code until its task in `06_Plan.md` is ticked; where this document says *today*, it was read from the code at `ebe4e7c`.
 
-> **In this repository (30 Dec 2026).** This is the Windows repository's document, carried here with each stage (OD-157): stage 1 (block 11B) on 30 December 2026 and stage 2 (block 11C) on 31 December. Where it says *this repository* or *here*, it means `Aeterna-CRM`. What a stage needed on a Mac is in `06_Plan.md`, in its block's own rows (P11.70ma to P11.70mn, P11.201ma).
+> **In this repository (30 Dec 2026).** This is the Windows repository's document, carried here with each stage (OD-157): stage 1 (block 11B) on 30 December 2026, stage 2 (block 11C) and stage 3 (block 11D) on 31 December. Where it says *this repository* or *here*, it means `Aeterna-CRM`. What a stage needed on a Mac is in `06_Plan.md`, in its block's own rows (P11.70ma to P11.70mn, P11.201ma).
 
 > **What this answers.** On 25 Dec 2026 the owner asked for three things as one programme: the client onboarding he had built as a separate platform, brought into this app; WhatsApp and email correspondence with clients, checked about every hour and filed under each client; and a file system for client documents that works from the app and from Finder or File Explorer. This document records what he decided, what the research found, how the parts fit and the order they are built in. Each block's own design task turns its section here into PRD stories, screens (`02_AppFlow.md`, `03_UI_Spec.md`), technical design (`04_TRD.md`), tables (`05_Schema.md`) and plan rows, the way P9.60 designed block 9G.
 
@@ -250,6 +250,32 @@ What building enquiries and the review list settled, where the sections above ha
 - Attachments need the SMTP method. With the default method, Open in mail app, the app opens the draft and shows the files in Finder or File Explorer to drag in, because a mail link can't carry attachments.
 - Every sent email is logged on the client, as today, and its copy is saved as an `.eml` file.
 
+#### What the design of stage 3 settled (P11.202, 31 Dec 2026)
+
+Where §7.1 to §7.4 left it open; `04_TRD.md` §9.22 has the detail.
+
+- **Partners** set mailboxes up; managers see them and check them. The password is typed again when the server or the user name changes.
+- **An open enquiry's emails are filed as a client's are**, on its timeline and in its folder. A lost one's aren't: they wait.
+- **What is left on the server and not kept:** what the practice's own people send each other, a blocked sender's, a newsletter from somebody nobody knows, and what was sent to somebody nobody knows. §7.3 had only the first match or the review list.
+- **A website's form** that sends as the practice goes by who its answer would go to.
+- **Several with one address:** the email is the client's whose email it answers, when it answers one; otherwise it waits.
+- **The email itself goes in *Correspondence* and its files in *Incoming***; what the practice sent goes in *Correspondence* with its files, and a file the client's folder has already isn't put there twice.
+- **Without client folders** the files go in the encrypted store and there is no `.eml`.
+- **Nothing is read while the client folders can't be reached** from the PC that has the data open: it waits on the server.
+- **An email over 60 MB** is held by its heading alone. The app's 200 MB for a file stays for files added by hand.
+- **Files go by the SMTP server only**, 20 at most; Microsoft 365 and Resend refuse them for now, and it is said in the dialog. Sealed files may be sent, and the dialog says they arrive as ordinary copies.
+- **One switch**, `mailboxes`, which needs the review list's.
+
+#### What building stage 3 settled (31 Dec 2026, P11.204 to P11.255)
+
+- **Try it** signs in and looks at the mailbox. Sending has a test of its own, in Settings → Email, as before.
+- **A new client's folder** is made for the first thing filed there, coming in or going out. Until then a client added since the last scan had none, and their first email waited for no reason anybody could see.
+- **The client whose email is answered** is offered first when a message waits, with that as the reason.
+- **Once an email is sent it stays sent.** When its copy can't be put in the folder, the person is told, and what it says is in the conversation.
+- **A mailbox paused, changed or removed while it is read** is left after the email that was on its way.
+- **What an email brought** has the tag Source / Email, the email itself among it.
+- **An address can be made up,** so nothing the app does by itself rests on what an email says, and the guide tells people to ring before they act on a change of bank details.
+
 ### 7.5 Group reminders by email (stage 4)
 
 - A person filters the client list by service, client type, status or manager, picks a template and sees a preview: who gets the message, and who is skipped and why (no address, or marked No group messages).
@@ -347,7 +373,7 @@ Nine stages, client folders and tags first (OD-156). Each stage is useful by its
 | 11A | 0. Clear the way | The decisions recorded; the unzipper override with its *Full check*; what else the audits report; the plan tools count Phase 11; the waiting fix branch `fix/key-and-temp-store` merged; this plan's product documents and block 11B's rows | 6 filed (P11.1 to P11.6) | On approval |
 | 11B | 1. Client folders and tags | The client-folders location, a folder per client, the index and its scans, tags, the Files tab and Files screen, open and show in Finder or File Explorer, the sealed store, backups that include the folders | 90 to 110; *(25 Dec 2026, P11.6)* 91 filed, P11.7 to P11.72 | After stage 0 |
 | 11C | 2. Enquiries and the review list | The Enquiries list with its folders, conversion to a client, and the review list, filled by hand until stage 3 feeds it | 60 to 75; *(30 Dec 2026, P11.72)* 131 filed, P11.73 to P11.203 | After stage 1 |
-| 11D | 3. Email in and out | Mailboxes by IMAP, the hourly check, matching and filing, sending with attachments | 110 to 130 | After stage 2 |
+| 11D | 3. Email in and out | Mailboxes by IMAP, the hourly check, matching and filing, sending with attachments | 110 to 130; *(31 Dec 2026, P11.202)* 54 filed, P11.204 to P11.257 | After stage 2 |
 | 11E | 4. Group reminders by email | Filtered groups, the preview, paced sending, bounces | 35 to 45 | After stage 3 |
 | 11F | 5. WhatsApp link | The trial, then linking, reading, filing and sending, and group reminders by WhatsApp | 90 to 115 | After the trial passes |
 | 11G | 6. Onboarding | The checklist, Chasers due, stalled steps, the gate with its override | 60 to 80 | After stage 2 |
