@@ -135,6 +135,8 @@ export interface ApiEvents {
   'messages.changed': { at: string }
   /** A mailbox was set up, changed or removed, or a check of them began or ended: what is shown of them is read again. */
   'mailboxes.changed': { at: string }
+  /** A group reminder was started, paused, went on or ended, or one of its emails went: what is shown of them is read again. */
+  'groupMessages.changed': { at: string }
   // ── end messages ──────────────────────────────────────────────────────────
 }
 
@@ -224,6 +226,7 @@ const EVENT_NAMES = {
   // ── messages ──
   'messages.changed': true,
   'mailboxes.changed': true,
+  'groupMessages.changed': true,
   // ── end messages ──
 } as const satisfies Record<EventName, true>
 
