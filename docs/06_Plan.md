@@ -45,8 +45,8 @@
 | 7 | Deadline corrections (after P2.53, or earlier for OD-29's and OD-55's set): the workbook's periods, the year in progress and the next year's deadlines, roll-forward after filing, stopping deadlines, deadlines by hand, editable accounting periods, health checks (`07_Onboarding_Corrections.md` §21–§24, §36) | 139 of 139 done |
 | 8 | The HMRC integration (after P2.53 and OD-30): sandbox foundation, agent authorisation, VAT (MTD), sync with a shadow run and a pilot group, Income Tax read-only, production readiness, documents (`07_Onboarding_Corrections.md` §25–§35) | 331 of 339 done |
 | 9 | The four ways to keep the practice's data and the closed database (07 Parts D to F): blocks 9A, 9B and 9D now (OD-113), 9G, the Mac app, now (OD-132), 9I, the Mac enhancements, now (OD-142), the later blocks when the owner says yes | 298 of 300 done |
-| 11 | Client files, messages and onboarding (the owner's approval of 25 Dec 2026, OD-146, recorded in the Windows repository), built there and carried here by patch, stage by stage (OD-157). Here so far: block 11A's tasks that clear the way for a *Full check*: the unzipper override, what it changed in the packed app, what else the audits reported, and the plan tools; and block 11B, client folders and tags (stage 1), behind its switch, off, with this repository's own rows for what it needs on a Mac *(30 Dec 2026)* | 199 of 199 done |
-| **All** | | **2020 of 2033 done** |
+| 11 | Client files, messages and onboarding (the owner's approval of 25 Dec 2026, OD-146, recorded in the Windows repository), built there and carried here by patch, stage by stage (OD-157). Here so far: block 11A's tasks that clear the way for a *Full check*: the unzipper override, what it changed in the packed app, what else the audits reported, and the plan tools; block 11B, client folders and tags (stage 1), behind its switch, off, with this repository's own rows for what it needs on a Mac *(30 Dec 2026)*; and block 11C, enquiries and the review list (stage 2), behind its own, off *(31 Dec 2026)* | 337 of 337 done |
+| **All** | | **2158 of 2171 done** |
 | Build order | The owner's actions A1–A20 and the stage steps S2.1–S7.3 (*Build order*) | 16 of 44 done |
 
 ---
@@ -258,7 +258,7 @@ This is the order to take every task in, with the owner's actions and the checks
 | **2. Corrections before P2.53** | Four import-report corrections, a fix to two tests tied to one date (P1.2a) and the merge of the stacked branches with a full check (P3.94c); pass 34's fixes (P3.94d to P3.94l, P1.2b, P1.2c), pass 40's (P3.94m to P3.94s), pass 43's (P3.94t to P3.94v) and pass 46's (P3.94w to P3.94y); HMRC and AML as two screens (P3.175 to P3.180, OD-63); P7.6, then OD-55's first fixes; the rest of OD-29's deadline set; OD-55's period fixes; then a release, the re-import and the health checks | 83 (83 done) | P8.107 (the first group, `P3.94a, P1.2a, P3.94b–P3.94k, P3.94t–P3.94y, P3.175a, P3.175, P3.176–P3.180a`, needs nothing) | S2.4 |
 | **H. The shortest path to HMRC** | OD-65, under OD-64: the tasks HMRC's tasks name; HMRC's foundation, agent authorisation, VAT and the sync; the Companies House watch with OD-66's schedule; then Income Tax read-only and the rest of Phase 8 that needs neither HMRC nor the owner | 424 (424 done) | After P3.180a | Its last branch's merge |
 | **9. Phase 9, blocks 9A, 9B, 9D, 9G and 9I** | 07 Parts D to F under OD-113: the sync-folder guard, the audit fix after a restore on another PC, the first run in the owner's order, the PC's own mode file and identity (unused), then the database closing after the last sign-out; then 9D, the network folder (way 2), behind `networkFolders`; then 9G, the Mac app for Apple silicon, signed ad hoc until A13 (OD-132). *(9 Dec 2026)* Was: "blocks 9A, 9B and 9D", without 9G; then 9I, the Mac enhancements (OD-142). *(11 Dec 2026)* Was: "blocks 9A, 9B, 9D and 9G", without 9I | 324 (322 done) | Now (the owner's yes of 16 Nov 2026, A10; 9D's of 24 Nov 2026; 9G's of 9 Dec 2026, OD-132; 9I's of 11 Dec 2026, OD-142) | P9.10's and P9.32's Installer passes (A11); P9.69's Mac Installer pass on the owner's M4 Max (A15); P9.59's with two PCs and the Mac on A14's NAS (A14, A15) |
-| **11. Phase 11, carried by patch** | The Windows repository's Phase 11 (OD-146), carried here by patch (OD-157). First block 11A's tasks that clear the way: the unzipper override (OD-134), what it changed in the packed app, the audits and the plan tools, on `chore/phase-11-clear-the-way`, stacked on the Close's branch so that the Close's *Full check* can pass. Then block 11B, client folders and tags, on `feat/client-folders` *(30 Dec 2026)* | 199 (199 done) | 28 Dec 2026 (OD-157) | The *Full check* of the Close with these tasks |
+| **11. Phase 11, carried by patch** | The Windows repository's Phase 11 (OD-146), carried here by patch (OD-157). First block 11A's tasks that clear the way: the unzipper override (OD-134), what it changed in the packed app, the audits and the plan tools, on `chore/phase-11-clear-the-way`, stacked on the Close's branch so that the Close's *Full check* can pass. Then block 11B, client folders and tags, on `feat/client-folders` *(30 Dec 2026)*, and block 11C, enquiries and the review list, on `feat/enquiries` *(31 Dec 2026)* | 337 (337 done) | 28 Dec 2026 (OD-157) | The *Full check* of the Close with these tasks |
 | **3. Foundation** | Phases 1 and 2, then their own release | 171 (171 done) | After S2.1 (now, while OD-29 is open: rule 6) | S3.1 |
 | **4. What the practice sees** | 4B Part A's history and the rest of the workbook corrections, then the second re-import; 4C Phase 3's groundwork and the splits of every screen a later stage changes; 4D OD-46: the year in progress, roll-forward, stops, deadlines by hand, accounting periods; 4E the rest of Part A, then Part B, then the third re-import | 285 (285 done) | P2.53, merged after S3.1 | S4.7 |
 | **5. HMRC in the sandbox** | The foundation, agent authorisation, VAT, sync and verification, the data readiness counts, Income Tax read-only, the second factor under OD-33 (b), the weekly regression, the HMRC guide, then the production application and its paperwork; under OD-65 the code is on the HMRC path, and only what waits for HMRC or the owner is left here | 6 (2 done) | Stage 4 done; OD-30 to OD-45 recorded; P8.101–P8.104 written | S5.4 |
@@ -275,7 +275,7 @@ Only the code spans are the order; the words around them say what each group is.
 - **Stage 2.** Done, by group: the import-report corrections (P3.94a, P1.2a, P3.94b, P3.94c); pass 34's fixes (P3.94d to P3.94l, P1.2b, P1.2c); pass 43's and pass 46's (P3.94t to P3.94y); HMRC and AML as two screens (P3.175a, P3.175 to P3.180a). The import-report corrections: first P1.2a, which fixes two tests that pass only on 27 Oct 2026, so that the full test run ("How to use this plan" rule 5) passes for P3.94b and every task after it; then P3.94b on P3.94a's branch, so that the two ship together; then P3.94c, which merges the stacked branches and runs the first full check since pass 18. Then the fixes, each group under the pass that found it: pass 34's, the plan's rules after the merge (P3.94d) and the smoke script and the screens pass 33 looked at, on one branch (P3.94e to P3.94k, OD-58); then pass 43's six, which the owner asked for next, on a branch of their own (P3.94t to P3.94v, OD-62), with pass 46's after them on that branch (P3.94w to P3.94y); then HMRC and AML as two screens, which the owner also asked for next, on a branch of their own (P3.175 to P3.180a, OD-63): `P3.94a, P1.2a, P3.94b–P3.94k, P3.94t–P3.94y, P3.175a, P3.175, P3.176–P3.180a`. Then the shortest path to HMRC (OD-65, the next bullet), and after it the rest of this stage (*Stage 2, continued*): the rest of pass 34's fixes, the import's read (P3.94l) and two tests that depend on their order (P1.2b, P1.2c); then pass 40's, on a branch started once HMRC and AML's has merged (P3.94m's *Branch*): the plan's lists (P3.94m), four screen fixes (P3.94n to P3.94q, OD-58), the smoke run's description and the documents (P3.94r, P3.94s).
 - **The shortest path to HMRC (OD-65), taken now.** OD-64 lifts the freeze for the HMRC integration and the Companies House watch, so these come straight after HMRC and AML's split: the tasks HMRC's tasks name (the foundation's schema, row types, value rules and permissions, the IPC errors and proxy, the records services in SQL, the deadline planner HMRC's dates feed, Part A's history flag and the data folder's lease), each as early as it is needed, with HMRC's foundation, agent authorisation, VAT and the sync (8A to 8D); then the Companies House watch, with OD-66's schedule (6B, P6.17a); then Income Tax read-only, the second factor and the HMRC guide (8E to 8G). Stage 0's HMRC documents (P8.101 to P8.104, P8.107) come before the code that names them. What waits for HMRC or the owner stays in Stages 5 to 7 (P8.91 to P8.94, P8.96 to P8.100, P8.1b, and P8.65c, which records from the sandbox the fixtures P8.65 builds from HMRC's published examples). The follow-ups batch 7's build agents reported (P1.40c and P1.40d, P8.1e to P8.1g, P8.16d, P8.17b, P8.18f, P8.29b to P8.29e) are the first of the path still to do: the two date-check fixes first, as data-integrity fixes, then the HMRC ones in their places. Batch 8's (P8.1h and P8.1i, which re-cut P8.1f; P8.41a, P8.42b, P8.46b and P8.47a) sit in their places too, and so do batch 9's (P8.47c, P8.56c, P8.56d, P8.58a, P8.58b and P8.59b), on one branch before the sync's notifications, previews and shadow mode. Batch 10's (P8.61b to P8.61d, P8.62d, P8.62e, P8.64c and P8.66b, on one branch before the verification suites; P6.16a and P6.16b before the Companies House schedule) sit in their places too; P8.65 was re-cut to HMRC's published examples, with P8.65c off the path. Batch 11's (P8.61e; P8.62f to P8.62h; P8.65e to P8.65k; P8.80a and P8.81a) sit in their places too, on `fix/hmrc-batch11-followups`. Batch 12's and 13's (P8.65m to P8.65s, after P8.65k; P8.95i and P8.95j, after P8.95d) sit in their places too, on `fix/hmrc-batch12-followups`. Pass 142's deviations (the clean-slate review since pass 46) sit in their places too: P7.18e, P1.28a to P1.28e, P1.51b and P1.16g (whose entry sits in 1C) on `fix/review-142-foundation`; P8.11b, P8.16e, P8.18g, P8.28c, P8.29g, P8.29h, P8.38a, P8.42c and P8.45d on `fix/review-142-hmrc`; P8.55a, P8.58c, P8.59c to P8.59h, P8.60c, P8.60d, P8.61f, P8.63f to P8.63m, P8.64d, P8.65t to P8.65w and P8.80b on `fix/review-142-hmrc-sync` (P8.80b comes after the Income Tax planner it needs, so that branch is met again there); P6.17c and P6.17d on `fix/review-142-screens`; and the documents, P8.105a to P8.105i, last, on `fix/review-142-docs`. The tasks the owner's ruling on OD-68 to OD-80 needs (10 Nov 2026) sit in their places too, each decision on its own branch: P8.45e to P8.45i on `feat/od-68-vat-drafts`; P8.59i to P8.59k on `fix/od-72-identity-column`; P8.62i to P8.62p, which let a VAT client be confirmed and fed in production, on `fix/od-78-vat-identity`; P8.63n to P8.63q on `fix/od-71-rejected-held`; P8.65x and P8.65y on `fix/od-80-withdrawn-accept`; P8.83b to P8.83d on `feat/od-74-itsa-identity`; P8.83e to P8.83i on `feat/od-73-biss`; P8.95k and P8.95l on `fix/od-75-wrong-code-label`; and P8.105j on `docs/od-76-migration-pairs`. Pass 142 also found Stage 0's P8.102 to P8.104 still open behind the code they describe, so the next batch takes them first, as its prelude. One branch is open at a time: when the next task's branch differs, the open one merges with its *Full check* (OD-64), and a branch name met again starts again from the integration branch, as rule 7 allows: `P7.21–P7.23, P7.25, P7.25a, P7.7–P7.7b, P7.18, P7.18a, P7.18e, P1.25, P1.26, P1.28, P1.28a, P1.28b, P1.28c, P1.28d, P1.28e, P1.33–P1.39, P1.40a, P1.40, P1.40b, P1.40c, P1.40d, P1.40e, P1.42–P1.47a, P1.51–P1.55, P1.16g, P1.16h, P1.16ha, P2.6–P2.8b, P2.13–P2.19, P5.2, P5.2a, P7.25c, P7.25d, P7.28, P7.28a, P7.20, P7.29, P7.29c, P6.1, P6.2, P6.2a, P6.2e, P8.20, P8.1, P8.1a, P8.1aa, P8.1c, P8.1ca, P8.1d, P8.2–P8.14b, P8.1e, P8.1h, P8.1i, P8.1f, P8.1g, P8.15–P8.19, P8.21–P8.41a, P8.46–P8.47, P8.47b, P8.47a, P8.47c, P8.48, P8.42–P8.45i, P8.51–P8.59g, P8.59ha, P8.59hc, P8.59h, P8.59hb, P8.59i, P8.59j, P8.59k, P8.60a, P8.60, P8.60b, P8.60c, P8.60ca, P8.60d, P8.61–P8.62p, P8.64, P8.63–P8.63q, P8.64a, P8.64b, P8.64c, P8.64d, P8.66, P8.66a, P8.66b, P8.65–P8.65b, P6.11–P6.12a, P6.14–P6.16b, P6.13, P6.17, P6.17a, P6.17b, P6.17c, P6.17d, P8.71–P8.83i, P8.95–P8.95l, P8.105, P8.105a, P8.105b, P8.105c, P8.105d, P8.105e, P8.105f, P8.105g, P8.105h, P8.105i, P8.105j`.
 - **Stage 9. Phase 9's blocks 9A, 9B, 9D, 9G and 9I (OD-113, OD-132, OD-142), taken now.** The owner's yes of 16 Nov 2026 (A10) lifts the freeze for 9A and 9B, his yes of 24 Nov 2026 for 9D, his yes of 9 Dec 2026 for 9G, and his yes of 11 Dec 2026 for 9I, so they come straight after the HMRC path. First the records, then 9A's guard, audit fix and first-run question, the PC's mode file and identity, and 9A's switch: `P9.1, P9.20, P9.40, P9.40a, P9.40b, P9.40c, P9.40d, P9.2, P9.3, P9.4, P9.6, P9.8–P9.8b, P9.9, P9.9a, P6.9a–P6.9h, P9.41, P9.42, P9.10, P9.10b, P9.9b, P9.9c`. Then 9B, P2.50a (done) before the controller that relies on it: `P9.21–P9.28, P2.50a, P9.29–P9.32`. The Installer passes of P9.10 and P9.32 are A11. Then 9D, on the owner's yes of 24 Nov 2026 (OD-113), once P9.40d (with the records above) names it in `CLAUDE.md`: the safe lease, the key on each PC and the licence's shared copies; start-up's choices, the in-use window (P6.3 to P6.3b, done) with its *Checking…* state, and the strict lease at start-up; losing the folder (the lease gate, wake and job checks, an I/O error); the audit log in stretches and older data refused; letting the folder go at the last sign-out, and the second lock; the network-folder channels, question 2, the first run's network folder and the Settings block; the NAS guide, the way-2 privacy notice and the records: `P9.43, P9.44, P9.45, P9.45a, P9.46, P9.47, P9.47a, P9.48, P6.3, P6.3a, P6.3b, P6.3c, P6.3d, P9.49, P9.49a, P9.49b, P9.50, P9.50a, P9.51, P9.51a, P9.54, P9.54a, P9.54b, P9.52, P9.52a, P9.52b, P9.52c, P9.53, P9.55, P9.55a, P9.55b, P9.55c, P9.55d, P9.55e, P9.56, P6.4, P6.4a, P6.5, P6.5a, P6.6, P6.6a, P9.57, P9.57a, P6.7, P6.7a, P6.8, P9.58, P6.33`. Then 9G, on the owner's yes of 9 Dec 2026 (OD-132): the records; the Apple-silicon disk image, its builds and checks on a Mac and here; the Mac's run-time fixes; the words and keys a Mac user expects; the window for the Pro Display XDR and the Mac's scalings, and full screen; Display P3 for the status tones; then the Mac Installer pass on the owner's M4 Max: `P9.60, P9.61, P9.61a, P9.62, P9.62a, P9.62b, P9.62c, P9.62d, P9.63, P9.63a, P9.63b, P9.63c, P9.63d, P9.63e, P9.64, P9.64a, P9.64b, P9.65, P9.65a, P9.65b, P9.65c, P9.66, P9.66a, P9.66b, P9.67, P9.67a, P9.67b, P9.67c, P9.67d, P9.67e, P9.67f, P9.67g, P9.68, P9.68a, P9.68b, P9.68c, P9.68d, P9.68e, P9.68f, P9.68g, P9.68h, P9.68i, P9.68j, P9.68k, P9.68l, P9.68m, P9.68n, P9.68o, P9.68p, P9.68q, P9.68r, P9.68s, P9.69`. Then 9I, on the owner's yes of 11 Dec 2026 (OD-142), its five code lanes side by side after the records, listed here lane by lane: the records, `P9.70`; lane A, the shell (the right-click menu, the window, the menus, the Dock, start-up, links and the Backups screen), `P9.71–P9.71h`, `P9.71j–P9.72u`; lane B, documents and the new channels, with the Microsoft sign-in's return to the front, `P9.73–P9.73c`, `P9.71i`, `P9.73d–P9.73ab`; lane C, the look, `P9.74–P9.74zd`; lane D, performance and power, `P9.75–P9.75l`; lane E, notices and security, `P9.76–P9.76r`; then the guides and the Close's preparation in this repository (P9.77b, the size splits P9.77c to P9.77nb (*(13 Dec 2026, pass 366, review F1)* was "P9.77c to P9.77n") and the plan runner's main line, P9.77o, OD-144; *(13 Dec 2026, pass 366)* was "then the guides"; P9.77o lets the plan runner tick tasks here), `P9.77, P9.77a, P9.77b, P9.77c, P9.77d, P9.77e, P9.77f, P9.77g, P9.77h, P9.77i, P9.77j, P9.77k, P9.77l, P9.77m, P9.77n, P9.77na, P9.77nb, P9.77o, P9.77oa, P9.77ob, P9.77oc, P9.77od, P9.77oe, P9.77of, P9.77og, P9.77oh, P9.77oi`. Then 9D's switch, whose Installer pass with two PCs and the owner's Mac on A14's NAS waits for A14, A15 and P9.69: `P9.59`. *(9 Dec 2026)* Was: "Phase 9's blocks 9A, 9B and 9D (OD-113), taken now.", without 9G, and 9D's last sentence ended "and the records; then the switch, whose Installer pass with two PCs on A14's NAS waits for A14 and A15", its list ending with P9.59 straight after P6.33. *(11 Dec 2026)* Was: "Phase 9's blocks 9A, 9B, 9D and 9G (OD-113, OD-132), taken now.", without 9I, and 9G's list was followed straight by 9D's switch.
-- **Stage 11. Phase 11 (OD-146), carried from the Windows repository by patch (OD-157).** Block 11A's tasks that clear the way, on `chore/phase-11-clear-the-way`, stacked on `fix/mac-close-prep`: `P11.2, P11.2a, P11.2b, P11.3, P11.3a, P11.4`. P11.3a is this repository's own, found by the branch's first *Full check* here; so is P11.2c, found by the first run of the tests on a Mac and built on `fix/tests-on-a-mac`: `P11.2c`. Block 11B, client folders and tags, on `feat/client-folders` (30 Dec 2026), its switch off: `P11.7, P11.8, P11.8a, P11.8aa, P11.8ab, P11.8b, P11.8ba, P11.8bb, P11.8c, P11.8d, P11.9, P11.9a, P11.9b, P11.10, P11.11, P11.12, P11.13, P11.14, P11.14a, P11.15, P11.15a, P11.14b, P11.15b, P11.16, P11.16a, P11.16b, P11.17, P11.17a, P11.18, P11.18a, P11.18b, P11.19, P11.19a, P11.20, P11.21, P11.22, P11.23, P11.24, P11.24a, P11.24b, P11.24c, P11.25, P11.26, P11.27, P11.28, P11.28a, P11.28b, P11.28ba, P11.28c, P11.29, P11.29a, P11.29b, P11.29c, P11.30, P11.30a, P11.31, P11.31a, P11.31b, P11.32, P11.33, P11.34, P11.34a, P11.34b, P11.34c, P11.35, P11.36, P11.36a, P11.37, P11.38, P11.38a, P11.38b, P11.39, P11.39a, P11.40, P11.40a, P11.41, P11.41a, P11.42, P11.42a, P11.43, P11.43a, P11.43c, P11.43b, P11.44, P11.44a, P11.44b, P11.45, P11.45a, P11.46, P11.46a, P11.46b, P11.47, P11.47a, P11.47b, P11.48, P11.48a, P11.49, P11.49a, P11.49b, P11.50, P11.50a, P11.50b, P11.51, P11.51a, P11.51b, P11.51c, P11.51d, P11.52, P11.52a, P11.53, P11.53a, P11.53b, P11.53c, P11.53d, P11.54, P11.54a, P11.54b, P11.55, P11.55a, P11.56, P11.56a, P11.57, P11.57a, P11.58, P11.58a, P11.58b, P11.59, P11.59a, P11.59c, P11.59b, P11.59d, P11.60, P11.60a, P11.61, P11.61d, P11.61a, P11.61e, P11.61f, P11.61b, P11.61c, P11.62, P11.62a, P11.63c, P11.63d, P11.63, P11.63a, P11.63b, P11.63e, P11.64, P11.64a, P11.64b, P11.64c, P11.65, P11.65c, P11.65d, P11.65e, P11.65f, P11.65a, P11.65l, P11.65g, P11.65h, P11.65i, P11.65b, P11.65j, P11.65k, P11.66b, P11.66, P11.66a, P11.67, P11.68, P11.69, P11.70, P11.70a, P11.70b, P11.70c, P11.70d, P11.70e, P11.70f, P11.70ma, P11.70mb, P11.70mc, P11.70md, P11.70me, P11.70mf, P11.70mg, P11.70mh, P11.70mi, P11.70mj, P11.70mk, P11.70ml, P11.70mm, P11.70mn`. P11.70ma to P11.70mn are this repository's own. The other tasks of 11A are the Windows repository's own records and are not carried; each later block is carried when its stage is finished and switched on there.
+- **Stage 11. Phase 11 (OD-146), carried from the Windows repository by patch (OD-157).** Block 11A's tasks that clear the way, on `chore/phase-11-clear-the-way`, stacked on `fix/mac-close-prep`: `P11.2, P11.2a, P11.2b, P11.3, P11.3a, P11.4`. P11.3a is this repository's own, found by the branch's first *Full check* here; so is P11.2c, found by the first run of the tests on a Mac and built on `fix/tests-on-a-mac`: `P11.2c`. Block 11B, client folders and tags, on `feat/client-folders` (30 Dec 2026), its switch off: `P11.7, P11.8, P11.8a, P11.8aa, P11.8ab, P11.8b, P11.8ba, P11.8bb, P11.8c, P11.8d, P11.9, P11.9a, P11.9b, P11.10, P11.11, P11.12, P11.13, P11.14, P11.14a, P11.15, P11.15a, P11.14b, P11.15b, P11.16, P11.16a, P11.16b, P11.17, P11.17a, P11.18, P11.18a, P11.18b, P11.19, P11.19a, P11.20, P11.21, P11.22, P11.23, P11.24, P11.24a, P11.24b, P11.24c, P11.25, P11.26, P11.27, P11.28, P11.28a, P11.28b, P11.28ba, P11.28c, P11.29, P11.29a, P11.29b, P11.29c, P11.30, P11.30a, P11.31, P11.31a, P11.31b, P11.32, P11.33, P11.34, P11.34a, P11.34b, P11.34c, P11.35, P11.36, P11.36a, P11.37, P11.38, P11.38a, P11.38b, P11.39, P11.39a, P11.40, P11.40a, P11.41, P11.41a, P11.42, P11.42a, P11.43, P11.43a, P11.43c, P11.43b, P11.44, P11.44a, P11.44b, P11.45, P11.45a, P11.46, P11.46a, P11.46b, P11.47, P11.47a, P11.47b, P11.48, P11.48a, P11.49, P11.49a, P11.49b, P11.50, P11.50a, P11.50b, P11.51, P11.51a, P11.51b, P11.51c, P11.51d, P11.52, P11.52a, P11.53, P11.53a, P11.53b, P11.53c, P11.53d, P11.54, P11.54a, P11.54b, P11.55, P11.55a, P11.56, P11.56a, P11.57, P11.57a, P11.58, P11.58a, P11.58b, P11.59, P11.59a, P11.59c, P11.59b, P11.59d, P11.60, P11.60a, P11.61, P11.61d, P11.61a, P11.61e, P11.61f, P11.61b, P11.61c, P11.62, P11.62a, P11.63c, P11.63d, P11.63, P11.63a, P11.63b, P11.63e, P11.64, P11.64a, P11.64b, P11.64c, P11.65, P11.65c, P11.65d, P11.65e, P11.65f, P11.65a, P11.65l, P11.65g, P11.65h, P11.65i, P11.65b, P11.65j, P11.65k, P11.66b, P11.66, P11.66a, P11.67, P11.68, P11.69, P11.70, P11.70a, P11.70b, P11.70c, P11.70d, P11.70e, P11.70f, P11.70ma, P11.70mb, P11.70mc, P11.70md, P11.70me, P11.70mf, P11.70mg, P11.70mh, P11.70mi, P11.70mj, P11.70mk, P11.70ml, P11.70mm, P11.70mn`. P11.70ma to P11.70mn are this repository's own. The other tasks of 11A are the Windows repository's own records and are not carried; each later block is carried when its stage is built there, its switch off, and the switch follows once the owner's checks have passed (08 §12.3). Block 11C, enquiries and the review list, on `feat/enquiries` (31 Dec 2026), its switch off: `P11.73, P11.74, P11.75, P11.76, P11.77, P11.78, P11.79, P11.80, P11.81, P11.82, P11.83, P11.84, P11.85, P11.86, P11.87, P11.88, P11.89, P11.89a, P11.89b, P11.90, P11.91, P11.92, P11.93, P11.94, P11.95, P11.96, P11.97, P11.98, P11.99, P11.100, P11.101, P11.102, P11.102a, P11.103, P11.104, P11.105, P11.106, P11.107, P11.108, P11.109, P11.110, P11.111, P11.112, P11.113, P11.114, P11.115, P11.116, P11.117, P11.118, P11.119, P11.120, P11.121, P11.122, P11.123, P11.124, P11.125, P11.125a, P11.126, P11.127, P11.128, P11.129, P11.130, P11.131, P11.132, P11.133, P11.134, P11.135, P11.136, P11.137, P11.138, P11.139, P11.140, P11.141, P11.142, P11.143, P11.144, P11.145, P11.146, P11.147, P11.148, P11.149, P11.150, P11.151, P11.152, P11.153, P11.154, P11.155, P11.156, P11.157, P11.158, P11.159, P11.160, P11.161, P11.162, P11.163, P11.164, P11.165, P11.166, P11.167, P11.168, P11.169, P11.170, P11.171, P11.172, P11.173, P11.174, P11.175, P11.176, P11.177, P11.178, P11.178a, P11.178b, P11.178c, P11.179, P11.180, P11.181, P11.182, P11.183, P11.184, P11.185, P11.186, P11.187, P11.188, P11.189, P11.190, P11.191, P11.192, P11.193, P11.194, P11.195, P11.196, P11.197, P11.197a, P11.198, P11.199, P11.200, P11.201, P11.201ma`.
 - **Stage 2, continued.** The import's read, the two tests and pass 40's fixes, as above: `P3.94l, P1.2b, P1.2c, P3.94m–P3.94s, P3.111a, P3.111b`. P7.6, the one correction that changes a decision of the deadline engine, so that the single planner's golden output includes it: `P7.6, P7.6a`. OD-55's first fixes, so that every later change retires a touched deadline instead of deleting it: `P7.23a–P7.24, P7.25b`. The rest of OD-29's deadline set: `P7.1, P7.2, P7.2a, P7.3, P7.3a, P7.4–P7.5, P7.8–P7.11, P7.14–P7.14b, P7.17, P7.18d, P7.18da, P7.19`. OD-55's period fixes: `P7.26, P7.26a, P7.26c, P7.27, P7.33`. Then S2.1 to S2.4.
 - **Stage 3.** Phases 1 and 2 (P1.2 and P1.3 are done; P1.1, P1.16a and P1.16b are in Stage 0, P1.2a in Stage 2, P1.3b to P1.3g in 6A after P4.1, whose test of the scan they extend), with the one Phase 3 ratchet that waits only for Phase 2's contract-logic move: `P1.2, P1.3, P1.3a, P1.4–P1.16, P1.16i–P1.16r, P1.17–P1.24, P1.27, P1.29–P1.32, P1.41, P1.41a, P1.41b, P1.41c, P1.41d, P1.41e, P1.41f, P1.41g, P1.50, P1.48, P1.49, P1.56–P2.5, P2.9–P2.12c, P2.20–P2.40b, P3.171, P3.171a, P2.41–P2.50, P2.50b–P2.50e, P2.51–P2.53` (P2.50a is in Stage 9). Then S3.1.
 - **Stage 4.**
@@ -23292,6 +23292,1393 @@ Stage 1 of the combined plan (08 §5): a folder of ordinary files for each clien
   - Branch: `feat/client-folders`
   - Commit: `feat(files): show the Mac’s icons and the drag on the Files tab`
   - Note: *(30 Dec 2026)* `6196df2`. Three cases: the icons and the drag, a scan filed, and Windows.
+
+### 11C. Enquiries and the review list (carried 31 Dec 2026)
+
+Stage 2 of the combined plan (08 §6): people who have asked about the practice's services and are not clients, each with a folder and a timeline, turned into a client once or erased; and the review list, where messages from senders the app can't place wait, encrypted, until a person decides. It is behind the switch `enquiries`, off here as there (`AETERNA_ENQUIRIES=1` for a copy run from source, beside `AETERNA_CLIENT_FOLDERS=1`). The 137 rows below are the Windows plan's, in its order: 133 with code, applied one by one, and 4 of documents, whose text came with the block's documents in one commit. Three of the commits met a line this repository had changed. After them comes one row of this repository's own. The stage's switch (P11.203 there) is not here yet: it waits for the owner's checks on a real PC and on his Mac (`RELEASING.md` §3d).
+
+- [x] P11.73 Let a test name one Phase 11 switch — f86dbbc
+  - Why: A second switch would otherwise have to be written into every test that sets the first (28 files).
+  - Files: `src/main/files/switch.ts`, `tests/main/files/switch.test.ts`, `tests/main/files/page-switches.test.ts`
+  - Depends on: — (and tasks that are the Windows repository’s alone)
+  - Acceptance: `setFilesSwitches()` takes the switches a test names and leaves the rest as they are built, frozen; `requireClientFolders()` asks only for the switch it reads; the two tests compare with the constants and the one switch changed. Nothing the app does changes.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/enquiries`
+  - Commit: `refactor(files): let a test name one Phase 11 switch`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `80b5339`, applied here as `f86dbbc` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.74 Hold the bridge’s and the page’s switches whatever their number — 34831f3
+  - Why: The task before.
+  - Files: `tests/preload/bridge.test.ts`, `tests/renderer/files/switches.test.ts`
+  - Depends on: P11.73
+  - Acceptance: Both compare with every switch off, or with the constants, and the one they change.
+  - Verify: `npm run gate`; `npm test -- tests/preload tests/renderer/files`
+  - Branch: `feat/enquiries`
+  - Commit: `test(files): hold the page's switches whatever their number`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `dc0deb2`, applied here as `34831f3` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.75 Hold the Settings list and the Files list whatever the number of switches — 684f263
+  - Why: Split from the task before under plan rule 2.
+  - Files: `tests/renderer/files/client-folders-section.test.tsx`, `tests/renderer/files/files-tab.test.tsx`
+  - Depends on: P11.74
+  - Acceptance: As the task before.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`
+  - Branch: `feat/enquiries`
+  - Commit: `test(files): hold the screens' lists whatever the number of switches`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `6333dc3`, applied here as `684f263` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.76 Add the `enquiries` switch, off — cc7e20b
+  - Why: OD-146 (2): each stage merges behind a switch that is off. One switch covers the Enquiries list and the review list, because neither is of use without the other.
+  - Files: `src/shared/files-and-messages.ts`, `src/main/files/switch.ts`, `tests/shared/files/switches.test.ts`
+  - Depends on: P11.75
+  - Acceptance: `FilesAndMessagesSwitches` gains `enquiries`, off, with what it guards; `SWITCH_OVERRIDES` names the variable that turns each switch on for a copy run from source (`AETERNA_ENQUIRIES=1`); the page’s argument tells both; an installed copy ignores either variable and says so once; `requireEnquiries()` refuses in words while it is off. Neither switch turns the other on.
+  - Verify: `npm run gate`; `npm test -- tests/shared/files tests/main/files`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): add the enquiries switch, off`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `e128eb1`, applied here as `cc7e20b` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.77 Read the switch in the page and under Node — d7ce45f
+  - Why: P11.8c’s reader knew one variable.
+  - Files: `src/renderer/src/lib/switches.ts`, `tests/renderer/files/switches.test.ts`, `tests/main/files/switch.test.ts`
+  - Depends on: P11.76
+  - Acceptance: `currentSwitches()` reads both variables under Node, where the smoke test imports the registries, and neither in a page. The main process’s test covers the second variable, alone and with the first, ignored in an installed copy, and with a value that isn’t 1.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files tests/main/files/switch.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): read the enquiries switch in the page`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `0c4c20b`, applied here as `d7ce45f` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.78 Say what an enquiry is, for both processes — 8730a51
+  - Why: 08 §6; US-ENQ-01 to US-ENQ-06.
+  - Files: `src/shared/domain/intake.ts` (new), `tests/shared/intake/domain.test.ts` (new)
+  - Depends on: P11.77
+  - Acceptance: The statuses with their words, tones and the moves a person may make (any open one to any other, to Lost, and back from it; Won only by converting); the sources; why one is lost; the kinds of timeline entry, which are the channels of a client’s communications and *step*; the period a lost one is kept (90 days, 30 to 365) and the day that gives; the limits.
+  - Verify: `npm run gate`; `npm test -- tests/shared/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): say what an enquiry is, for both processes`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `1376916`, applied here as `8730a51` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.79 Say what a held message is, for both processes — e946754
+  - Why: 08 §6 (*The review list*), §7.3; US-MSG-01 to US-MSG-05. Blocks 11D and 11F feed the same list, so the words name both channels from the start.
+  - Files: `src/shared/domain/messages.ts` (new), `tests/shared/messages/domain.test.ts` (new)
+  - Depends on: P11.78
+  - Acceptance: The channels, states and sources; `senderKey()`, one key for one sender: an address without regard to case, a name or brackets, and a number with its country code, a UK one written 0, 0044 or +44 alike; `isProgramFile()`, by the ending as Windows would read it; the period (90 days, 7 to 365); the limits.
+  - Verify: `npm run gate`; `npm test -- tests/shared/messages`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): say what a held message is, for both processes`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `e0124d6`, applied here as `e946754` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.80 Start the intake domain — ad49fd2
+  - Why: As P11.8: each commit stands by itself, so a domain starts empty, is wired in, and gains each channel with its handler and its test.
+  - Files: `src/shared/contracts/intake.ts` (new), `src/main/ipc/intake.ts` (new)
+  - Depends on: P11.79
+  - Acceptance: The contract and the handlers file, with no channel yet. Nothing imports them.
+  - Verify: `npm run gate`; `npm test -- tests/contract.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): start the intake domain`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f9386a6`, applied here as `ad49fd2` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.81 Start the messages domain — 50df551
+  - Why: The task before.
+  - Files: `src/shared/contracts/messages.ts` (new), `src/main/ipc/messages.ts` (new)
+  - Depends on: P11.80
+  - Acceptance: As the intake domain.
+  - Verify: `npm run gate`; `npm test -- tests/contract.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): start the messages domain`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `08ff722`, applied here as `50df551` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.82 Wire both domains into the contract and the registrars — 87ddc25
+  - Why: `DOMAINS.md`.
+  - Files: `src/shared/ipc/contract.ts`, `src/main/ipc/register-all.ts`
+  - Depends on: P11.81
+  - Acceptance: `ApiContract`, `CHANNEL_TABLES`, the composed table and `DOMAIN_REGISTRARS` gain `intake` and `messages`, after `files`. No channel is added.
+  - Verify: `npm run gate`; `npm test -- tests/contract.test.ts tests/main/registry.test.ts tests/main/access-matrix.test.ts tests/main/malformed-input.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): wire the intake and messages domains in`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5b8e873`, applied here as `87ddc25` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.83 Hold the files tables’ test to its own range — c8557de
+  - Why: It held that no domain’s range is above 1399, which the next tasks end. As P11.8d.
+  - Files: `tests/main/files/tables.test.ts`
+  - Depends on: P11.82
+  - Acceptance: It holds that every other range is apart from 1300 to 1399.
+  - Verify: `npm run gate`; `npm test -- tests/main/files/tables.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `test(files): hold the files tables' test to its own range`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `03e95e5`, applied here as `c8557de` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.84 Write the enquiries’ migration — f90da90
+  - Why: 08 §6; `05_Schema.md` §6.7.9 and §6.7.10.
+  - Files: `src/main/db/migrations/1400_intake/1401_enquiries.ts` (new), `src/main/db/migrations/1400_intake/index.ts` (new)
+  - Depends on: P11.83
+  - Acceptance: `enquiries` and `enquiry_entries` as `05_Schema.md` has them, STRICT, each with its instant triggers (OD-9). `enquiries.folder_id` points at `file_folders`, whose kind `enquiry` has waited for it since 1301. Not applied yet.
+  - Verify: `npm run gate`; `npm test -- tests/main/migrate.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): write the enquiries migration`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `99927c2`, applied here as `f90da90` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.85 Apply it, and describe both tables — 4f4baba
+  - Why: OD-76: a migration and its description are one unit; this is the task that changes the schema.
+  - Files: `src/main/db/migrations/index.ts`, `src/shared/contracts/import-dictionary.ts`, `tests/main/schema-enums.test.ts`; `src/main/db/schema.generated.ts` (regenerated)
+  - Depends on: P11.84
+  - Acceptance: `MIGRATION_GROUPS` gains *intake*, 1400 to 1499. Both tables are described, for managers and partners in the Data explorer; every CHECK list matches its constant.
+  - Verify: `npm run gate`; `npm test -- tests/main/migrate.test.ts tests/main/schema.test.ts tests/main/schema-generated.test.ts tests/main/schema-enums.test.ts tests/main/import/explorer.test.ts tests/docs`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): add the enquiries tables`
+  - Documents in the same commit: `05_Schema.md` (§4, §5.2, §6.7.9, §6.7.10), `04_TRD.md` §7
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `007b2c2`, applied here as `4f4baba` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.86 Test what the enquiries’ tables hold — 3750485
+  - Why: Split from the task before under plan rule 2.
+  - Files: `tests/main/intake/tables.test.ts` (new)
+  - Depends on: P11.85
+  - Acceptance: The range; two STRICT tables and nothing else changed; the triggers; each CHECK, both ways; what goes with what when a client, a folder, an enquiry or a person is removed.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `test(intake): hold what the enquiries tables take and refuse`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `3d5e969`, applied here as `3750485` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.87 Write the messages’ migration — 99228f7
+  - Why: 08 §6, §7.3; `05_Schema.md` §6.7.11 to §6.7.13.
+  - Files: `src/main/db/migrations/1500_messages/1501_messages.ts` (new), `src/main/db/migrations/1500_messages/index.ts` (new)
+  - Depends on: P11.86
+  - Acceptance: `messages`, `message_files` and `message_senders` as `05_Schema.md` has them. One outside id is held once for its channel. A dismissed message can hold no sender, subject, text or time: a CHECK says so. Not applied yet.
+  - Verify: `npm run gate`; `npm test -- tests/main/migrate.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): write the messages migration`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `0d2e954`, applied here as `99228f7` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.88 Apply it, and describe the three tables — 5151e05
+  - Why: OD-76.
+  - Files: `src/main/db/migrations/index.ts`, `src/shared/contracts/import-dictionary.ts`, `tests/main/schema-enums.test.ts`; `src/main/db/schema.generated.ts` (regenerated)
+  - Depends on: P11.87
+  - Acceptance: `MIGRATION_GROUPS` gains *messages*, 1500 to 1599. The three tables are described, for managers and partners, who are the review list’s readers.
+  - Verify: `npm run gate`; `npm test -- tests/main/migrate.test.ts tests/main/schema.test.ts tests/main/schema-generated.test.ts tests/main/schema-enums.test.ts tests/main/import/explorer.test.ts tests/docs`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): add the messages tables`
+  - Documents in the same commit: `05_Schema.md` (§4, §5.2, §6.7.11 to §6.7.13), `04_TRD.md` §7
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `fc6f259`, applied here as `5151e05` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.89 Test what the messages’ tables hold — b91775d
+  - Why: Split from the task before under plan rule 2.
+  - Files: `tests/main/messages/tables.test.ts` (new)
+  - Depends on: P11.88
+  - Acceptance: As the enquiries’ tables; above all that a dismissed message holds nothing of its sender or its text.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/enquiries`
+  - Commit: `test(messages): hold what the messages tables take and refuse`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `4f42a24`, applied here as `b91775d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.89a Read again what changed while it was off the screen — 2ada494
+  - Why: found on driving block 11G's flow (30 Dec 2026): a screen reads again when the main process says that something of its own changed, but only while it is there. What it had read stays good for 15 seconds after it is left (`src/renderer/src/App.tsx`), so a list somebody came back to within them was shown as it had been. Stage 1's Files lists have it as well, so it goes with the first branch after them.
+  - Files: `src/renderer/src/lib/live.ts` (new), `src/renderer/src/App.tsx`, `tests/renderer/live.test.tsx` (new)
+  - Depends on: P11.89
+  - Acceptance: `useStaleWhenChanged()`, mounted once, has everything read afresh when it is next shown once any event that says something changed has come. It reads nothing itself: what is on the screen then is read again by its own screen.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`; `npm run smoke`
+  - Branch: `feat/enquiries`
+  - Commit: `fix(ui): read again what changed while it was off the screen`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `d57d931`, applied here as `2ada494` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.89b The client files flow no longer asks for a scan to see that the place is gone — 81ba1d5
+  - Why: found by the branch's closing checks. `e2e/flows/client-files.mjs` pressed **Scan now** on a place it had just removed, which was there to press only because Settings → Client folders showed the place as it had been read a moment before. Since P11.89a it is read again as it is shown, and says at once that it can't be reached.
+  - Files: `e2e/flows/client-files.mjs`
+  - Depends on: P11.89a
+  - Acceptance: the flow opens the section and sees *Can't be reached* without pressing anything; the other flows pass as they were.
+  - Verify: `npm run gate`; `npm run smoke -- --flows`
+  - Branch: `feat/enquiries`
+  - Commit: `test(files): see that the place is gone without asking for a scan`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `b106e23`, applied here as `81ba1d5` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.90 Hold who may see an enquiry — 283f567
+  - Why: 08 §6: staff work their own; managers and partners see all.
+  - Files: `src/main/intake/access.ts` (new), `tests/main/intake/access.test.ts` (new)
+  - Depends on: P11.89b
+  - Acceptance: `enquiryFor()` and `enquiryScopeSql()`: a member of staff reaches the enquiries they own; one that is nobody’s, and everyone else’s, are for managers and partners. `not_found` for one that isn’t there, `forbidden` for one that isn’t theirs.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): hold who may see an enquiry`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7a4245a`, applied here as `283f567` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.91 Save an enquiry, and read one — 4040038
+  - Why: US-ENQ-01.
+  - Files: `src/main/intake/enquiries.ts` (new), `src/shared/contracts/intake.ts`, `tests/main/intake/enquiries.test.ts` (new)
+  - Depends on: P11.90
+  - Acceptance: A name is required and everything else can wait; an address and a phone number are checked as a client’s are; a company number that doesn’t look right is kept with a note, as a client’s references are. A member of staff’s new enquiry is theirs; a manager or a partner chooses an owner or none. One that is won or lost is not changed here. **The audit log says which parts changed and never what they held**, before or after, nor the name.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): save an enquiry, and read one`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `9d07da5`, applied here as `4040038` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.92 List enquiries — c13b886
+  - Why: US-ENQ-02.
+  - Files: `src/main/intake/list.ts` (new), `src/shared/contracts/intake.ts`, `tests/main/intake/list.test.ts` (new)
+  - Depends on: P11.91
+  - Acceptance: The open ones first asked for, or one status, or all; by source and owner, or nobody’s; words looked for in the name, the contact, the address, the numbers and what they want; five columns to sort by; pages of fifty; how many of each status, among those the person may see.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): list enquiries`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `e87bdbf`, applied here as `c13b886` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.93 Find what an enquiry may duplicate — 690de16
+  - Why: 08 §6: checked against existing clients and enquiries.
+  - Files: `src/main/intake/duplicates.ts` (new), `tests/main/intake/duplicates.test.ts` (new)
+  - Depends on: P11.92
+  - Acceptance: The clients, current and past, and the open enquiries with the same company number, address or phone number (a contact’s included), however written, or the same name but for case, accents, signs and Ltd, LLP or PLC. Each says what it shares; what shares the most comes first; twenty are named and the rest counted. One the person may not see is counted and not named. It informs and never refuses.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): find what an enquiry may duplicate`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `e6118d5`, applied here as `690de16` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.94 Keep how long enquiries and messages are kept — b804c06
+  - Why: 08 §6: 90 days, a setting. Before the steps, because marking one as lost sets its day.
+  - Files: `src/main/intake/settings.ts` (new), `src/shared/contracts/intake.ts`, `tests/main/intake/settings.test.ts` (new)
+  - Depends on: P11.93
+  - Acceptance: Two periods, 90 days each until a partner changes them; managers may see them. A new one moves the day of what already waits; when a shorter one would bring some due at once it asks first, with how many, and saves nothing until it is confirmed. The messages domain registers how held messages are counted and moved.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): keep how long enquiries and messages are kept`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `60a2150`, applied here as `b804c06` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.95 Keep an enquiry’s timeline — e558f25
+  - Why: US-ENQ-04: its own message timeline from the first message.
+  - Files: `src/main/intake/timeline.ts` (new), `src/shared/contracts/intake.ts`, `tests/main/intake/timeline.test.ts` (new)
+  - Depends on: P11.94
+  - Acceptance: Notes, calls and meetings are logged by hand with their time, and changed or removed by whoever logged them, a manager or a partner, while the enquiry is open; a message and a step are never changed; newest first. Audited by what was done, without a word of what was written. Anything here moves the enquiry’s last-changed time.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): keep an enquiry's timeline`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `1859cb4`, applied here as `e558f25` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.96 Move an enquiry through its steps — e83d9cb
+  - Why: US-ENQ-03.
+  - Files: `src/main/intake/status.ts` (new), `tests/main/intake/status.test.ts` (new)
+  - Depends on: P11.95
+  - Acceptance: New, Contacted and Proposal sent either way; Lost from any of them with a reason and an optional note, which sets the day it is erased by the UK day and the period in force; opened again, that is cleared. Won is refused: converting does it. Each move is an entry on the timeline.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): move an enquiry through its steps`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `b2fd72f`, applied here as `e83d9cb` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.97 Serve reading enquiries — 042db8b
+  - Why: `02_AppFlow.md` §11.4, §11.27.
+  - Files: `src/shared/contracts/intake.ts`, `src/main/ipc/intake.ts`, `tests/main/access/intake.test.ts` (new)
+  - Depends on: P11.96
+  - Acceptance: `enquiries.list`, `.get`, `.duplicates` and `.timeline`, each proved with `proveClientScoping()` on an enquiry that is one member of staff’s, and every channel of the domain `unavailable` with the switch off.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/main/access-matrix.test.ts tests/contract.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): serve reading enquiries`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `69ebb72`, applied here as `042db8b` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.98 Tell open screens when an enquiry or a held message changes — bb1c294
+  - Why: `src/shared/ipc/events.ts` has a marked block for each domain.
+  - Files: `src/shared/ipc/events.ts`
+  - Depends on: P11.97
+  - Acceptance: `enquiries.changed` (`{ enquiryId, at }`, null for many) and `messages.changed` (`{ at }`), which name nobody.
+  - Verify: `npm run gate`; `npm test -- tests/contract.test.ts tests/preload`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): tell open screens when an enquiry or a held message changes`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8d23dcf`, applied here as `bb1c294` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.99 Serve changes to enquiries — 794ef59
+  - Why: `02_AppFlow.md` §11.27, §13.13.
+  - Files: `src/shared/contracts/intake.ts`, `src/main/ipc/intake.ts`, `tests/main/access/intake.test.ts`
+  - Depends on: P11.98
+  - Acceptance: `enquiries.save`, `.setStatus`, `.logEntry` and `.removeEntry`, proved as the others; refused while read-only; `enquiries.changed` after each.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/main/access-matrix.test.ts tests/contract.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): serve changes to enquiries`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `25d69f7`, applied here as `794ef59` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.100 Keep a person who has enquiries from being removed — 6a143e5
+  - Why: `05_Schema.md` §7.5.
+  - Files: `src/main/ipc/intake.ts`, `src/main/intake/access.ts`, `tests/main/intake/person-links.test.ts` (new)
+  - Depends on: P11.99
+  - Acceptance: A person who owns enquiries, or wrote on one, is kept, with the count in words, whichever way the switch stands.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): keep a person who has enquiries from being removed`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `b2f7b68`, applied here as `6a143e5` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.101 Put the domain’s audit entries into words — 2e1a5d9
+  - Why: P11.66a’s lesson: an action without words reads from its key.
+  - Files: `src/shared/domain/aml.ts`, `tests/shared/aml/words.test.ts`
+  - Depends on: P11.100
+  - Acceptance: Every action the domain writes has words of its own, read from the source by the test.
+  - Verify: `npm run gate`; `npm test -- tests/shared/aml`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): put the enquiries' audit entries into words`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `23a0cef`, applied here as `2e1a5d9` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.102 Group the new entries in Activity — 356537d
+  - Why: P11.70b’s lesson: an area without a group stands under Other.
+  - Files: `src/main/records/insights/activity.ts`, `tests/main/insights/activity.test.ts`
+  - Depends on: P11.101
+  - Acceptance: Enquiries stand with the clients, held messages with the communications, and the periods with the settings.
+  - Verify: `npm run gate`; `npm test -- tests/main/insights`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): group the enquiries' entries in Activity`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7ee3aaa`, applied here as `356537d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.102a Hold four things the enquiries’ tests let through — 37f217e
+  - Why: seventy-two wrong edits made on purpose to this branch’s code (30 Dec 2026): four that change what somebody sees were refused by no test.
+  - Files: `tests/main/intake/duplicates.test.ts`, `tests/main/intake/list.test.ts`, `tests/main/intake/timeline.test.ts`
+  - Depends on: P11.102
+  - Acceptance: A name of signs alone is like nobody’s, a client comes before an enquiry that shares as much, a search finds more on where an enquiry came from, and an entry that is removed counts as the last thing done with its enquiry. Each of the four edits is refused now.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `test(intake): hold four things the enquiries' tests let through`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `e050d55`, applied here as `37f217e` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.103 Make a folder for an enquiry — 0e8aeff
+  - Why: 08 §5.1: each enquiry has a folder under `Enquiries`.
+  - Files: `src/main/files/enquiry-folders.ts` (new), `src/main/files/folders.ts`, `tests/main/files/enquiry-folders.test.ts` (new)
+  - Depends on: P11.102a
+  - Acceptance: `ensureEnquiryFolder()` records a folder of kind `enquiry`: the enquiry’s name made safe for every disk, numbered when another enquiry’s folder has it. `passEnquiryFolders()` makes each `Enquiries/<name>` with *Incoming* and *General*, takes one already there, and records one that has gone or is back; a file or a link in the way is never followed. `folderPath()` gives any folder’s path from its record. Whose an enquiry is, is asked of the keeper the intake domain registers (`setEnquiryKeeper()`); with none registered no enquiry’s file is reached. The audit entry names nobody.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(files): make a folder for an enquiry`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `b939469`, applied here as `0e8aeff` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.104 Scan the enquiries’ folders — 913a8fd
+  - Why: The index follows the disk for every folder the app keeps (08 §5.2).
+  - Files: `src/main/files/scan.ts`, `src/shared/ipc/events.ts`, `tests/main/files/scan-enquiries.test.ts` (new)
+  - Depends on: P11.103
+  - Acceptance: A full scan makes and walks each enquiry’s folder after the clients’, and a scan of a change under `Enquiries` walks the one it was in; a file moved between an enquiry’s folder and a client’s keeps its record. A folder in `Enquiries` with no record is left alone. `files.changed` gains `enquiries`, true when files in enquiries’ folders changed. What a scan does with clients’ folders is unchanged.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(files): scan the enquiries' folders`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `16ae64e`, applied here as `913a8fd` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.105 Add files to an enquiry’s folder — 5e47933
+  - Why: US-ENQ-05.
+  - Files: `src/main/files/add.ts`, `src/main/files/place.ts`, `tests/main/files/enquiry-place.test.ts` (new)
+  - Depends on: P11.104
+  - Acceptance: `enquiryFolderOnDisk()` finds the folder or makes it, and `addEnquiryFiles()` adds to it by the rules a client’s has: the same limits, names, refusals and copies. The audit log is told that a file was added and how large it is, and not its name.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(files): add files to an enquiry's folder`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `dedd31c`, applied here as `5e47933` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.106 Say which folder is which enquiry’s — 196e760
+  - Why: The files domain is below intake, so it is told, as the backup domain is told where the client folders are (P11.64).
+  - Files: `src/main/intake/folders.ts` (new), `src/main/ipc/intake.ts`, `tests/main/intake/folders.test.ts` (new)
+  - Depends on: P11.105
+  - Acceptance: The intake domain’s keeper, registered while both switches are on: a folder’s record is made with a new enquiry, or the first time one that has none is opened or added to, or by the next pass; a lost enquiry’s folder can be read and not added to; a won one’s is the client’s. With client folders off an enquiry has no folder and everything else of it works.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): say which folder is which enquiry's`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `3b6bcab`, applied here as `196e760` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.107 Open an enquiry’s files and its folder — 146b3ef
+  - Why: US-ENQ-05.
+  - Files: `src/main/files/enquiry-files.ts` (new), `src/main/files/open.ts`, `tests/main/files/enquiry-files.test.ts` (new)
+  - Depends on: P11.106
+  - Acceptance: Opening a file, showing it in File Explorer or Finder, and opening the folder, by the file’s or the enquiry’s record and for whoever may work on the enquiry, by the steps a client’s files take; a program or a script is shown and not opened.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(files): open an enquiry's files and its folder`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5d811c1`, applied here as `146b3ef` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.108 List an enquiry’s files — 72ba4bf
+  - Why: `02_AppFlow.md` §11.27.
+  - Files: `src/main/files/enquiry-files.ts`, `src/shared/contracts/files.ts`, `tests/main/files/enquiry-files.test.ts`
+  - Depends on: P11.107
+  - Acceptance: `listEnquiryFiles()` gives the files of an enquiry’s folder, the newest first, whether each is there, its sub-folders, and where the place stands on this PC.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(files): list an enquiry's files`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5983f6f`, applied here as `72ba4bf` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.109 Serve an enquiry’s files — ea04dac
+  - Why: `02_AppFlow.md` §11.27.
+  - Files: `src/main/ipc/files.ts`, `src/shared/contracts/files.ts`, `tests/main/access/enquiry-files.test.ts` (new)
+  - Depends on: P11.108
+  - Acceptance: `enquiryFiles.list`, `.add`, `.paste`, `.open`, `.show` and `.openFolder`, by the enquiry’s id or the file’s and never a path from a screen; unavailable while either switch is off; `files.changed` names no client for them.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/contract.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(files): serve an enquiry's files`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8b41c49`, applied here as `ea04dac` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.110 Take files dropped on an enquiry — fcb3a9f
+  - Why: P11.61’s channel names a client.
+  - Files: `src/main/ipc/files.ts`, `src/shared/contracts/files.ts`, `tests/main/access/enquiry-files.test.ts`
+  - Depends on: P11.109
+  - Acceptance: `enquiryFiles.addDropped` takes the whole paths the bridge read from the dropped files, up to 500, and nothing less.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/contract.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(files): take files dropped on an enquiry`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `33b0f1f`, applied here as `fcb3a9f` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.111 Let files be dropped on an enquiry — f15b38e
+  - Why: P11.61a’s bridge method names a client.
+  - Files: `src/shared/ipc/bridge.ts`, `src/preload/index.ts`, `tests/preload/bridge.test.ts`
+  - Depends on: P11.110
+  - Acceptance: `addDroppedToEnquiry()` beside `addDropped()`, by the same steps; the channel each uses is refused to a page’s own `invoke`.
+  - Verify: `npm run gate`; `npm test -- tests/preload tests/main/ipc`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(files): let files be dropped on an enquiry`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `fb39deb`, applied here as `f15b38e` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.112 Make an enquiry’s folder its client’s, or erase it — ec4e341
+  - Why: 08 §5.1, §6: converting moves its folder to the new client; a lost enquiry’s is erased. Erasing is the second exception to *the app deletes nothing from a folder* (08 §5.7).
+  - Files: `src/main/files/hand-over.ts` (new), `src/shared/domain/aml.ts`, `tests/main/files/hand-over.test.ts` (new)
+  - Depends on: P11.111
+  - Acceptance: `handOver()` renames the folder to the top of the place under the client’s name and gives the way to undo it; `takeOver()`, inside the change that converts, makes its record the client’s, so every file keeps its own. Refused in words when a file in it is open, it has gone, or the place can’t be reached; one that was never made is only a change of record. `eraseFolder()` removes one enquiry’s folder and then its records: only one of kind `enquiry`, only in the practice’s own place, only a real folder straight under a real `Enquiries`; a link inside is removed and never followed. What can’t be removed yet stays, record and all.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(files): make an enquiry's folder its client's, or erase it`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `14e4b0e`, applied here as `ec4e341` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.113 Let a putting back leave files out on purpose — ed2d7b2
+  - Why: A backup takes everything under the client folders, enquiries’ included; what was erased since must not come back from an older one.
+  - Files: `src/main/backup/client-folders.ts`, `src/shared/contracts/backup.ts`, `tests/main/backup/client-folders.test.ts`
+  - Depends on: P11.112
+  - Acceptance: A file put back can be answered `left_out`, which is counted apart from what is missing, damaged or refused.
+  - Verify: `npm run gate`; `npm test -- tests/main/backup`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(backup): let a putting back leave files out on purpose`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `d8ad73d`, applied here as `ed2d7b2` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.114 Leave an erased enquiry’s files out — 3d5746f
+  - Why: The task before.
+  - Files: `src/main/files/put-back.ts`, `src/main/files/for-backups.ts`, `tests/main/files/for-backups.test.ts`
+  - Depends on: P11.113
+  - Acceptance: A file under `Enquiries/<name>` is put back only while an enquiry has that folder: not one that was erased, or is a client now. A backup’s list goes one level further down, for the enquiries’ folders.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(files): leave an erased enquiry's files out of a putting back`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `cc1d1ff`, applied here as `3d5746f` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.115 Say what was left out, and why — cf383b8
+  - Why: The two tasks before.
+  - Files: `src/renderer/src/components/system/backups/putBackWords.ts`, `tests/renderer/backup/put-back-words.test.tsx`
+  - Depends on: P11.114
+  - Acceptance: The notice says how many files were left out because their enquiry has been erased or is a client now; that is no fault, and they are not counted as not reached.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/backup`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(backup): say what a putting back left out, and why`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `2c58d60`, applied here as `cf383b8` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.116 Let a client be added from an enquiry — 7981374
+  - Why: US-ENQ-06.
+  - Files: `src/main/records/clients/clients.ts`, `src/main/records/clients/paste-import.ts`, `tests/main/clients/clients.test.ts`
+  - Depends on: P11.115
+  - Acceptance: What adds a client from a pasted list adds one from an enquiry too, with the same checks and flags; the log says where it came from.
+  - Verify: `npm run gate`; `npm test -- tests/main/clients`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(clients): let a client be added from an enquiry`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `c7ab715`, applied here as `7981374` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.117 Check a client’s code without taking it — 2198ca5
+  - Why: A conversion names the client’s folder before anything is written.
+  - Files: `src/main/records/clients/codes.ts`, `tests/main/clients/clients.test.ts`
+  - Depends on: P11.116
+  - Acceptance: `checkedCode()` refuses a code as `chosenCode()` does, and writes nothing.
+  - Verify: `npm run gate`; `npm test -- tests/main/clients`
+  - Branch: `feat/enquiries`
+  - Commit: `refactor(clients): check a client's code without taking it`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `debb62e`, applied here as `2198ca5` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.118 Convert an enquiry to a client — 52d0b15
+  - Why: US-ENQ-06; OD-154: the client record is made only on acceptance.
+  - Files: `src/main/intake/convert.ts` (new), `src/shared/contracts/intake.ts`, `tests/main/intake/convert.test.ts` (new)
+  - Depends on: P11.117
+  - Acceptance: Once, and whole or not at all: a client with the next code or one that is typed, the status Onboarding, the enquiry’s details, its contact, what they asked for as its notes, and its owner to look after it; the timeline’s entries become the client’s communications with their times and authors, and its steps stay; the folder becomes the client’s. The folder is moved first, so a file open in Word stops it before anything is written, and goes back if the rest is refused. A type is asked for if there is none.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): convert an enquiry to a client`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `861c4d9`, applied here as `52d0b15` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.119 Serve the conversion — a6aee29
+  - Why: `02_AppFlow.md` §13.13.
+  - Files: `src/shared/contracts/intake.ts`, `src/main/ipc/intake.ts`, `tests/main/access/intake.test.ts`
+  - Depends on: P11.118
+  - Acceptance: `enquiries.convert` for whoever may work on the enquiry; `enquiries.changed` and `files.changed` after it.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/contract.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): serve the conversion`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7e724bf`, applied here as `a6aee29` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.120 Hold the conversion with its folder through the app’s own channels — d6c6371
+  - Why: Split from the task before under plan rule 2.
+  - Files: `tests/main/access/enquiry-files.test.ts`
+  - Depends on: P11.119
+  - Acceptance: The files are the client’s own afterwards, in its folder and its list, under one record of a folder; the enquiry has none.
+  - Verify: `npm run gate`; `npm test -- tests/main/access/enquiry-files.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `test(intake): hold the conversion with its folder`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `eabf74c`, applied here as `d6c6371` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.121 Serve the periods — 77fb053
+  - Why: 08 §6; the rules are the branch before’s.
+  - Files: `src/shared/contracts/intake.ts`, `src/main/ipc/intake.ts`, `tests/main/access-matrix.test.ts`
+  - Depends on: P11.120
+  - Acceptance: `intake.settings` for managers and partners and `intake.saveSettings` for partners, with the question a shorter period asks.
+  - Verify: `npm run gate`; `npm test -- tests/main/access-matrix.test.ts tests/contract.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): serve the periods`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `671eb2f`, applied here as `77fb053` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.122 Erase a lost enquiry when its day comes — e3963fd
+  - Why: 08 §6; data minimisation (`docs/legal`).
+  - Files: `src/main/intake/erase.ts` (new), `tests/main/intake/erase.test.ts` (new)
+  - Depends on: P11.121
+  - Acceptance: `eraseLostEnquiries()` takes each lost enquiry whose day has come in London: its folder first, then its record, its timeline and its messages, with one audit entry that holds its id, the day it was lost and counts. If the folder can’t go yet nothing of that enquiry is erased, and it is tried again. One that is open or won is never taken, nor one opened again meanwhile.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): erase a lost enquiry when its day comes`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `b38c1e1`, applied here as `e3963fd` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.123 Run the erasing every day — 98a3320
+  - Why: `04_TRD.md` §6.3.
+  - Files: `src/main/ipc/intake.ts`, `tests/main/intake/job.test.ts` (new)
+  - Depends on: P11.122
+  - Acceptance: The job `intake.erase`: five minutes after start-up, then every 24 hours; counts in the log and no name; not registered while the switch is off; erases nothing while the app is read-only.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): run the erasing every day`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `aa753ee`, applied here as `98a3320` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.124 Let a partner erase one now — 61bb251
+  - Why: A person may ask to be forgotten before the day comes.
+  - Files: `src/main/intake/erase.ts`, `tests/main/intake/erase.test.ts`
+  - Depends on: P11.123
+  - Acceptance: `eraseEnquiry()`: a partner, a lost enquiry, the same erasing at once, and why it is still here when its folder can’t go.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): let a partner erase a lost enquiry now`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `79051dd`, applied here as `61bb251` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.125 Serve erasing one now — de54a53
+  - Why: The task before.
+  - Files: `src/shared/contracts/intake.ts`, `src/main/ipc/intake.ts`, `tests/main/access/intake.test.ts`
+  - Depends on: P11.124
+  - Acceptance: `enquiries.erase` for a partner who has just entered the password again; the periods’ channels are proved by role here too.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/contract.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): serve erasing an enquiry now`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `23fb1b1`, applied here as `de54a53` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.125a Never take the folder of an enquiry that has just been opened again — d69237b
+  - Why: the review of stage 2 (30 Dec 2026): the folder goes before the records, so an enquiry opened again after its day was picked up, or while its folder was being removed, was kept without its files.
+  - Files: `src/main/intake/erase.ts`, `src/main/intake/status.ts`, `tests/main/intake/erase.test.ts`
+  - Depends on: P11.125
+  - Acceptance: An enquiry is asked for again once the place has been looked for, and one that is no longer lost keeps its folder. While one is being erased it can be neither opened again nor erased a second time, and says so; one that couldn’t be erased can be opened again.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `fix(intake): never take the folder of an enquiry that has just been opened again`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `523b42e`, applied here as `d69237b` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.126 Say how long a lost enquiry is kept, with the enquiry — 0a34a76
+  - Why: The screen says the day before the mark is made, and only the main process reads the setting.
+  - Files: `src/main/intake/enquiries.ts`, `src/shared/contracts/intake.ts`, `tests/main/intake/enquiries.test.ts`
+  - Depends on: P11.125a
+  - Acceptance: `enquiries.get` gives `lostDays`; staff, who cannot read the settings, see the day all the same.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): say how long a lost enquiry is kept`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `c7fb70a`, applied here as `0a34a76` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.127 Give the enquiry screens their shared pieces — 4ec69dd
+  - Why: Rules in one place: the status badge, the words for the day of erasing, the lists that are read again.
+  - Files: `src/renderer/src/screens/enquiries/enquiriesKit.tsx` (new), `tests/renderer/enquiries/kit.tsx` (new), `tests/renderer/enquiries/enquiries-kit.test.tsx` (new)
+  - Depends on: P11.126
+  - Acceptance: The badge in the status’s tone; the words for a day to come and for one that has passed; one list of what a change makes stale; the tests’ stand-in API and made-up enquiries.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/enquiries`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): give the enquiry screens their shared pieces`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `68a6e9c`, applied here as `4ec69dd` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.128 Draw the enquiry’s screen — 2b107ab
+  - Why: US-ENQ-03; `02_AppFlow.md` §11.27.
+  - Files: `src/renderer/src/screens/enquiries/EnquiryScreen.tsx` (new), `src/renderer/src/screens/enquiries/useEnquiryScreen.ts` (new), `src/renderer/src/screens/enquiries/EnquiryScreenView.tsx` (new)
+  - Depends on: P11.127
+  - Acceptance: The name, the type, the status and the owner at the top; the details card; a won one leads to its client, a lost one says why, when, and when it is erased; one that isn’t there, was erased or is somebody else’s says so calmly, as the client file does. Not reachable until the next task.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): draw the enquiry's screen`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8752d99`, applied here as `2b107ab` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.129 Give an enquiry an address of its own — 4161079
+  - Why: `02_AppFlow.md` §11.27.
+  - Files: `src/renderer/src/navigation/routes.ts`, `src/renderer/src/navigation/nav.ts`, `e2e/smoke.mjs`
+  - Depends on: P11.128
+  - Acceptance: The route `enquiry { enquiryId }`, with no entry in the sidebar. A route can wait for a switch (`behind`): off, nobody can open it, no list names it and the smoke run leaves it out.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`; `npm run smoke`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): give an enquiry an address of its own`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7d9a23f`, applied here as `4161079` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.130 Test the enquiry’s screen and its address — 95bfa08
+  - Why: Split from the two tasks before under plan rule 2.
+  - Files: `tests/renderer/enquiries/enquiry-screen.test.tsx` (new), `tests/renderer/router.test.ts`
+  - Depends on: P11.129
+  - Acceptance: Each state of the screen; the address with the switch on, off, and with no enquiry named.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `test(intake): hold the enquiry's screen and its address`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `6f3ab5a`, applied here as `95bfa08` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.131 Look a company up at Companies House from an enquiry — ab4a865
+  - Why: US-ENQ-01; only when asked: the app sends a name out of the practice on a press, never by itself.
+  - Files: `src/renderer/src/screens/enquiries/CompanyLookup.tsx` (new), `src/renderer/src/screens/enquiries/useCompanyLookup.ts` (new), `src/renderer/src/screens/enquiries/CompanyLookupView.tsx` (new)
+  - Depends on: P11.130
+  - Acceptance: **Look up at Companies House** searches for the name typed and takes the name, the number and the type from the one chosen; not set up, not reached and nothing found each say so.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): look a company up from an enquiry`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `0f22f87`, applied here as `ab4a865` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.132 Draw the enquiry dialog — bca2e5b
+  - Why: US-ENQ-01.
+  - Files: `src/renderer/src/screens/enquiries/EnquiryDialog.tsx` (new), `src/renderer/src/screens/enquiries/useEnquiryDialog.ts` (new), `src/renderer/src/screens/enquiries/EnquiryDialogView.tsx` (new)
+  - Depends on: P11.131
+  - Acceptance: The name first and focused; type (from the name, until it is chosen), number, who to speak to, email, phone, source and more on it, what they want, owner (managers and partners); a line for each likely duplicate with the way to it; refusals beside their boxes.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): draw the enquiry dialog`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `a2e9d40`, applied here as `bca2e5b` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.133 Test the enquiry dialog — 66672c6
+  - Why: Split from the two tasks before under plan rule 2.
+  - Files: `tests/renderer/enquiries/enquiry-dialog.test.tsx` (new)
+  - Depends on: P11.132
+  - Acceptance: Adding, changing, a company taken from Companies House, a duplicate shown, a refusal beside its box, the keyboard, and what each role is offered.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/enquiries`
+  - Branch: `feat/enquiries`
+  - Commit: `test(intake): hold the enquiry dialog`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `668b4ad`, applied here as `66672c6` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.134 Draw marking an enquiry as lost — 0555baf
+  - Why: US-ENQ-03.
+  - Files: `src/renderer/src/screens/enquiries/LostDialog.tsx` (new), `src/renderer/src/screens/enquiries/useLostDialog.ts` (new), `src/renderer/src/screens/enquiries/LostDialogView.tsx` (new)
+  - Depends on: P11.133
+  - Acceptance: Why, a note, and the sentence that says what is erased and on what day.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): draw marking an enquiry as lost`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `d4f5f00`, applied here as `0555baf` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.135 Draw the conversion — 252e701
+  - Why: US-ENQ-06; `02_AppFlow.md` §13.13.
+  - Files: `src/renderer/src/screens/enquiries/ConvertDialog.tsx` (new), `src/renderer/src/screens/enquiries/useConvertDialog.ts` (new), `src/renderer/src/screens/enquiries/ConvertDialogView.tsx` (new)
+  - Depends on: P11.134
+  - Acceptance: The type and the code; what will happen, in three lines: the status and who looks after them, how many timeline entries and files go with it, and the folder; likely duplicates again; on success the client’s file opens.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): draw the conversion`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `33ae2ac`, applied here as `252e701` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.136 Test marking as lost and converting — 578ddd8
+  - Why: Split from the two tasks before under plan rule 2.
+  - Files: `tests/renderer/enquiries/lost-and-convert.test.tsx` (new)
+  - Depends on: P11.135
+  - Acceptance: What each sends; a missing type, a code that is taken, a number another client has and a folder that is in use, each said where it belongs; nothing closes on a refusal.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/enquiries`
+  - Branch: `feat/enquiries`
+  - Commit: `test(intake): hold marking as lost and converting`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f003ca7`, applied here as `578ddd8` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.137 Give two dialogs one way to read a day and a time — d6ae032
+  - Why: The client’s log dialog had it; an enquiry’s needs the same.
+  - Files: `src/renderer/src/screens/comms/localTime.ts` (new), `src/renderer/src/screens/comms/useLogDialog.ts`, `tests/renderer/comms/local-time.test.ts` (new)
+  - Depends on: P11.136
+  - Acceptance: A day and a time typed on this PC become an instant and come back the same, over the hour that is lost and the one that comes twice; the client’s log dialog behaves as before.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/comms`
+  - Branch: `feat/enquiries`
+  - Commit: `refactor(comms): give reading a day and a time a file of its own`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `ed23d5f`, applied here as `d6ae032` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.138 Draw logging a note, a call or a meeting — 2196fa4
+  - Why: US-ENQ-04.
+  - Files: `src/renderer/src/screens/enquiries/EntryDialog.tsx` (new), `src/renderer/src/screens/enquiries/useEntryDialog.ts` (new), `src/renderer/src/screens/enquiries/EntryDialogView.tsx` (new)
+  - Depends on: P11.137
+  - Acceptance: One dialog for the three, new or being changed: which way a call went, when, how long, what was said.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): draw logging on an enquiry`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `bafde56`, applied here as `2196fa4` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.139 Draw the enquiry’s timeline — 1aaaa60
+  - Why: US-ENQ-04.
+  - Files: `src/renderer/src/screens/enquiries/EnquiryTimeline.tsx` (new), `src/renderer/src/screens/enquiries/useEnquiryTimeline.ts` (new), `src/renderer/src/screens/enquiries/EnquiryTimelineView.tsx` (new)
+  - Depends on: P11.138
+  - Acceptance: Newest first, in the pieces the client’s conversation uses; the steps between as one quiet line each; **Add a note**, **Log a call**, **Log a meeting**; an entry changed or removed by whoever logged it, a manager or a partner.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): draw the enquiry's timeline`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `e377003`, applied here as `1aaaa60` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.140 Test the enquiry’s timeline — 22dba5d
+  - Why: Split from the two tasks before under plan rule 2.
+  - Files: `tests/renderer/enquiries/enquiry-timeline.test.tsx` (new)
+  - Depends on: P11.139
+  - Acceptance: What each kind sends, what each role is offered, removing after asking, a closed enquiry with nothing to press, the list read again.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/enquiries`
+  - Branch: `feat/enquiries`
+  - Commit: `test(intake): hold the enquiry's timeline`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8ab9994`, applied here as `22dba5d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.141 Let a screen drop files on an enquiry — b90e5a0
+  - Why: `dropped-files.addToEnquiry` is reached only through the preload’s own function (P11.60’s rule).
+  - Files: `src/renderer/src/lib/api.ts`, `tests/renderer/enquiries/dropping.test.ts` (new)
+  - Depends on: P11.140
+  - Acceptance: `useAddDroppedToEnquiry()` as `useAddDropped()` for a client: the files themselves go to the preload, never a path.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): let a screen drop files on an enquiry`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f90d11a`, applied here as `b90e5a0` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.142 Draw the enquiry’s files — 522e5de
+  - Why: US-ENQ-05.
+  - Files: `src/renderer/src/screens/enquiries/EnquiryFiles.tsx` (new), `src/renderer/src/screens/enquiries/useEnquiryFiles.ts` (new), `src/renderer/src/screens/enquiries/EnquiryFilesView.tsx` (new)
+  - Depends on: P11.141
+  - Acceptance: The files in its folder, in the columns `filesKit.tsx` gives; **Add files** (to *Incoming*, or *General*), **Paste**, dropping, **Open the folder**; the notices for a place that isn’t ready; no tags and no sealing here, with a line that says they come with the client.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): draw the enquiry's files`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f776dd6`, applied here as `522e5de` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.143 Test the enquiry’s files — e2d3a3c
+  - Why: Split from the two tasks before under plan rule 2.
+  - Files: `tests/renderer/enquiries/enquiry-files.test.tsx` (new)
+  - Depends on: P11.142
+  - Acceptance: Adding, pasting, dropping, a file left out and why, opening one by its record, each state of the place, and a closed enquiry.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/enquiries`
+  - Branch: `feat/enquiries`
+  - Commit: `test(intake): hold the enquiry's files`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `4c2580b`, applied here as `e2d3a3c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.144 Put the enquiry’s screen together — 1061d3c
+  - Why: US-ENQ-03 to US-ENQ-06.
+  - Files: `src/renderer/src/screens/enquiries/EnquiryScreen.tsx`, `src/renderer/src/screens/enquiries/useEnquiryScreen.ts`, `src/renderer/src/screens/enquiries/EnquiryScreenView.tsx`
+  - Depends on: P11.143
+  - Acceptance: The step that comes next is the main button, with **Undo** in its message; **Change**, **Mark as lost…** and **Convert to a client…** beside it; **Open it again** and, for a partner, **Erase now…** on a lost one; the timeline and the files under the details.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`; `npm run smoke` with the switch on
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): put the enquiry's screen together`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `1322e6e`, applied here as `1061d3c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.145 Test the steps on the enquiry’s screen — dfdb1e1
+  - Why: Split from the task before under plan rule 2.
+  - Files: `tests/renderer/enquiries/enquiry-steps.test.tsx` (new)
+  - Depends on: P11.144
+  - Acceptance: Each step and its undoing, losing, opening again, erasing after asking and after the password, converting; what each role and each state offers; nothing to press while the app is read-only.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/enquiries`
+  - Branch: `feat/enquiries`
+  - Commit: `test(intake): hold the steps on the enquiry's screen`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `c376d1d`, applied here as `dfdb1e1` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.146 Draw the Enquiries list — b2f6071
+  - Why: US-ENQ-02; `02_AppFlow.md` §11.4.
+  - Files: `src/renderer/src/screens/enquiries/EnquiriesTab.tsx` (new), `src/renderer/src/screens/enquiries/useEnquiriesTab.ts` (new), `src/renderer/src/screens/enquiries/EnquiriesTabView.tsx` (new)
+  - Depends on: P11.145
+  - Acceptance: The client list’s sibling: open, won, lost or all, with counts; search; step, source and owner; pages; **Add an enquiry**; each row the name, what they want, the source, the owner and how long ago it changed; a lost one says when it is erased. Not reachable until the task after the next.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): draw the Enquiries list`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8eed665`, applied here as `b2f6071` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.147 Test the Enquiries list — 462233a
+  - Why: Split from the task before under plan rule 2.
+  - Files: `tests/renderer/enquiries/enquiries-list.test.tsx` (new)
+  - Depends on: P11.146
+  - Acceptance: What each filter asks for, the pages, an empty practice and an empty filter, what staff are and aren’t offered, adding and opening.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/enquiries`
+  - Branch: `feat/enquiries`
+  - Commit: `test(intake): hold the Enquiries list`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `82e5537`, applied here as `462233a` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.148 Show Enquiries as a tab of Clients — 54a24f6
+  - Why: 08 §4: Clients gains the tab Enquiries; the sidebar stays at 16 entries (OD-67).
+  - Files: `src/renderer/src/screens/clients/ClientsScreen.tsx`, `src/renderer/src/screens/clients/ClientsScreenView.tsx`, `tests/renderer/enquiries/enquiries-tab.test.tsx` (new)
+  - Depends on: P11.147
+  - Acceptance: With the switch on the strip has Clients, Enquiries and, with client folders on, Files; off, it is as before. Its code is loaded when the tab is opened.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`; `npm run smoke` with the switch on
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): show Enquiries as a tab of Clients`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `89ceec1`, applied here as `54a24f6` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.149 Find enquiries in Go to… — fea7da0
+  - Why: `DOMAINS.md`: each domain’s results are a provider.
+  - Files: `src/renderer/src/screens/enquiries/searchProvider.ts` (new), `src/renderer/src/navigation/searchProviders.ts`, `tests/renderer/enquiries/search-provider.test.ts` (new)
+  - Depends on: P11.148
+  - Acceptance: Enquiries by whatever the list finds them by, for whoever may see them, under a heading of their own; and the list itself, by name. None of it while the switch is off.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): find enquiries in Go to…`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `cbb61fa`, applied here as `fea7da0` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.150 Mark Clients in the sidebar while an enquiry is open — 1196d60
+  - Why: Seen in the built app: nothing was marked. A client’s file marks Clients by a rule of its own in the sidebar.
+  - Files: `src/renderer/src/navigation/routes.ts`, `src/renderer/src/components/layout/Sidebar.tsx`, `tests/renderer/design/shell.test.tsx`
+  - Depends on: P11.149
+  - Acceptance: A route with no entry of its own says which entry it belongs to (`within`); a client’s file and an enquiry both mark Clients.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `fix(shell): mark Clients in the sidebar while an enquiry is open`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `a1dadfa`, applied here as `1196d60` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.151 Visit an enquiry, and the Clients screen’s other tabs, in the smoke run — 8d17d6d
+  - Why: The route scans see only the first tab of Clients, so neither Enquiries nor Files was scanned.
+  - Files: `e2e/smoke.mjs`
+  - Depends on: P11.150
+  - Acceptance: With the switches on: a made-up enquiry with a call on it, its screen in Day and Night, and the Enquiries and Files tabs, each scanned with axe; with them off, the run is as it was.
+  - Verify: `npm run gate`; `npm run smoke` with both switches on, with one, and with neither
+  - Branch: `feat/enquiries`
+  - Commit: `test(intake): visit the enquiry screens in the smoke run`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `f1d6c1f`, applied here as `8d17d6d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.152 Drive an enquiry end to end in the built app — a11b392
+  - Why: `CLAUDE.md` (*Verification gates, exactly*).
+  - Files: `e2e/flows/enquiry.mjs` (new)
+  - Depends on: P11.151
+  - Acceptance: Added, a call logged, a file on the disk in the enquiry’s own folder, moved on, converted, and all of it found with the client; a second lost and erased, its folder gone. The other flows pass unchanged.
+  - Verify: `npx electron-vite build`; `npm run smoke -- --flows`
+  - Branch: `feat/enquiries`
+  - Commit: `test(intake): drive an enquiry end to end in the built app`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `c4b5876`, applied here as `a11b392` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.153 Keep Settings → Backups out of the first file the app loads — 8ef6ead
+  - Why: `04_TRD.md` §12.7: the entry chunk is within 1 KB of its budget with this branch. The restore dialog took one list of three names from the section, and brought the section with it.
+  - Files: `src/renderer/src/components/system/backups/backupQueries.ts` (new), `src/renderer/src/screens/settings/useBackupsSection.ts`, `src/renderer/src/components/recovery/useRestoreDialog.ts`
+  - Depends on: P11.152
+  - Acceptance: The list has a file of its own; the restore dialog takes it from there; nothing a person sees changes.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`; `npm run budget`
+  - Branch: `feat/enquiries`
+  - Commit: `refactor(backup): keep the Backups section out of the first load`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `4d0ae7d`, applied here as `8ef6ead` with `git am`. It met a line this repository had changed, and was put in by hand there: both changes stand. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.154 Take the list from its own file on Home too — 41f5db7
+  - Why: The task before.
+  - Files: `src/renderer/src/screens/home/useQuickActions.ts`, `src/renderer/src/screens/settings/useBackupsSection.ts`
+  - Depends on: P11.153
+  - Acceptance: Nothing outside Settings imports the section; the entry chunk is about 12 KB smaller.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`; `npm run budget`
+  - Branch: `feat/enquiries`
+  - Commit: `refactor(home): take the backup lists from their own file`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `a8d9e98`, applied here as `41f5db7` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.155 Give files kept encrypted a file of their own — d5072b2
+  - Why: `HANDOVER.md`: `documents.ts` is at 788 lines of 800. Held files are kept as documents are, by the same code.
+  - Files: `src/main/records/comms/at-rest.ts` (new), `src/main/records/comms/documents.ts`
+  - Depends on: P11.154
+  - Acceptance: The keys, writing one and opening a copy of one move to `at-rest.ts` unchanged; `documents.ts` keeps the records and still offers what others take from it. No behaviour changes.
+  - Verify: `npm run gate`; `npm test -- tests/main/comms tests/main/files tests/main/backup`
+  - Branch: `feat/enquiries`
+  - Commit: `refactor(comms): give files kept encrypted a file of their own`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `655eca7`, applied here as `d5072b2` with `git am`. It met a line this repository had changed, and was put in by hand there: both changes stand. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.156 Give held files their place — d31a56d
+  - Why: 08 §6: a held message’s files stay encrypted in the app’s data folder.
+  - Files: `src/main/app/paths.ts`, `tests/main/app/paths.test.ts`
+  - Depends on: P11.155
+  - Acceptance: `.held` in the documents folder: a backup and a restore already cover it, and no client’s code can be a folder of that name.
+  - Verify: `npm run gate`; `npm test -- tests/main/app`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): give held files their place`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `bc18b9a`, applied here as `d31a56d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.157 Keep a held file encrypted — aefd9c2
+  - Why: 08 §6.
+  - Files: `src/main/messages/held-files.ts` (new), `src/main/records/comms/documents.ts`, `tests/main/messages/held-files.test.ts` (new)
+  - Depends on: P11.156
+  - Acceptance: Each under its number alone; taken in, read back and placed as its record is written; opened as a read-only copy marked as from the internet; written out whole or not at all; removed. A program or a script is named and never kept. At most 200 MB each. What no record names is cleared away after a day.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): keep a held file encrypted`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `c31b602`, applied here as `aefd9c2` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.158 Remember or block a sender — 195db40
+  - Why: 08 §6.
+  - Files: `src/main/messages/senders.ts` (new), `src/shared/contracts/messages.ts`, `tests/main/messages/senders.test.ts` (new)
+  - Depends on: P11.157
+  - Acceptance: One rule for a sender on a channel, the later in place of the earlier: remembered for one client, or blocked with a count of what was turned away. Managers and partners choose and undo. Audited without the address.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): remember or block a sender`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `812b85a`, applied here as `195db40` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.159 Hold a message — c1b0453
+  - Why: US-MSG-01, US-MSG-05.
+  - Files: `src/main/messages/messages.ts` (new), `src/shared/contracts/messages.ts`, `tests/main/messages/messages.test.ts` (new)
+  - Depends on: P11.158
+  - Acceptance: `holdMessage()` takes a message from any source, once for its outside id; a blocked sender’s is only counted; the day it is deleted; the list, newest first, by channel, in pages of fifty; one message with its files. `addMessage()` for one a person has in front of them.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): hold a message`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `274d7ce`, applied here as `c1b0453` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.160 Say who a message may be from — 776b4a0
+  - Why: 08 §7.3: the app never guesses.
+  - Files: `src/main/messages/match.ts` (new), `src/shared/contracts/messages.ts`, `tests/main/messages/match.test.ts` (new)
+  - Depends on: P11.159
+  - Acceptance: `candidatesFor()`: the client a person chose for this sender before; then the clients and open enquiries with the address or the number, on the record or a contact’s; then those with only the name. Each with where it was found.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): say who a message may be from`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8378da5`, applied here as `776b4a0` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.161 Give the intake domain one place to ask the messages domain — 5ee3168
+  - Why: `DOMAINS.md`: *messages* is above *intake*, which may not call it.
+  - Files: `src/main/intake/messages-keeper.ts` (new), `src/main/intake/settings.ts`, `tests/main/intake/settings.test.ts`
+  - Depends on: P11.160
+  - Acceptance: What becomes of messages when the period changes, an enquiry is erased and an enquiry is made a client, registered by the domain above; with nobody registered there are none.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `refactor(intake): give one place to ask the messages domain`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `fc4522b`, applied here as `5ee3168` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.162 Take an erased enquiry’s messages with it — 5cc3fb0
+  - Why: 08 §6: a lost enquiry’s messages are erased with it.
+  - Files: `src/main/intake/erase.ts`, `tests/main/intake/erase.test.ts`
+  - Depends on: P11.161
+  - Acceptance: The messages are let go of in the change that erases the enquiry, and their files are removed from the disk once it is made.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): take an erased enquiry's messages with it`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7c9dca5`, applied here as `5cc3fb0` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.163 Dismiss a message, block its sender, and delete what nobody took — 62430af
+  - Why: US-MSG-04; 08 §6: 90 days, a setting.
+  - Files: `src/main/messages/dismiss.ts` (new), `tests/main/messages/dismiss.test.ts` (new)
+  - Depends on: P11.162
+  - Acceptance: Each leaves only the channel, the outside id and the time, so that a mailbox read again doesn’t bring it back; the sender, the text and the files go. Blocking deletes what the sender has waiting. The day moves with the period.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): dismiss a message, and delete what nobody took`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `70d8a4f`, applied here as `62430af` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.164 Let a file the app holds encrypted be filed — d75f3bc
+  - Why: The two tasks after the next.
+  - Files: `src/main/files/add.ts`, `src/main/records/comms/documents.ts`, `tests/main/files/add-held.test.ts` (new)
+  - Depends on: P11.163
+  - Acceptance: Into a folder: written straight there, marked as from the internet, recorded with where it came from. Into the encrypted store: copied as it is, read back, then recorded with its document; the one it was copied from stays until then, so whatever stops the app loses nothing.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(files): let a file the app holds encrypted be filed`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `4460914`, applied here as `d75f3bc` with `git am`. It met a line this repository had changed, and was put in by hand there: both changes stand. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.165 Settle where each file of a message goes — c465add
+  - Why: US-MSG-02, US-MSG-03. The next two tasks test it.
+  - Files: `src/main/messages/filing.ts` (new), `src/shared/contracts/messages.ts`
+  - Depends on: P11.164
+  - Acceptance: A choice for each file and for no other: *Incoming*, the encrypted store under a category, or nowhere; nothing is guessed. Named with the day and the sender.
+  - Verify: `npm run gate`; `npm run typecheck`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): settle where each file of a message goes`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `e4e65c0`, applied here as `c465add` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.166 Attach a message to a client — 1f411fc
+  - Why: US-MSG-02.
+  - Files: `src/main/messages/file-to-client.ts` (new), `tests/main/messages/file-to-client.test.ts` (new), `tests/main/messages/kit.ts` (new)
+  - Depends on: P11.165
+  - Acceptance: A received communication of the client’s, with its own time and who sent it; each file where it was chosen to go; the sender remembered when asked. If a file can’t be put in the folder the message still waits, with its text and the files that are left. With no place ready, everything can still go to the encrypted store.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): attach a message to a client`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `3cf3578`, applied here as `1f411fc` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.167 Attach a message to an enquiry, new or open — 63c613a
+  - Why: US-MSG-03; OD-151: one click makes the enquiry and its folder.
+  - Files: `src/main/messages/file-to-enquiry.ts` (new), `src/shared/contracts/messages.ts`, `tests/main/messages/file-to-enquiry.test.ts` (new)
+  - Depends on: P11.166
+  - Acceptance: The same, onto the enquiry’s timeline and into its folder. A new enquiry is made in the same change, from the sender’s name, address or number and the channel unless something else is typed. A file can be kept encrypted with the enquiry; one the folder won’t take is kept too, and said.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): attach a message to an enquiry`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `1a36800`, applied here as `63c613a` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.168 Make room in a conversion for what was kept — fac944f
+  - Why: US-ENQ-06.
+  - Files: `src/main/intake/convert.ts`, `tests/main/intake/convert.test.ts`
+  - Depends on: P11.167
+  - Acceptance: What was kept is made ready before the change, given inside it, tidied after it, and taken back when it is refused, wherever the refusal comes from.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): make room in a conversion for what was kept`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8e889c5`, applied here as `fac944f` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.169 Give kept files to the client on converting — bb754b4
+  - Why: The task before.
+  - Files: `src/main/messages/on-convert.ts` (new), `tests/main/messages/on-convert.test.ts` (new)
+  - Depends on: P11.168
+  - Acceptance: Each is a sealed file of the client’s under the category it was kept for, and the messages name the client. One that can’t be read holds nobody up, and is said.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): give kept files to the client on converting`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `b275f70`, applied here as `bb754b4` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.170 List and open what is kept with an enquiry — 0edd8a3
+  - Why: US-ENQ-05.
+  - Files: `src/main/messages/kept.ts` (new), `src/shared/contracts/messages.ts`, `tests/main/messages/kept.test.ts` (new)
+  - Depends on: P11.169
+  - Acceptance: For whoever may work on the enquiry; a file of a message that waits, for whoever reads the review list.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): list and open what is kept with an enquiry`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `c795fc7`, applied here as `0edd8a3` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge. *(31 Dec 2026)* The commit's change is this task's, but its subject and body are P11.194's: the session's list of drafts held two under one short name.
+
+- [x] P11.171 Serve the review list — 4e5c82c
+  - Why: `02_AppFlow.md` §11.5.
+  - Files: `src/shared/contracts/messages.ts`, `src/main/ipc/messages.ts`, `tests/main/access/messages.test.ts` (new)
+  - Depends on: P11.170
+  - Acceptance: `messages.held`, `.get` and `.candidates`, for managers and partners; each is proved by role.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/contract.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): serve the review list`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `19df77f`, applied here as `4e5c82c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.172 Serve dismissing, blocking and the senders — 340a1ea
+  - Why: US-MSG-04.
+  - Files: `src/shared/contracts/messages.ts`, `src/main/ipc/messages.ts`, `tests/main/access/messages.test.ts`
+  - Depends on: P11.171
+  - Acceptance: `messages.dismiss`, `.block`, `.senders` and `.forgetSender`; writes refused while read-only; `messages.changed` after each, which names nobody.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/contract.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): serve dismissing, blocking and the senders`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `fe34b4e`, applied here as `340a1ea` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.173 Serve attaching a message, and its files — cc09bfb
+  - Why: US-MSG-02, US-MSG-03.
+  - Files: `src/shared/contracts/messages.ts`, `src/main/ipc/messages.ts`, `tests/main/access/messages.test.ts`
+  - Depends on: P11.172
+  - Acceptance: `messages.fileToClient`, `.fileToEnquiry`, `.openFile` and `.kept`; a new enquiry has its folder’s record at once; the screens concerned are told.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/contract.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): serve attaching a message`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `a5785cd`, applied here as `cc09bfb` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.174 Remember the files chosen for a message being added — 7362988
+  - Why: `04_TRD.md` §5.8: a screen never has a path.
+  - Files: `src/main/messages/chosen.ts` (new), `src/shared/contracts/messages.ts`, `tests/main/messages/chosen.test.ts` (new)
+  - Depends on: P11.173
+  - Acceptance: A token and a name for each, good for four hours and until the message is saved.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): remember the files chosen for a message`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8e5dd69`, applied here as `7362988` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.175 Serve adding a message by hand — 161dfe0
+  - Why: US-MSG-05.
+  - Files: `src/shared/contracts/messages.ts`, `src/main/ipc/messages.ts`, `tests/main/access/messages.test.ts`
+  - Depends on: P11.174
+  - Acceptance: `messages.chooseFiles` and `messages.add`; refused, it can be sent again with the same files.
+  - Verify: `npm run gate`; `npm test -- tests/main/access tests/contract.test.ts`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): serve adding a message by hand`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `c5a6d44`, applied here as `161dfe0` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.176 Delete overdue messages every day — 431b7e1
+  - Why: `04_TRD.md` §6.3.
+  - Files: `src/main/ipc/messages.ts`, `src/main/messages/messages.ts`, `tests/main/messages/job.test.ts` (new)
+  - Depends on: P11.175
+  - Acceptance: The job `messages.tidy`: ten minutes after start-up, then every 24 hours; counts in the log and no name; nothing while the app is read-only. The domain’s part for the intake domain is registered with the switch on, and whoever decided on a message is kept either way.
+  - Verify: `npm run gate`; `npm test -- tests/main/messages`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): delete overdue messages every day`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `2aa8619`, applied here as `431b7e1` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.177 Give the audit log its words for messages — d9c27cc
+  - Why: The Activity and AML screens read them.
+  - Files: `src/shared/domain/aml.ts`, `tests/shared/aml/words.test.ts`
+  - Depends on: P11.176
+  - Acceptance: Every action the domain records reads as words, held by a test that finds them in the code.
+  - Verify: `npm run gate`; `npm test -- tests/shared`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): give the audit log its words for messages`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `16a5913`, applied here as `d9c27cc` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.178 Hold held files to a backup and a restore — cb4ff21
+  - Why: A restore must not leave a held message without its files.
+  - Files: `tests/main/backup/held-files.test.ts` (new)
+  - Depends on: P11.177
+  - Acceptance: A held file comes back with its message from a real backup and opens; one no message was recorded for is in no backup.
+  - Verify: `npm run gate`; `npm test -- tests/main/backup`
+  - Branch: `feat/enquiries`
+  - Commit: `test(messages): hold held files to a backup and a restore`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `8b4d536`, applied here as `cb4ff21` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.178a Tag what came with a message by how it came — 968a432
+  - Why: the review of stage 2 (30 Dec 2026): 08 §7.3 has an attachment tagged Email, and §8.2 WhatsApp. The tags are in the practice’s list from the start (P11.29), and nothing put them on.
+  - Files: `src/main/files/tags.ts`, `src/main/files/add.ts`, `tests/main/files/add-held.test.ts`
+  - Depends on: P11.178
+  - Acceptance: A file of a message’s put in a client’s folder or encrypted store has the ready-made tag *Source / Email* or *Source / WhatsApp* from the moment it is recorded, put on by whoever filed it. A file that came another way takes none.
+  - Verify: `npm run gate`; `npm test -- tests/main/files tests/main/messages`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(files): tag what came with a message by how it came`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `d3beb27`, applied here as `968a432` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.178b Give an enquiry’s files that tag when it becomes a client — f0b5cc8
+  - Why: the task before: tags come with the client (08 §6.1), so what came with an enquiry’s messages takes its tag then.
+  - Files: `src/main/files/hand-over.ts`, `tests/main/files/hand-over.test.ts`
+  - Depends on: P11.178a
+  - Acceptance: When an enquiry’s folder becomes its client’s, the files that came with a message take the tag for how they came, in the same change; the rest take none.
+  - Verify: `npm run gate`; `npm test -- tests/main/files tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(files): give an enquiry's files that tag when it becomes a client`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `e071a4a`, applied here as `f0b5cc8` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.178c Upgrade js-yaml past its advisory — d79cc19
+  - Why: the branch’s *Full check* of 30 Dec 2026 stopped at the audit of the whole tree: GHSA-2xrw-5p2q-h55j (high), a file made to attack can make js-yaml before 4.3.3 use up the computer. Only the build tools and ESLint use it, on this project’s own files; none of it ships, and the audit of what ships passes.
+  - Files: `package-lock.json`
+  - Depends on: P11.178b
+  - Acceptance: js-yaml is 4.3.3, the fixed release inside the range its users ask for (^4.1.0 and ^4.3.2), and nothing else in the lock file changes. Both audits pass with no new exception.
+  - Verify: `npm run gate`; the gate’s two audits; `npx electron-vite build`
+  - Branch: `feat/enquiries`
+  - Commit: `chore(deps): upgrade js-yaml past its advisory`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `2dc0362`, applied here as `d79cc19` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.179 Write what the review list’s screens draw alike — 87bd2d7
+  - Why: `03_UI_Spec.md` §7.7.
+  - Files: `src/renderer/src/screens/messages/messagesKit.tsx` (new), `tests/renderer/messages/kit.tsx` (new), `tests/renderer/messages/messages-kit.test.tsx` (new)
+  - Depends on: P11.178c
+  - Acceptance: Who a message is from, always with the address or the number; when it is deleted; why somebody is offered; and, for each file, its folder, the encrypted store under a category, or nowhere.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): write what the review list's screens draw alike`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7eb9f53`, applied here as `87bd2d7` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.180 Hold what the review list and a message need — 95b82ee
+  - Why: OD-2 (strict): the calls live in hooks.
+  - Files: `src/renderer/src/screens/messages/useReviewTab.ts` (new), `src/renderer/src/screens/messages/useReviewActions.ts` (new), `src/renderer/src/screens/messages/useHeldMessage.ts` (new)
+  - Depends on: P11.179
+  - Acceptance: The list by channel and page, and which message is open; blocking and dismissing, each asked about first; once a message is dealt with the next one is opened, never one that went with its sender.
+  - Verify: `npm run gate`; `npm run typecheck`; the two tasks after this test it
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): hold what the review list and a message need`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `65056f5`, applied here as `95b82ee` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.181 Draw a held message — a743d08
+  - Why: US-MSG-01, US-MSG-04.
+  - Files: `src/renderer/src/screens/messages/HeldMessageView.tsx` (new), `src/renderer/src/screens/messages/HeldMessage.tsx` (new), `tests/renderer/messages/held-message.test.tsx` (new)
+  - Depends on: P11.180
+  - Acceptance: Read whole, as plain text; who it is likely to be from, with why; its files, each opened as a read-only copy, a program or a script named and not kept; the four actions always in one order, *Attach* the main one when somebody is likely and *New enquiry* when not.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): draw a held message`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `65a175e`, applied here as `a743d08` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.182 Draw the review list — 3b4d07e
+  - Why: US-MSG-01; `02_AppFlow.md` §11.5.
+  - Files: `src/renderer/src/screens/messages/ReviewTabView.tsx` (new), `src/renderer/src/screens/messages/ReviewTab.tsx` (new), `tests/renderer/messages/review-list.test.tsx` (new)
+  - Depends on: P11.181
+  - Acceptance: One list for both channels: the sender, the subject or the first line, the number of files and when; the day it goes once that is two weeks away; the open message beside it from 1,280 px and under it below that.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): draw the review list`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `838a157`, applied here as `3b4d07e` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.183 Show the review list as a tab of Communications — 7f51635
+  - Why: 08 §4.
+  - Files: `src/renderer/src/screens/comms/useCommunicationsScreen.ts`, `src/renderer/src/screens/comms/CommunicationsScreenView.tsx`, `tests/renderer/messages/review-tab.test.tsx` (new)
+  - Depends on: P11.182
+  - Acceptance: For managers and partners with the switch on, with the number that waits on the tab; staff don’t see it, and nothing of it is asked for.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): show the review list as a tab of Communications`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `0753c90`, applied here as `7f51635` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.184 Let the enquiry form start from something — 3a886c1
+  - Why: US-MSG-03; one form, not two.
+  - Files: `src/renderer/src/screens/enquiries/useEnquiryDialog.ts`, `src/renderer/src/screens/enquiries/EnquiryDialogView.tsx`, `src/renderer/src/screens/enquiries/enquiriesKit.tsx`
+  - Depends on: P11.183
+  - Acceptance: It can be started with what a message says, saved another way than `enquiries.save`, take more after its own boxes, and offer something else than *Open* beside somebody it may be already.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): let the enquiry form start from something`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `97a4e05`, applied here as `3a886c1` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.185 Search the open enquiries with the client picker’s own state — 0242586
+  - Why: A second box of the same kind would drift from the first.
+  - Files: `src/renderer/src/screens/clients/kit/useClientKitFields.ts`, `src/renderer/src/screens/clients/kit/ClientKitFieldsView.tsx`, `src/renderer/src/screens/enquiries/useEnquiryPicker.ts` (new)
+  - Depends on: P11.184
+  - Acceptance: The client picker behaves as before; its state takes another search, and the enquiries’ is one.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): search the open enquiries with the client picker's own state`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `b0a1352`, applied here as `0242586` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.186 Find an open enquiry with the client picker’s box — f1340a3
+  - Why: The task before; a drawing file calls no channel (P3.3), so the two are apart.
+  - Files: `src/renderer/src/screens/enquiries/EnquiryPicker.tsx` (new)
+  - Depends on: P11.185
+  - Acceptance: The enquiries’ picker is the client picker’s box with the enquiries’ search.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): find an open enquiry with the client picker's box`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `9094651`, applied here as `f1340a3` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.187 Draw making a new enquiry from a message — e885dd0
+  - Why: US-MSG-03; 08 §6: one click makes the enquiry and its folder.
+  - Files: `src/renderer/src/screens/messages/useNewEnquiryDialog.ts` (new), `src/renderer/src/screens/messages/NewEnquiryDialog.tsx` (new)
+  - Depends on: P11.186
+  - Acceptance: Filled in from the message, so that it can be accepted as it stands: the name, the address or the number, and the subject or first line as what they want; likely duplicates, each with *Attach instead*; where each file goes; a file its folder didn’t take is said.
+  - Verify: `npm run gate`; `npm run typecheck`; two tasks on tests it
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): draw making a new enquiry from a message`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `27522d6`, applied here as `e885dd0` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.188 Draw attaching a message to a client or an enquiry — 3b3f971
+  - Why: US-MSG-02.
+  - Files: `src/renderer/src/screens/messages/useAttachDialog.ts` (new), `src/renderer/src/screens/messages/AttachDialogView.tsx` (new), `src/renderer/src/screens/messages/AttachDialog.tsx` (new)
+  - Depends on: P11.187
+  - Acceptance: Whoever it may be from first, each with why; another client, or an open enquiry, by its picker; where each file goes; *Remember this sender for the client*, ticked unless the address or the number would find them again.
+  - Verify: `npm run gate`; `npm run typecheck`; the next task tests it
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): draw attaching a message to a client or an enquiry`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `2493e7a`, applied here as `3b3f971` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.189 Open both dialogs from a message, and test them — 9cd82fd
+  - Why: US-MSG-02, US-MSG-03.
+  - Files: `src/renderer/src/screens/messages/useHeldMessage.ts`, `src/renderer/src/screens/messages/HeldMessage.tsx`, `tests/renderer/messages/attach-and-new.test.tsx` (new)
+  - Depends on: P11.188
+  - Acceptance: Each does its step in one call and opens the next message. That a message was dealt with is heard before that call answers, so the open dialog stays until it has said how it went, also when the list is empty by then.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): open both dialogs from a message`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `5731db8`, applied here as `9cd82fd` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.190 Draw adding a message by hand — 022e250
+  - Why: US-MSG-05: until block 11D reads a mailbox, this is how the list is filled; afterwards it is for a message that came another way.
+  - Files: `src/renderer/src/screens/messages/useAddMessageDialog.ts` (new), `src/renderer/src/screens/messages/AddMessageDialogView.tsx` (new), `src/renderer/src/screens/messages/AddMessageDialog.tsx` (new)
+  - Depends on: P11.189
+  - Acceptance: The channel, who it is from, when, a subject for an email, the text, and files by the system’s dialog.
+  - Verify: `npm run gate`; `npm run typecheck`; the next task tests it
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): draw adding a message by hand`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `c2a9bcd`, applied here as `022e250` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.191 Open it from the list, and test it — 900485b
+  - Why: US-MSG-05.
+  - Files: `src/renderer/src/screens/messages/useReviewTab.ts`, `src/renderer/src/screens/messages/ReviewTab.tsx`, `tests/renderer/messages/add-message.test.tsx` (new)
+  - Depends on: P11.190
+  - Acceptance: What was added is opened at once; a file that wasn’t kept is named with why; a refusal is said under its box.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): add a message from the review list`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `7e80ce3`, applied here as `900485b` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.192 Draw Settings → Enquiries and messages — 9577ae5
+  - Why: 08 §6: the periods are settings; a block can be undone.
+  - Files: `src/renderer/src/screens/settings/useEnquiriesSection.ts` (new), `src/renderer/src/screens/settings/EnquiriesSectionView.tsx` (new), `src/renderer/src/screens/settings/EnquiriesSection.tsx` (new)
+  - Depends on: P11.191
+  - Acceptance: The two periods, with how many a shorter one erases said before it is saved; the senders, each with **Unblock** or **Forget**.
+  - Verify: `npm run gate`; `npm run typecheck`; the next task tests it
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): draw Settings → Enquiries and messages`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `18115c9`, applied here as `9577ae5` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.193 List that section, and hold it by role — 100946b
+  - Why: Split from the task before under plan rule 2.
+  - Files: `src/renderer/src/screens/settings/sections.ts`, `tests/renderer/messages/settings-section.test.tsx` (new)
+  - Depends on: P11.192
+  - Acceptance: Listed after Backups and Client folders, for managers and partners with the switch on; only a partner changes the periods.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(intake): list Settings → Enquiries and messages`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `9ee1ed8`, applied here as `100946b` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.194 Draw the files kept with an enquiry — 4c05cca
+  - Why: US-ENQ-05: a file that was not to lie in the folder must still be found.
+  - Files: `src/renderer/src/screens/messages/useKeptFiles.ts` (new), `src/renderer/src/screens/messages/KeptFilesView.tsx` (new), `src/renderer/src/screens/messages/KeptFiles.tsx` (new)
+  - Depends on: P11.193
+  - Acceptance: Each with its category, its size and when it came, and the way to open a copy; nothing at all when there are none.
+  - Verify: `npm run gate`; `npm run typecheck`; the next task tests it
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): draw the files kept with an enquiry`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `611d4ff`, applied here as `4c05cca` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.195 Show them on the enquiry’s own screen — 2f9fc0c
+  - Why: The task before.
+  - Files: `src/renderer/src/screens/enquiries/EnquiryScreen.tsx`, `tests/renderer/messages/kept-files.test.tsx` (new)
+  - Depends on: P11.194
+  - Acceptance: Under its Files, and also where there are no client folders.
+  - Verify: `npm run gate`; `npm test -- tests/renderer`
+  - Branch: `feat/enquiries`
+  - Commit: `feat(messages): show the files kept with an enquiry`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `179deb1`, applied here as `2f9fc0c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.196 Look at the review list in the smoke test — cd2956c
+  - Why: `CLAUDE.md` (*Verification gates, exactly*).
+  - Files: `e2e/smoke.mjs`, `src/renderer/src/screens/comms/CommunicationsScreen.tsx`
+  - Depends on: P11.195
+  - Acceptance: With the switch on for the run, a made-up message is opened in the list and scanned with axe.
+  - Verify: `npx electron-vite build`; `npm run smoke` with both switches on
+  - Branch: `feat/enquiries`
+  - Commit: `test(messages): look at the review list in the smoke test`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `56c5e14`, applied here as `cd2956c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.197 Drive a message from the review list to a client in the built app — a4f23b9
+  - Why: `CLAUDE.md` (*Verification gates, exactly*). The enquiry’s own way is driven already.
+  - Files: `e2e/flows/review-list.mjs` (new)
+  - Depends on: P11.196
+  - Acceptance: With both switches on for the run: a message with two files added by hand; made into a new enquiry, one file to its folder and one kept encrypted; found on its screen and on the disk; converted; the client’s file with the message in its conversation, the folder at the top of the place and the kept file sealed. A sender is blocked. The other flows pass unchanged.
+  - Verify: `npx electron-vite build`; `npm run smoke -- --flows`
+  - Branch: `feat/enquiries`
+  - Commit: `test(messages): drive a message to a client in the built app`
+  - Documents in the same commit: `04_TRD.md` §12.3
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `2195391`, applied here as `a4f23b9` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.197a Hold both logs to say nothing of an enquiry or a message — 5bde7f0
+  - Why: the review of stage 2 (30 Dec 2026): `04_TRD.md` §9.20 promises a test that the audit log and the app’s log hold nothing personal of either, and none looked.
+  - Files: `tests/main/intake/log-leak.test.ts` (new)
+  - Depends on: P11.197
+  - Acceptance: Through the real registry an enquiry is written, changed, given entries and files, refused, lost and erased, and messages are held, opened, attached, dismissed and blocked, with some of it failing on purpose. No name, address, number, text or file’s name of theirs is in the audit log or the app’s log. `04_TRD.md` §9.20 names the test.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/enquiries`
+  - Commit: `test(intake): hold both logs to say nothing of an enquiry or a message`
+  - Note: *(31 Dec 2026)* Carried by patch (OD-157) from the Windows repository's `bca86ef`, applied here as `5bde7f0` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.198 Write enquiries and the review list into the guides — 77373ab
+  - Why: `01_PRD.md` §4.15.
+  - Files: `docs/USER-GUIDE.md`, `docs/ADMIN-GUIDE.md`, `docs/legal/PRIVACY-NOTICE.md` — documentation only
+  - Depends on: P11.197a
+  - Acceptance: What an enquiry is and how it becomes a client; the review list’s four actions; what is erased, when, and that a backup made before still holds it until that backup goes; who sees what. The privacy notice gains people who are not yet clients.
+  - Verify: `node scripts/secret-scan.mjs --all`
+  - Branch: `feat/enquiries`
+  - Commit: `docs(intake): write enquiries and the review list into the guides`
+  - Note: *(31 Dec 2026)* Documents only in the Windows repository (`4e09529`): their text came here with the block's documents, `77373ab`.
+
+- [x] P11.199 List the block’s checks for a real Windows PC and a real Mac — 77373ab
+  - Why: 08 §12.4.
+  - Files: `docs/RELEASING.md` — documentation only
+  - Depends on: P11.198
+  - Acceptance: §3d: converting with a file of the enquiry’s open in Word (refused, with nothing changed), then closed; the folder’s move on NTFS, APFS and a share; erasing with a file open; dropping on an enquiry; a held file opened with Office’s Protected View.
+  - Verify: `node scripts/secret-scan.mjs --all`
+  - Branch: `feat/enquiries`
+  - Commit: `docs(intake): list the block's checks for real PCs`
+  - Note: *(31 Dec 2026)* Documents only in the Windows repository (`a770543`): their text came here with the block's documents, `77373ab`.
+
+- [x] P11.200 Bring the specifications in line with the block as built — 77373ab
+  - Why: `CLAUDE.md`; 08 §12.1.
+  - Files: `docs/01_PRD.md`, `docs/02_AppFlow.md`, `docs/03_UI_Spec.md`, `docs/04_TRD.md`, `docs/05_Schema.md`, `docs/DOMAINS.md`, `docs/08_Client_Files_Messages_Onboarding.md` — documentation only
+  - Depends on: P11.199
+  - Acceptance: Every *target* entry of this design read against the code and made *current*, or corrected; 08 §6 gains what was learnt.
+  - Verify: `npm test -- tests/docs`
+  - Branch: `feat/enquiries`
+  - Commit: `docs(intake): bring the specifications in line with the block as built`
+  - Note: *(31 Dec 2026)* Documents only in the Windows repository (`24427c5`): their text came here with the block's documents, `77373ab`.
+
+- [x] P11.201 Review the block before it is switched on — 77373ab
+  - Why: As P11.70 for stage 1.
+  - Files: `docs/PASSES.md`, `docs/06_Plan.md` — documentation only
+  - Depends on: P11.200
+  - Acceptance: A clean-slate review, recorded as a *Review* pass: the code against 08 §6 and `01` to `05`; that no personal detail of an enquiry or a sender reaches the audit log or the app’s log; that only an enquiry’s folder can be erased; what staff can see; the switch off. Each finding is a lettered task, done before the switch.
+  - Verify: `git diff --stat <last-pass-commit> HEAD -- . ':!docs/PASSES.md'` before recording
+  - Branch: `feat/enquiries`
+  - Commit: `docs(passes): record the review of the enquiries block`
+  - Note: *(31 Dec 2026)* Documents only in the Windows repository (`f22e56f`): their text came here with the block's documents, `77373ab`.
+
+- [x] P11.201ma Give the menu under a dialog a test file of its own — 586683b
+  - Why: `tests/renderer/design/shell.test.tsx` is 808 lines here once the enquiries' entry of the menu is in it; the limit is 800 (P4.17).
+  - Files: `tests/renderer/design/shell.test.tsx`, `tests/renderer/design/menu-under-dialog.test.tsx` (new)
+  - Depends on: P11.201
+  - Acceptance: the two cases of P9.71o, this repository's own, are in the new file, unchanged, and pass there; `shell.test.tsx` is under 800 lines, and a later patch of the Windows repository's still meets the lines it knows.
+  - Verify: `npm run typecheck`; `npm run lint`; `npm test -- tests/renderer/design tests/repo`
+  - Branch: `feat/enquiries`
+  - Commit: `test(design): give the menu under a dialog a test file of its own`
+  - Note: *(31 Dec 2026)* `586683b`. 758 lines and 111.
 
 ## Parked until Phases 1 and 2 are complete
 
