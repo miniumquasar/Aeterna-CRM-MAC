@@ -2,7 +2,7 @@
 
 **Product:** AETERNA CRM · **Document date:** 25 Dec 2026 · **Status:** **approved, not built.** The owner approved this plan on 25 Dec 2026 (OD-146, `docs/06_Plan.md`). It is the design reference for Phase 11 of the plan, as `07_Onboarding_Corrections.md` is for Phases 5 to 9. Nothing here exists in the code until its task in `06_Plan.md` is ticked; where this document says *today*, it was read from the code at `ebe4e7c`.
 
-> **In this repository (30 Dec 2026).** This is the Windows repository's document, carried here with each stage (OD-157): stage 1 (block 11B) on 30 December 2026, stage 2 (block 11C), stage 3 (block 11D) and stage 4 (block 11E) on 31 December. Where it says *this repository* or *here*, it means `Aeterna-CRM`. What a stage needed on a Mac is in `06_Plan.md`, in its block's own rows (P11.70ma to P11.70mn, P11.201ma).
+> **In this repository (30 Dec 2026).** This is the Windows repository's document, carried here with each stage (OD-157): stage 1 (block 11B) on 30 December 2026, stage 2 (block 11C), stage 3 (block 11D) and stage 4 (block 11E) on 31 December. Stage 6 (block 11G) followed on 1 January 2027; stage 5, WhatsApp, isn't built yet. Where it says *this repository* or *here*, it means `Aeterna-CRM`. What a stage needed on a Mac is in `06_Plan.md`, in its block's own rows (P11.70ma to P11.70mn, P11.201ma).
 
 > **What this answers.** On 25 Dec 2026 the owner asked for three things as one programme: the client onboarding he had built as a separate platform, brought into this app; WhatsApp and email correspondence with clients, checked about every hour and filed under each client; and a file system for client documents that works from the app and from Finder or File Explorer. This document records what he decided, what the research found, how the parts fit and the order they are built in. Each block's own design task turns its section here into PRD stories, screens (`02_AppFlow.md`, `03_UI_Spec.md`), technical design (`04_TRD.md`), tables (`05_Schema.md`) and plan rows, the way P9.60 designed block 9G.
 
@@ -376,6 +376,25 @@ The starting checklist. The 2, 3 and 4-day figures come from the separate platfo
 
 **The gate (OD-155).** Moving a client from Onboarding to Active is refused while a required step is neither Verified nor Not needed. A manager or partner can override the refusal with a reason; with no AML check on file, only a partner can. The override is written to the audit log and shown on the client's file. The gate is built through the clients domain's change hook (`src/main/records/clients/hooks.ts`), whose listeners run inside the status change and can refuse it, so the clients code itself does not change.
 
+### 9.1 What block 11G's design settled (31 Dec 2026, P11.295)
+
+- **What the app settles can't be settled by hand.** The table's first, third, sixth and eighth steps are read off the record; a person can say that a letter or an authorisation isn't needed, and that is Onboarding gaps' own mark.
+- **Days count from a step's turn**, not from the start: the 21 days of an authorisation begin when the letter is signed.
+- **Whom a step waits for** decides who is reminded: the client is; a previous accountant and HMRC aren't, and their steps can still stall.
+- **One reminder for all a client owes**, and the days between two count for each step from when it was last asked for.
+- **What came from the client** and is on no step is shown at the top of their checklist, to be put on one.
+- **The practice's list is one setting** that a partner changes, and holds for checklists that start from then on.
+- **It ends** when the client becomes Active or is no longer a client; a client put back to Onboarding starts a new one.
+- **It needs none of the other switches.** Without client folders, no files go on a step.
+- **A new client's folder** is made with the first file added by hand, as with the first email filed (P11.313).
+
+### 9.2 What building stage 6 settled (1 Jan 2027, P11.297 to P11.331)
+
+- **An import isn't held by the gate.** It brings a whole workbook in at once, and a client takes the status the workbook has. One it brings in Onboarding gets a checklist, and the checklist of one it makes Active ends, which the audit log says.
+- **What somebody sent as an enquiry,** before they were a client, is offered on their first checklist with what they send after it: the passport often comes before anybody has said yes.
+- **A client just switched on:** those already in Onboarding get their checklists within a minute of the first sign-in, or when anybody opens one.
+- **A list left for a moment** is read again on coming back when anything has changed meanwhile, on every screen of the app.
+
 ## 10. Proposals and letters (stage 7, block 11H)
 
 - A proposal is drawn from a fee table. The engagement letter is produced from the practice's own wording, pasted once into Settings, as a PDF, through the app's existing PDF route. The app ships headings and merge fields only, no legal wording. A professional clearance letter goes to the previous accountant.
@@ -395,7 +414,7 @@ Nine stages, client folders and tags first (OD-156). Each stage is useful by its
 | 11D | 3. Email in and out | Mailboxes by IMAP, the hourly check, matching and filing, sending with attachments | 110 to 130; *(31 Dec 2026, P11.202)* 54 filed, P11.204 to P11.257 | After stage 2 |
 | 11E | 4. Group reminders by email | Filtered groups, the preview, paced sending, bounces | 35 to 45; *(31 Dec 2026, P11.256)* 39 filed, P11.258 to P11.296 | After stage 3 |
 | 11F | 5. WhatsApp link | The trial, then linking, reading, filing and sending, and group reminders by WhatsApp | 90 to 115 | After the trial passes |
-| 11G | 6. Onboarding | The checklist, Chasers due, stalled steps, the gate with its override | 60 to 80 | After stage 2 |
+| 11G | 6. Onboarding | The checklist, Chasers due, stalled steps, the gate with its override | 60 to 80; *(31 Dec 2026, P11.295)* 37 filed, P11.297 to P11.333 | After stage 2 |
 | 11H | 7. Proposals and letters | The fee table, the proposal, the engagement letter, the clearance letter | 50 to 60 | After stage 6 |
 | 11I | 8. Microsoft 365 mailboxes | Reading through Microsoft's own sign-in, feeding the same hourly check and review list | 30 to 40 | After stage 3 |
 

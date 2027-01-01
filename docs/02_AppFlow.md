@@ -752,6 +752,15 @@ As built of the channel (P11.57, P11.58; `src/main/ipc/files.ts` with the rules 
 | Transitions | Row → `enquiry { enquiryId }` | current |
 | Loading / Empty / Error | Table `loading`; "No enquiries yet" with **Add an enquiry**; "No open enquiries" with **Show all**; "No enquiries match" with **Clear the search and filters**; `LoadProblem` "The enquiries couldn't be loaded" | current |
 
+**Block 11G (current; behind `onboarding`; P11.319, P11.320).** The strip gains *Onboarding* before *Files*, chosen by `tab: 'onboarding'`.
+
+| Aspect (the Onboarding tab) | Detail | Status |
+|---|---|---|
+| Channels | `clientOnboarding.list` (staff: their own); event `clientOnboarding.changed` | current |
+| Actions | *Everyone*, *Stalled*, *To look at*, *Ready*, each with its number; column sort | current |
+| Transitions | Row → `clientFile { clientId, tab: 'onboarding' }` | current |
+| Loading / Empty / Error | Table `loading`; "Nobody is being onboarded" with how somebody comes to be; "None of them" for a view; `LoadProblem` "The clients being onboarded couldn't be loaded" | current |
+
 ### 11.5 `communications` — Communications
 
 | Aspect | Detail | Status |
@@ -780,6 +789,15 @@ As built of the channel (P11.57, P11.58; `src/main/ipc/files.ts` with the rules 
 | Actions | **New group reminder**; open one of the list; **Pause**, **Go on**, **Try the 3 not sent again**, **Stop…** (which asks first); *What it says*; *Everyone*, *Went wrong*, *Left out* | current |
 | Transitions | A client's row → `communications { clientId }`; **Open Settings → Email** while email can't be sent from the app | current |
 | Loading / Empty / Error | "Loading the group reminders…"; "No group reminders yet" with what one is; `LoadProblem` "The group reminders couldn't be loaded" or "The group reminder couldn't be loaded" | current |
+
+**Block 11G (current; behind `onboarding`; P11.322, P11.323).** The strip gains *Chasers due* after *Review list*, with how many clients, chosen by `tab: 'chasers'`.
+
+| Aspect (the Chasers due tab) | Detail | Status |
+|---|---|---|
+| Channels | `clientOnboarding.chasers`, `.asked`; the message dialog's (`templates.merge` with `onboarding_items`, `email.send`, `whatsapp.open`); event `clientOnboarding.changed` | current |
+| Actions | **Email them**, **WhatsApp**: the *Onboarding reminder* filled in, for a person to send; once it has gone the client is noted as asked. **I have asked them**: a call or a visit | current |
+| Transitions | **Their checklist** → `clientFile { clientId, tab: 'onboarding' }` | current |
+| Loading / Empty / Error | "Loading whom to ask again…"; "Nobody to ask again today" with when somebody comes up; `LoadProblem` "Whom to ask again couldn't be loaded" | current |
 
 ### 11.6 `deadlines` — Deadlines
 
@@ -991,6 +1009,7 @@ Built so far of the Files tab's channels (behind `clientFolders`; the tab above 
 
 - `files.list` (P11.34): `{ clientId }` gives `ClientFiles` to anyone who may see the client, and refuses anyone else before anything is looked at. It says where the place stands on this PC (`unset`, `unconnected`, `unreachable`, `mismatch` or `ready`), where the client's folder stands by its record (`not_made`, `made` or `missing`; none while the client has no record of one), with the folder's path while it is made and the place is ready, the sub-folders a file can go in, and every file the index holds: present, missing and sealed, each with its tags by id, who added it, and whether its type opens in its own program. `sameContent` lists the contents held by more than one file: the client's own files by id, files under other clients the person may see by name and client (the first ten), and a count for clients the person may not see. `can.forget` is true for a partner. The list comes from the index whatever the place's state, so each state of the tab still has the files behind it; only the place's marker is read on the disk.
 - `files.add` (P11.36): `{ clientId, subFolder? }`, a write, so it is refused while the app is read-only. The main process shows the file dialog ("Add files for {client}") and copies what the person chooses into the sub-folder named, or into General. The answer is `AddFilesResult`: `added` (each with the name it was given, which carries a number when the folder already had that name, its sub-folder, its size, and `already`: where the same content was filed before it, or null), `skipped` (each with its name and why, in words), and `cancelled` when the dialog was closed with nothing chosen. Before the dialog is shown the request is refused for `paths` (`invalid`; a screen never sends a path), a client the person may not see, a place that isn't ready on this PC (in words that say what to do and never hold the path), a folder that isn't made or has gone ("Make the folder again first"), and a sub-folder that can't be one or that the folder doesn't have. More than 500 chosen files are refused with words that say how to add more. `files.changed` is sent for the client when anything was added.
+- A client's folder that was never made is made with their first file, whether it is chosen, dropped or pasted (P11.313); one that was made and has gone is refused as before, for a person to say where it went.
 - `files.add` with `sealAs` (P11.48a): `{ clientId, sealAs }`, where `sealAs` is a document category, adds what the person chooses sealed from the start: each file is encrypted straight into the app's own store and listed as a sealed file, with no sub-folder, and no plain copy is written to the client's folder at any moment. It is how the tab's **Add files** offers *Identity document (sealed)* (`sealAs: 'identity'`). The dialog is titled "Add sealed files for {client}". No place has to be ready on this PC, and the client's folder need not be made. Before the dialog is shown the request is refused for `paths`, a client the person may not see, a category that is not the documents' (`invalid` beside `sealAs`), and a `subFolder` sent with it (`invalid` beside `subFolder`: "A sealed file is kept in the encrypted store, not in a sub-folder. Choose one or the other."); `sealAs` and `subFolder` sent as null are as if not sent. A file is skipped in the words an add uses, or the store's own (with no key for the documents, nothing is kept plain). `already` names a plain copy of the same content in the client's folder, for the person to seal or delete. `files.changed` is sent once when any file was added.
 - `files.paste` (P11.60a): `{ clientId, subFolder?, sealAs? }`, a write, adds what the clipboard holds as `files.add` adds a chosen file, with the same answer and the same refusals, all settled before the clipboard is read. The main process reads the clipboard itself: a file copied in File Explorer or Finder (one at a time), or a picture, saved as "Pasted picture 2026-12-25 1432.png", the time in the UK. Nothing there that can be filed is `invalid` beside `clipboard`: "There is nothing on the clipboard that can be filed."
 - `files.addDropped` (P11.61): `{ clientId, subFolder?, sealAs?, paths }`, a write, adds files dropped on a screen as `files.add` adds chosen ones, with the same answer and the same refusals. The one channel that takes paths: between 1 and 500 whole paths, a file dropped twice taken once. Only the bridge calls it (P11.61a): it reads each path from the file the person dropped. Each is then checked as a chosen file is, so a folder or a link is skipped ("Only files can be added"), and so are a file that has gone and one of the app's own.
@@ -1002,6 +1021,18 @@ Built so far of the Files tab's channels (behind `clientFolders`; the tab above 
 The `deadlines` tab's target additions (07 §30.5, §36.3, §36.5–§36.7; C15.12, C15.16, C15.24, C15.30, C15.30a): the open card in two groups, *Due within 12 months* and *Later: periods under way*, each with a count; **Add a deadline** (§13.8); **Stop deadlines…** (managers, §13.9) and the banner "Deadlines stopped from {date}" (or, for a winding-down client without a date, "Add the date it stopped (Stop deadlines…)"); "{n} open deadlines are hidden because {client} is a former client"; the **Accounting periods** card with **Change the accounting period…** (managers, §13.10); the Historic periods card (P5.12). None of these is in the code yet.
 
 `recordId` on the tab (a data issue's way to its record, P5.35; `issueTarget` gives it for an import finding it traces to its CRM row): the `references` tab draws the further reference with that id with the focus tint and bar (`aria-current`) and brings it into view (`GlassTable` `highlightKey`, P5.35a); the `deadlines` tab opens the dialog of the client's deadline with that id (open, historic, or filed and not needed) once the deadlines have come, and closing it takes `recordId` out of the route, replaced, so Back doesn't reopen it; a deadline opened from a row opens as before (P5.35aa). A `recordId` naming none of the tab's records, one on another client's file, and every tab that can't open a record, ignores it.
+
+The `onboarding` tab (block 11G; behind `onboarding`; P11.315 to P11.318), after *Overview*:
+
+| Aspect | Detail | Status |
+|---|---|---|
+| Channels | `clientOnboarding.get`, `.setStep`, `.addFiles`, `.removeFile`, `.finish`; `files.list`, `files.open`; event `clientOnboarding.changed` | current |
+| At the top | When it started and ended, where it stands (*Under way*, *Finished*, *Ended early*, *Ended*), how many steps are settled; **Make them active**, **Make them active now…** (§13.16), or who may | current |
+| *Came from the client* | Files by email or WhatsApp since it started that are on no step, each with a list of steps to put it on | current |
+| Each step | Its state (*Waiting* until its turn comes; *Stalled*), since when and how long it usually takes, whom it waits for, when they were asked, what the record still lacks; its files; **Mark as verified**, **Mark as received**, **Put files on it…**, **Not needed…**, **Open it again**, and the way to where the app reads it from, each only where it can be done | current |
+| Empty / Error | "No onboarding checklist" with when one starts; `LoadProblem` "The onboarding checklist couldn't be loaded" | current |
+
+The checklist is read afresh each time the tab is shown: most of what settles a step is done on other screens.
 
 ### 11.17a The client file's HMRC tab
 
@@ -1227,6 +1258,10 @@ P11.239 to P11.250; after *Email*, for managers and partners, behind `mailboxes`
 | States | None yet (a partner has **Add a mailbox**, a manager is told a partner adds it); something in the way of all of them, above the list: this PC isn't connected to the client folders, or they can't be reached | current |
 
 In *Settings → Email*, for the SMTP server: *The most a client's files may come to with one email (MB)*, 1 to 50.
+
+### 12.5 Settings → Onboarding (block 11G; behind `onboarding`)
+
+P11.324 to P11.326; after *Enquiries and messages*, for managers and partners, behind `onboarding`; partners change it. *The steps*: the practice's list in order, each moved up or down, or changed in its dialog (its name, what to ask for, whom it waits for, the days it usually takes, what it comes after, *Required*, *On the checklist*); **Add a step**; **Remove it**, which asks first, but not for the four the app settles itself. A change holds for checklists that start from then on. *Asking again*: the days between two reminders. Channels: `clientOnboarding.settings`, `.saveSettings`.
 
 ## 13. Dialogs that change stored data
 
@@ -1556,6 +1591,17 @@ P11.126 to P11.154 and P11.179 to P11.196. All are writes, refused while read-on
 | Refused | Something changed since the list was read: it says so and the list is read again. Email can't be sent from the app: Send stays off, with why | current |
 
 In a client's conversation, for a client the practice acts for: the switch *Takes group reminders* (P11.287). In *Settings → Email*: *Group reminders*, the seconds from one email to the next (P11.289).
+
+### 13.16 Onboarding: the dialogs (block 11G; behind `onboarding`)
+
+| Dialog | What it asks | Status |
+|---|---|---|
+| *"Records" isn't needed* | Why. Kept on the step (`clientOnboarding.setStep`); for the engagement letter and the authorisation it is Onboarding gaps' own mark, so the two screens agree | current |
+| *Make them active now?* | Why, under the required steps that are left. Kept on the checklist and in the audit log (`clientOnboarding.finish`) | current |
+| *Put files on "Records"* | The client's files, the newest first, with a search and ticks (`files.list`, `clientOnboarding.addFiles`) | current |
+| *Add a step*, *Change a step* | §12.5 | current |
+
+A status changed to Active anywhere else (the client's Edit dialog, the client list's bulk change) is refused with the same words under *Status* while a required step is left. An import is held by nothing: a client takes the status the workbook has, and a checklist that is under way ends.
 
 ## 14. Notifications and the bell
 
