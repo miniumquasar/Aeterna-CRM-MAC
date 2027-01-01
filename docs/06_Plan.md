@@ -45,8 +45,8 @@
 | 7 | Deadline corrections (after P2.53, or earlier for OD-29's and OD-55's set): the workbook's periods, the year in progress and the next year's deadlines, roll-forward after filing, stopping deadlines, deadlines by hand, editable accounting periods, health checks (`07_Onboarding_Corrections.md` §21–§24, §36) | 139 of 139 done |
 | 8 | The HMRC integration (after P2.53 and OD-30): sandbox foundation, agent authorisation, VAT (MTD), sync with a shadow run and a pilot group, Income Tax read-only, production readiness, documents (`07_Onboarding_Corrections.md` §25–§35) | 331 of 339 done |
 | 9 | The four ways to keep the practice's data and the closed database (07 Parts D to F): blocks 9A, 9B and 9D now (OD-113), 9G, the Mac app, now (OD-132), 9I, the Mac enhancements, now (OD-142), the later blocks when the owner says yes | 298 of 300 done |
-| 11 | Client files, messages and onboarding (the owner's approval of 25 Dec 2026, OD-146, recorded in the Windows repository), built there and carried here by patch, stage by stage (OD-157). Here so far: block 11A's tasks that clear the way for a *Full check*: the unzipper override, what it changed in the packed app, what else the audits reported, and the plan tools; block 11B, client folders and tags (stage 1), behind its switch, off, with this repository's own rows for what it needs on a Mac *(30 Dec 2026)*; block 11C, enquiries and the review list (stage 2), behind its own, off *(31 Dec 2026)*; and block 11D, email in and out (stage 3), the same *(31 Dec 2026)*; then block 11E, group reminders by email (stage 4), the same *(31 Dec 2026)* | 427 of 427 done |
-| **All** | | **2248 of 2261 done** |
+| 11 | Client files, messages and onboarding (the owner's approval of 25 Dec 2026, OD-146, recorded in the Windows repository), built there and carried here by patch, stage by stage (OD-157). Here so far: block 11A's tasks that clear the way for a *Full check*: the unzipper override, what it changed in the packed app, what else the audits reported, and the plan tools; block 11B, client folders and tags (stage 1), behind its switch, off, with this repository's own rows for what it needs on a Mac *(30 Dec 2026)*; block 11C, enquiries and the review list (stage 2), behind its own, off *(31 Dec 2026)*; and block 11D, email in and out (stage 3), the same *(31 Dec 2026)*; then block 11E, group reminders by email (stage 4), the same *(31 Dec 2026)*; then block 11G, onboarding a client (stage 6), the same *(1 Jan 2027)* | 464 of 464 done |
+| **All** | | **2285 of 2298 done** |
 | Build order | The owner's actions A1–A20 and the stage steps S2.1–S7.3 (*Build order*) | 16 of 44 done |
 
 ---
@@ -258,7 +258,7 @@ This is the order to take every task in, with the owner's actions and the checks
 | **2. Corrections before P2.53** | Four import-report corrections, a fix to two tests tied to one date (P1.2a) and the merge of the stacked branches with a full check (P3.94c); pass 34's fixes (P3.94d to P3.94l, P1.2b, P1.2c), pass 40's (P3.94m to P3.94s), pass 43's (P3.94t to P3.94v) and pass 46's (P3.94w to P3.94y); HMRC and AML as two screens (P3.175 to P3.180, OD-63); P7.6, then OD-55's first fixes; the rest of OD-29's deadline set; OD-55's period fixes; then a release, the re-import and the health checks | 83 (83 done) | P8.107 (the first group, `P3.94a, P1.2a, P3.94b–P3.94k, P3.94t–P3.94y, P3.175a, P3.175, P3.176–P3.180a`, needs nothing) | S2.4 |
 | **H. The shortest path to HMRC** | OD-65, under OD-64: the tasks HMRC's tasks name; HMRC's foundation, agent authorisation, VAT and the sync; the Companies House watch with OD-66's schedule; then Income Tax read-only and the rest of Phase 8 that needs neither HMRC nor the owner | 424 (424 done) | After P3.180a | Its last branch's merge |
 | **9. Phase 9, blocks 9A, 9B, 9D, 9G and 9I** | 07 Parts D to F under OD-113: the sync-folder guard, the audit fix after a restore on another PC, the first run in the owner's order, the PC's own mode file and identity (unused), then the database closing after the last sign-out; then 9D, the network folder (way 2), behind `networkFolders`; then 9G, the Mac app for Apple silicon, signed ad hoc until A13 (OD-132). *(9 Dec 2026)* Was: "blocks 9A, 9B and 9D", without 9G; then 9I, the Mac enhancements (OD-142). *(11 Dec 2026)* Was: "blocks 9A, 9B, 9D and 9G", without 9I | 324 (322 done) | Now (the owner's yes of 16 Nov 2026, A10; 9D's of 24 Nov 2026; 9G's of 9 Dec 2026, OD-132; 9I's of 11 Dec 2026, OD-142) | P9.10's and P9.32's Installer passes (A11); P9.69's Mac Installer pass on the owner's M4 Max (A15); P9.59's with two PCs and the Mac on A14's NAS (A14, A15) |
-| **11. Phase 11, carried by patch** | The Windows repository's Phase 11 (OD-146), carried here by patch (OD-157). First block 11A's tasks that clear the way: the unzipper override (OD-134), what it changed in the packed app, the audits and the plan tools, on `chore/phase-11-clear-the-way`, stacked on the Close's branch so that the Close's *Full check* can pass. Then block 11B, client folders and tags, on `feat/client-folders` *(30 Dec 2026)*, block 11C, enquiries and the review list, on `feat/enquiries` *(31 Dec 2026)*, and block 11D, email in and out, on `feat/email` *(31 Dec 2026)*; then block 11E, group reminders by email, on `feat/group-reminders` *(31 Dec 2026)* | 427 (427 done) | 28 Dec 2026 (OD-157) | The *Full check* of the Close with these tasks |
+| **11. Phase 11, carried by patch** | The Windows repository's Phase 11 (OD-146), carried here by patch (OD-157). First block 11A's tasks that clear the way: the unzipper override (OD-134), what it changed in the packed app, the audits and the plan tools, on `chore/phase-11-clear-the-way`, stacked on the Close's branch so that the Close's *Full check* can pass. Then block 11B, client folders and tags, on `feat/client-folders` *(30 Dec 2026)*, block 11C, enquiries and the review list, on `feat/enquiries` *(31 Dec 2026)*, and block 11D, email in and out, on `feat/email` *(31 Dec 2026)*; then block 11E, group reminders by email, on `feat/group-reminders` *(31 Dec 2026)*; then block 11G, onboarding a client, on `feat/onboarding` *(1 Jan 2027)* | 464 (464 done) | 28 Dec 2026 (OD-157) | The *Full check* of the Close with these tasks |
 | **3. Foundation** | Phases 1 and 2, then their own release | 171 (171 done) | After S2.1 (now, while OD-29 is open: rule 6) | S3.1 |
 | **4. What the practice sees** | 4B Part A's history and the rest of the workbook corrections, then the second re-import; 4C Phase 3's groundwork and the splits of every screen a later stage changes; 4D OD-46: the year in progress, roll-forward, stops, deadlines by hand, accounting periods; 4E the rest of Part A, then Part B, then the third re-import | 285 (285 done) | P2.53, merged after S3.1 | S4.7 |
 | **5. HMRC in the sandbox** | The foundation, agent authorisation, VAT, sync and verification, the data readiness counts, Income Tax read-only, the second factor under OD-33 (b), the weekly regression, the HMRC guide, then the production application and its paperwork; under OD-65 the code is on the HMRC path, and only what waits for HMRC or the owner is left here | 6 (2 done) | Stage 4 done; OD-30 to OD-45 recorded; P8.101–P8.104 written | S5.4 |
@@ -275,7 +275,7 @@ Only the code spans are the order; the words around them say what each group is.
 - **Stage 2.** Done, by group: the import-report corrections (P3.94a, P1.2a, P3.94b, P3.94c); pass 34's fixes (P3.94d to P3.94l, P1.2b, P1.2c); pass 43's and pass 46's (P3.94t to P3.94y); HMRC and AML as two screens (P3.175a, P3.175 to P3.180a). The import-report corrections: first P1.2a, which fixes two tests that pass only on 27 Oct 2026, so that the full test run ("How to use this plan" rule 5) passes for P3.94b and every task after it; then P3.94b on P3.94a's branch, so that the two ship together; then P3.94c, which merges the stacked branches and runs the first full check since pass 18. Then the fixes, each group under the pass that found it: pass 34's, the plan's rules after the merge (P3.94d) and the smoke script and the screens pass 33 looked at, on one branch (P3.94e to P3.94k, OD-58); then pass 43's six, which the owner asked for next, on a branch of their own (P3.94t to P3.94v, OD-62), with pass 46's after them on that branch (P3.94w to P3.94y); then HMRC and AML as two screens, which the owner also asked for next, on a branch of their own (P3.175 to P3.180a, OD-63): `P3.94a, P1.2a, P3.94b–P3.94k, P3.94t–P3.94y, P3.175a, P3.175, P3.176–P3.180a`. Then the shortest path to HMRC (OD-65, the next bullet), and after it the rest of this stage (*Stage 2, continued*): the rest of pass 34's fixes, the import's read (P3.94l) and two tests that depend on their order (P1.2b, P1.2c); then pass 40's, on a branch started once HMRC and AML's has merged (P3.94m's *Branch*): the plan's lists (P3.94m), four screen fixes (P3.94n to P3.94q, OD-58), the smoke run's description and the documents (P3.94r, P3.94s).
 - **The shortest path to HMRC (OD-65), taken now.** OD-64 lifts the freeze for the HMRC integration and the Companies House watch, so these come straight after HMRC and AML's split: the tasks HMRC's tasks name (the foundation's schema, row types, value rules and permissions, the IPC errors and proxy, the records services in SQL, the deadline planner HMRC's dates feed, Part A's history flag and the data folder's lease), each as early as it is needed, with HMRC's foundation, agent authorisation, VAT and the sync (8A to 8D); then the Companies House watch, with OD-66's schedule (6B, P6.17a); then Income Tax read-only, the second factor and the HMRC guide (8E to 8G). Stage 0's HMRC documents (P8.101 to P8.104, P8.107) come before the code that names them. What waits for HMRC or the owner stays in Stages 5 to 7 (P8.91 to P8.94, P8.96 to P8.100, P8.1b, and P8.65c, which records from the sandbox the fixtures P8.65 builds from HMRC's published examples). The follow-ups batch 7's build agents reported (P1.40c and P1.40d, P8.1e to P8.1g, P8.16d, P8.17b, P8.18f, P8.29b to P8.29e) are the first of the path still to do: the two date-check fixes first, as data-integrity fixes, then the HMRC ones in their places. Batch 8's (P8.1h and P8.1i, which re-cut P8.1f; P8.41a, P8.42b, P8.46b and P8.47a) sit in their places too, and so do batch 9's (P8.47c, P8.56c, P8.56d, P8.58a, P8.58b and P8.59b), on one branch before the sync's notifications, previews and shadow mode. Batch 10's (P8.61b to P8.61d, P8.62d, P8.62e, P8.64c and P8.66b, on one branch before the verification suites; P6.16a and P6.16b before the Companies House schedule) sit in their places too; P8.65 was re-cut to HMRC's published examples, with P8.65c off the path. Batch 11's (P8.61e; P8.62f to P8.62h; P8.65e to P8.65k; P8.80a and P8.81a) sit in their places too, on `fix/hmrc-batch11-followups`. Batch 12's and 13's (P8.65m to P8.65s, after P8.65k; P8.95i and P8.95j, after P8.95d) sit in their places too, on `fix/hmrc-batch12-followups`. Pass 142's deviations (the clean-slate review since pass 46) sit in their places too: P7.18e, P1.28a to P1.28e, P1.51b and P1.16g (whose entry sits in 1C) on `fix/review-142-foundation`; P8.11b, P8.16e, P8.18g, P8.28c, P8.29g, P8.29h, P8.38a, P8.42c and P8.45d on `fix/review-142-hmrc`; P8.55a, P8.58c, P8.59c to P8.59h, P8.60c, P8.60d, P8.61f, P8.63f to P8.63m, P8.64d, P8.65t to P8.65w and P8.80b on `fix/review-142-hmrc-sync` (P8.80b comes after the Income Tax planner it needs, so that branch is met again there); P6.17c and P6.17d on `fix/review-142-screens`; and the documents, P8.105a to P8.105i, last, on `fix/review-142-docs`. The tasks the owner's ruling on OD-68 to OD-80 needs (10 Nov 2026) sit in their places too, each decision on its own branch: P8.45e to P8.45i on `feat/od-68-vat-drafts`; P8.59i to P8.59k on `fix/od-72-identity-column`; P8.62i to P8.62p, which let a VAT client be confirmed and fed in production, on `fix/od-78-vat-identity`; P8.63n to P8.63q on `fix/od-71-rejected-held`; P8.65x and P8.65y on `fix/od-80-withdrawn-accept`; P8.83b to P8.83d on `feat/od-74-itsa-identity`; P8.83e to P8.83i on `feat/od-73-biss`; P8.95k and P8.95l on `fix/od-75-wrong-code-label`; and P8.105j on `docs/od-76-migration-pairs`. Pass 142 also found Stage 0's P8.102 to P8.104 still open behind the code they describe, so the next batch takes them first, as its prelude. One branch is open at a time: when the next task's branch differs, the open one merges with its *Full check* (OD-64), and a branch name met again starts again from the integration branch, as rule 7 allows: `P7.21–P7.23, P7.25, P7.25a, P7.7–P7.7b, P7.18, P7.18a, P7.18e, P1.25, P1.26, P1.28, P1.28a, P1.28b, P1.28c, P1.28d, P1.28e, P1.33–P1.39, P1.40a, P1.40, P1.40b, P1.40c, P1.40d, P1.40e, P1.42–P1.47a, P1.51–P1.55, P1.16g, P1.16h, P1.16ha, P2.6–P2.8b, P2.13–P2.19, P5.2, P5.2a, P7.25c, P7.25d, P7.28, P7.28a, P7.20, P7.29, P7.29c, P6.1, P6.2, P6.2a, P6.2e, P8.20, P8.1, P8.1a, P8.1aa, P8.1c, P8.1ca, P8.1d, P8.2–P8.14b, P8.1e, P8.1h, P8.1i, P8.1f, P8.1g, P8.15–P8.19, P8.21–P8.41a, P8.46–P8.47, P8.47b, P8.47a, P8.47c, P8.48, P8.42–P8.45i, P8.51–P8.59g, P8.59ha, P8.59hc, P8.59h, P8.59hb, P8.59i, P8.59j, P8.59k, P8.60a, P8.60, P8.60b, P8.60c, P8.60ca, P8.60d, P8.61–P8.62p, P8.64, P8.63–P8.63q, P8.64a, P8.64b, P8.64c, P8.64d, P8.66, P8.66a, P8.66b, P8.65–P8.65b, P6.11–P6.12a, P6.14–P6.16b, P6.13, P6.17, P6.17a, P6.17b, P6.17c, P6.17d, P8.71–P8.83i, P8.95–P8.95l, P8.105, P8.105a, P8.105b, P8.105c, P8.105d, P8.105e, P8.105f, P8.105g, P8.105h, P8.105i, P8.105j`.
 - **Stage 9. Phase 9's blocks 9A, 9B, 9D, 9G and 9I (OD-113, OD-132, OD-142), taken now.** The owner's yes of 16 Nov 2026 (A10) lifts the freeze for 9A and 9B, his yes of 24 Nov 2026 for 9D, his yes of 9 Dec 2026 for 9G, and his yes of 11 Dec 2026 for 9I, so they come straight after the HMRC path. First the records, then 9A's guard, audit fix and first-run question, the PC's mode file and identity, and 9A's switch: `P9.1, P9.20, P9.40, P9.40a, P9.40b, P9.40c, P9.40d, P9.2, P9.3, P9.4, P9.6, P9.8–P9.8b, P9.9, P9.9a, P6.9a–P6.9h, P9.41, P9.42, P9.10, P9.10b, P9.9b, P9.9c`. Then 9B, P2.50a (done) before the controller that relies on it: `P9.21–P9.28, P2.50a, P9.29–P9.32`. The Installer passes of P9.10 and P9.32 are A11. Then 9D, on the owner's yes of 24 Nov 2026 (OD-113), once P9.40d (with the records above) names it in `CLAUDE.md`: the safe lease, the key on each PC and the licence's shared copies; start-up's choices, the in-use window (P6.3 to P6.3b, done) with its *Checking…* state, and the strict lease at start-up; losing the folder (the lease gate, wake and job checks, an I/O error); the audit log in stretches and older data refused; letting the folder go at the last sign-out, and the second lock; the network-folder channels, question 2, the first run's network folder and the Settings block; the NAS guide, the way-2 privacy notice and the records: `P9.43, P9.44, P9.45, P9.45a, P9.46, P9.47, P9.47a, P9.48, P6.3, P6.3a, P6.3b, P6.3c, P6.3d, P9.49, P9.49a, P9.49b, P9.50, P9.50a, P9.51, P9.51a, P9.54, P9.54a, P9.54b, P9.52, P9.52a, P9.52b, P9.52c, P9.53, P9.55, P9.55a, P9.55b, P9.55c, P9.55d, P9.55e, P9.56, P6.4, P6.4a, P6.5, P6.5a, P6.6, P6.6a, P9.57, P9.57a, P6.7, P6.7a, P6.8, P9.58, P6.33`. Then 9G, on the owner's yes of 9 Dec 2026 (OD-132): the records; the Apple-silicon disk image, its builds and checks on a Mac and here; the Mac's run-time fixes; the words and keys a Mac user expects; the window for the Pro Display XDR and the Mac's scalings, and full screen; Display P3 for the status tones; then the Mac Installer pass on the owner's M4 Max: `P9.60, P9.61, P9.61a, P9.62, P9.62a, P9.62b, P9.62c, P9.62d, P9.63, P9.63a, P9.63b, P9.63c, P9.63d, P9.63e, P9.64, P9.64a, P9.64b, P9.65, P9.65a, P9.65b, P9.65c, P9.66, P9.66a, P9.66b, P9.67, P9.67a, P9.67b, P9.67c, P9.67d, P9.67e, P9.67f, P9.67g, P9.68, P9.68a, P9.68b, P9.68c, P9.68d, P9.68e, P9.68f, P9.68g, P9.68h, P9.68i, P9.68j, P9.68k, P9.68l, P9.68m, P9.68n, P9.68o, P9.68p, P9.68q, P9.68r, P9.68s, P9.69`. Then 9I, on the owner's yes of 11 Dec 2026 (OD-142), its five code lanes side by side after the records, listed here lane by lane: the records, `P9.70`; lane A, the shell (the right-click menu, the window, the menus, the Dock, start-up, links and the Backups screen), `P9.71–P9.71h`, `P9.71j–P9.72u`; lane B, documents and the new channels, with the Microsoft sign-in's return to the front, `P9.73–P9.73c`, `P9.71i`, `P9.73d–P9.73ab`; lane C, the look, `P9.74–P9.74zd`; lane D, performance and power, `P9.75–P9.75l`; lane E, notices and security, `P9.76–P9.76r`; then the guides and the Close's preparation in this repository (P9.77b, the size splits P9.77c to P9.77nb (*(13 Dec 2026, pass 366, review F1)* was "P9.77c to P9.77n") and the plan runner's main line, P9.77o, OD-144; *(13 Dec 2026, pass 366)* was "then the guides"; P9.77o lets the plan runner tick tasks here), `P9.77, P9.77a, P9.77b, P9.77c, P9.77d, P9.77e, P9.77f, P9.77g, P9.77h, P9.77i, P9.77j, P9.77k, P9.77l, P9.77m, P9.77n, P9.77na, P9.77nb, P9.77o, P9.77oa, P9.77ob, P9.77oc, P9.77od, P9.77oe, P9.77of, P9.77og, P9.77oh, P9.77oi`. Then 9D's switch, whose Installer pass with two PCs and the owner's Mac on A14's NAS waits for A14, A15 and P9.69: `P9.59`. *(9 Dec 2026)* Was: "Phase 9's blocks 9A, 9B and 9D (OD-113), taken now.", without 9G, and 9D's last sentence ended "and the records; then the switch, whose Installer pass with two PCs on A14's NAS waits for A14 and A15", its list ending with P9.59 straight after P6.33. *(11 Dec 2026)* Was: "Phase 9's blocks 9A, 9B, 9D and 9G (OD-113, OD-132), taken now.", without 9I, and 9G's list was followed straight by 9D's switch.
-- **Stage 11. Phase 11 (OD-146), carried from the Windows repository by patch (OD-157).** Block 11A's tasks that clear the way, on `chore/phase-11-clear-the-way`, stacked on `fix/mac-close-prep`: `P11.2, P11.2a, P11.2b, P11.3, P11.3a, P11.4`. P11.3a is this repository's own, found by the branch's first *Full check* here; so is P11.2c, found by the first run of the tests on a Mac and built on `fix/tests-on-a-mac`: `P11.2c`. Block 11B, client folders and tags, on `feat/client-folders` (30 Dec 2026), its switch off: `P11.7, P11.8, P11.8a, P11.8aa, P11.8ab, P11.8b, P11.8ba, P11.8bb, P11.8c, P11.8d, P11.9, P11.9a, P11.9b, P11.10, P11.11, P11.12, P11.13, P11.14, P11.14a, P11.15, P11.15a, P11.14b, P11.15b, P11.16, P11.16a, P11.16b, P11.17, P11.17a, P11.18, P11.18a, P11.18b, P11.19, P11.19a, P11.20, P11.21, P11.22, P11.23, P11.24, P11.24a, P11.24b, P11.24c, P11.25, P11.26, P11.27, P11.28, P11.28a, P11.28b, P11.28ba, P11.28c, P11.29, P11.29a, P11.29b, P11.29c, P11.30, P11.30a, P11.31, P11.31a, P11.31b, P11.32, P11.33, P11.34, P11.34a, P11.34b, P11.34c, P11.35, P11.36, P11.36a, P11.37, P11.38, P11.38a, P11.38b, P11.39, P11.39a, P11.40, P11.40a, P11.41, P11.41a, P11.42, P11.42a, P11.43, P11.43a, P11.43c, P11.43b, P11.44, P11.44a, P11.44b, P11.45, P11.45a, P11.46, P11.46a, P11.46b, P11.47, P11.47a, P11.47b, P11.48, P11.48a, P11.49, P11.49a, P11.49b, P11.50, P11.50a, P11.50b, P11.51, P11.51a, P11.51b, P11.51c, P11.51d, P11.52, P11.52a, P11.53, P11.53a, P11.53b, P11.53c, P11.53d, P11.54, P11.54a, P11.54b, P11.55, P11.55a, P11.56, P11.56a, P11.57, P11.57a, P11.58, P11.58a, P11.58b, P11.59, P11.59a, P11.59c, P11.59b, P11.59d, P11.60, P11.60a, P11.61, P11.61d, P11.61a, P11.61e, P11.61f, P11.61b, P11.61c, P11.62, P11.62a, P11.63c, P11.63d, P11.63, P11.63a, P11.63b, P11.63e, P11.64, P11.64a, P11.64b, P11.64c, P11.65, P11.65c, P11.65d, P11.65e, P11.65f, P11.65a, P11.65l, P11.65g, P11.65h, P11.65i, P11.65b, P11.65j, P11.65k, P11.66b, P11.66, P11.66a, P11.67, P11.68, P11.69, P11.70, P11.70a, P11.70b, P11.70c, P11.70d, P11.70e, P11.70f, P11.70ma, P11.70mb, P11.70mc, P11.70md, P11.70me, P11.70mf, P11.70mg, P11.70mh, P11.70mi, P11.70mj, P11.70mk, P11.70ml, P11.70mm, P11.70mn`. P11.70ma to P11.70mn are this repository's own. The other tasks of 11A are the Windows repository's own records and are not carried; each later block is carried when its stage is built there, its switch off, and the switch follows once the owner's checks have passed (08 §12.3). Block 11C, enquiries and the review list, on `feat/enquiries` (31 Dec 2026), its switch off: `P11.73, P11.74, P11.75, P11.76, P11.77, P11.78, P11.79, P11.80, P11.81, P11.82, P11.83, P11.84, P11.85, P11.86, P11.87, P11.88, P11.89, P11.89a, P11.89b, P11.90, P11.91, P11.92, P11.93, P11.94, P11.95, P11.96, P11.97, P11.98, P11.99, P11.100, P11.101, P11.102, P11.102a, P11.103, P11.104, P11.105, P11.106, P11.107, P11.108, P11.109, P11.110, P11.111, P11.112, P11.113, P11.114, P11.115, P11.116, P11.117, P11.118, P11.119, P11.120, P11.121, P11.122, P11.123, P11.124, P11.125, P11.125a, P11.126, P11.127, P11.128, P11.129, P11.130, P11.131, P11.132, P11.133, P11.134, P11.135, P11.136, P11.137, P11.138, P11.139, P11.140, P11.141, P11.142, P11.143, P11.144, P11.145, P11.146, P11.147, P11.148, P11.149, P11.150, P11.151, P11.152, P11.153, P11.154, P11.155, P11.156, P11.157, P11.158, P11.159, P11.160, P11.161, P11.162, P11.163, P11.164, P11.165, P11.166, P11.167, P11.168, P11.169, P11.170, P11.171, P11.172, P11.173, P11.174, P11.175, P11.176, P11.177, P11.178, P11.178a, P11.178b, P11.178c, P11.179, P11.180, P11.181, P11.182, P11.183, P11.184, P11.185, P11.186, P11.187, P11.188, P11.189, P11.190, P11.191, P11.192, P11.193, P11.194, P11.195, P11.196, P11.197, P11.197a, P11.198, P11.199, P11.200, P11.201, P11.201ma`. Block 11D, email in and out, on `feat/email` (31 Dec 2026), its switch off: `P11.204, P11.205, P11.206, P11.207, P11.208, P11.209, P11.210, P11.211, P11.212, P11.213, P11.214, P11.215, P11.216, P11.217, P11.218, P11.219, P11.220, P11.221, P11.222, P11.223, P11.224, P11.225, P11.226, P11.227, P11.228, P11.229, P11.230, P11.231, P11.232, P11.233, P11.234, P11.235, P11.236, P11.237, P11.238, P11.239, P11.240, P11.241, P11.242, P11.243, P11.244, P11.245, P11.246, P11.247, P11.248, P11.249, P11.250, P11.251, P11.252, P11.253, P11.254, P11.255`. Block 11E, group reminders by email, on `feat/group-reminders` (31 Dec 2026), its switch off: `P11.258, P11.259, P11.260, P11.261, P11.262, P11.263, P11.264, P11.264a, P11.265, P11.266, P11.267, P11.268, P11.269, P11.270, P11.271, P11.272, P11.273, P11.274, P11.275, P11.276, P11.277, P11.278, P11.279, P11.280, P11.281, P11.282, P11.283, P11.284, P11.285, P11.286, P11.287, P11.288, P11.289, P11.290, P11.291, P11.292, P11.293, P11.294`.
+- **Stage 11. Phase 11 (OD-146), carried from the Windows repository by patch (OD-157).** Block 11A's tasks that clear the way, on `chore/phase-11-clear-the-way`, stacked on `fix/mac-close-prep`: `P11.2, P11.2a, P11.2b, P11.3, P11.3a, P11.4`. P11.3a is this repository's own, found by the branch's first *Full check* here; so is P11.2c, found by the first run of the tests on a Mac and built on `fix/tests-on-a-mac`: `P11.2c`. Block 11B, client folders and tags, on `feat/client-folders` (30 Dec 2026), its switch off: `P11.7, P11.8, P11.8a, P11.8aa, P11.8ab, P11.8b, P11.8ba, P11.8bb, P11.8c, P11.8d, P11.9, P11.9a, P11.9b, P11.10, P11.11, P11.12, P11.13, P11.14, P11.14a, P11.15, P11.15a, P11.14b, P11.15b, P11.16, P11.16a, P11.16b, P11.17, P11.17a, P11.18, P11.18a, P11.18b, P11.19, P11.19a, P11.20, P11.21, P11.22, P11.23, P11.24, P11.24a, P11.24b, P11.24c, P11.25, P11.26, P11.27, P11.28, P11.28a, P11.28b, P11.28ba, P11.28c, P11.29, P11.29a, P11.29b, P11.29c, P11.30, P11.30a, P11.31, P11.31a, P11.31b, P11.32, P11.33, P11.34, P11.34a, P11.34b, P11.34c, P11.35, P11.36, P11.36a, P11.37, P11.38, P11.38a, P11.38b, P11.39, P11.39a, P11.40, P11.40a, P11.41, P11.41a, P11.42, P11.42a, P11.43, P11.43a, P11.43c, P11.43b, P11.44, P11.44a, P11.44b, P11.45, P11.45a, P11.46, P11.46a, P11.46b, P11.47, P11.47a, P11.47b, P11.48, P11.48a, P11.49, P11.49a, P11.49b, P11.50, P11.50a, P11.50b, P11.51, P11.51a, P11.51b, P11.51c, P11.51d, P11.52, P11.52a, P11.53, P11.53a, P11.53b, P11.53c, P11.53d, P11.54, P11.54a, P11.54b, P11.55, P11.55a, P11.56, P11.56a, P11.57, P11.57a, P11.58, P11.58a, P11.58b, P11.59, P11.59a, P11.59c, P11.59b, P11.59d, P11.60, P11.60a, P11.61, P11.61d, P11.61a, P11.61e, P11.61f, P11.61b, P11.61c, P11.62, P11.62a, P11.63c, P11.63d, P11.63, P11.63a, P11.63b, P11.63e, P11.64, P11.64a, P11.64b, P11.64c, P11.65, P11.65c, P11.65d, P11.65e, P11.65f, P11.65a, P11.65l, P11.65g, P11.65h, P11.65i, P11.65b, P11.65j, P11.65k, P11.66b, P11.66, P11.66a, P11.67, P11.68, P11.69, P11.70, P11.70a, P11.70b, P11.70c, P11.70d, P11.70e, P11.70f, P11.70ma, P11.70mb, P11.70mc, P11.70md, P11.70me, P11.70mf, P11.70mg, P11.70mh, P11.70mi, P11.70mj, P11.70mk, P11.70ml, P11.70mm, P11.70mn`. P11.70ma to P11.70mn are this repository's own. The other tasks of 11A are the Windows repository's own records and are not carried; each later block is carried when its stage is built there, its switch off, and the switch follows once the owner's checks have passed (08 §12.3). Block 11C, enquiries and the review list, on `feat/enquiries` (31 Dec 2026), its switch off: `P11.73, P11.74, P11.75, P11.76, P11.77, P11.78, P11.79, P11.80, P11.81, P11.82, P11.83, P11.84, P11.85, P11.86, P11.87, P11.88, P11.89, P11.89a, P11.89b, P11.90, P11.91, P11.92, P11.93, P11.94, P11.95, P11.96, P11.97, P11.98, P11.99, P11.100, P11.101, P11.102, P11.102a, P11.103, P11.104, P11.105, P11.106, P11.107, P11.108, P11.109, P11.110, P11.111, P11.112, P11.113, P11.114, P11.115, P11.116, P11.117, P11.118, P11.119, P11.120, P11.121, P11.122, P11.123, P11.124, P11.125, P11.125a, P11.126, P11.127, P11.128, P11.129, P11.130, P11.131, P11.132, P11.133, P11.134, P11.135, P11.136, P11.137, P11.138, P11.139, P11.140, P11.141, P11.142, P11.143, P11.144, P11.145, P11.146, P11.147, P11.148, P11.149, P11.150, P11.151, P11.152, P11.153, P11.154, P11.155, P11.156, P11.157, P11.158, P11.159, P11.160, P11.161, P11.162, P11.163, P11.164, P11.165, P11.166, P11.167, P11.168, P11.169, P11.170, P11.171, P11.172, P11.173, P11.174, P11.175, P11.176, P11.177, P11.178, P11.178a, P11.178b, P11.178c, P11.179, P11.180, P11.181, P11.182, P11.183, P11.184, P11.185, P11.186, P11.187, P11.188, P11.189, P11.190, P11.191, P11.192, P11.193, P11.194, P11.195, P11.196, P11.197, P11.197a, P11.198, P11.199, P11.200, P11.201, P11.201ma`. Block 11D, email in and out, on `feat/email` (31 Dec 2026), its switch off: `P11.204, P11.205, P11.206, P11.207, P11.208, P11.209, P11.210, P11.211, P11.212, P11.213, P11.214, P11.215, P11.216, P11.217, P11.218, P11.219, P11.220, P11.221, P11.222, P11.223, P11.224, P11.225, P11.226, P11.227, P11.228, P11.229, P11.230, P11.231, P11.232, P11.233, P11.234, P11.235, P11.236, P11.237, P11.238, P11.239, P11.240, P11.241, P11.242, P11.243, P11.244, P11.245, P11.246, P11.247, P11.248, P11.249, P11.250, P11.251, P11.252, P11.253, P11.254, P11.255`. Block 11E, group reminders by email, on `feat/group-reminders` (31 Dec 2026), its switch off: `P11.258, P11.259, P11.260, P11.261, P11.262, P11.263, P11.264, P11.264a, P11.265, P11.266, P11.267, P11.268, P11.269, P11.270, P11.271, P11.272, P11.273, P11.274, P11.275, P11.276, P11.277, P11.278, P11.279, P11.280, P11.281, P11.282, P11.283, P11.284, P11.285, P11.286, P11.287, P11.288, P11.289, P11.290, P11.291, P11.292, P11.293, P11.294`. Block 11G, onboarding a client, on `feat/onboarding` (1 Jan 2027), its switch off: `P11.297, P11.298, P11.299, P11.300, P11.301, P11.301a, P11.302, P11.303, P11.304, P11.305, P11.306, P11.307, P11.308, P11.309, P11.310, P11.311, P11.312, P11.313, P11.314, P11.315, P11.316, P11.317, P11.318, P11.319, P11.320, P11.321, P11.322, P11.323, P11.324, P11.325, P11.326, P11.326a, P11.327, P11.328, P11.329, P11.330, P11.331`.
 - **Stage 2, continued.** The import's read, the two tests and pass 40's fixes, as above: `P3.94l, P1.2b, P1.2c, P3.94m–P3.94s, P3.111a, P3.111b`. P7.6, the one correction that changes a decision of the deadline engine, so that the single planner's golden output includes it: `P7.6, P7.6a`. OD-55's first fixes, so that every later change retires a touched deadline instead of deleting it: `P7.23a–P7.24, P7.25b`. The rest of OD-29's deadline set: `P7.1, P7.2, P7.2a, P7.3, P7.3a, P7.4–P7.5, P7.8–P7.11, P7.14–P7.14b, P7.17, P7.18d, P7.18da, P7.19`. OD-55's period fixes: `P7.26, P7.26a, P7.26c, P7.27, P7.33`. Then S2.1 to S2.4.
 - **Stage 3.** Phases 1 and 2 (P1.2 and P1.3 are done; P1.1, P1.16a and P1.16b are in Stage 0, P1.2a in Stage 2, P1.3b to P1.3g in 6A after P4.1, whose test of the scan they extend), with the one Phase 3 ratchet that waits only for Phase 2's contract-logic move: `P1.2, P1.3, P1.3a, P1.4–P1.16, P1.16i–P1.16r, P1.17–P1.24, P1.27, P1.29–P1.32, P1.41, P1.41a, P1.41b, P1.41c, P1.41d, P1.41e, P1.41f, P1.41g, P1.50, P1.48, P1.49, P1.56–P2.5, P2.9–P2.12c, P2.20–P2.40b, P3.171, P3.171a, P2.41–P2.50, P2.50b–P2.50e, P2.51–P2.53` (P2.50a is in Stage 9). Then S3.1.
 - **Stage 4.**
@@ -25591,6 +25591,383 @@ Stage 4 of the combined plan (08 §7.5): one message to a group of clients, each
   - Branch: `feat/group-reminders`
   - Commit: `docs(passes): record the review of group reminders`
   - Note: *(31 Dec 2026)* Documents only in the Windows repository (`a13a80f`): their text came here with the block's documents, `90de264`.
+
+### 11G. Onboarding a client (carried 1 Jan 2027)
+
+Stage 6 of the combined plan (08 §9): a checklist that starts when a client becomes Onboarding and holds them there, settled from the record where the record can say; whom to ask again; and who may make somebody Active before it is finished. It is behind the switch `onboarding`, off here as there (`AETERNA_ONBOARDING=1` for a copy run from source). Stage 5, WhatsApp, isn't built: it waits for its trial. The 37 rows below are the Windows plan's, in its order: 33 with code, applied one by one, and 4 of documents, whose text came with the block's documents in one commit. Nothing of this repository's own was needed. The stage's switch (P11.333 there) is not here yet: it waits for the owner's checks (`RELEASING.md` §3h).
+
+- [x] P11.297 Add the switch for onboarding — 9fc1602
+  - Why: OD-146 (2): each stage stays behind a switch of its own; 08 §9.
+  - Files: `src/shared/files-and-messages.ts`, `src/main/files/switch.ts`, `tests/shared/files/switches.test.ts`
+  - Depends on: P11.294 (and tasks that are the Windows repository’s alone)
+  - Acceptance: `onboarding` is off, and needs none of the others. `AETERNA_ONBOARDING=1` turns it on in a copy run from source; an installed copy ignores it and says so in its log. `requireOnboarding()` is the refusal every channel of the block starts with.
+  - Verify: `npm run gate`; `npm test -- tests/shared/files tests/main/files/switch.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): add the switch for onboarding`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `1e12114`, applied here as `9fc1602` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.298 Name its variable where the page reads the switches — fd582f7
+  - Why: The task before.
+  - Files: `src/renderer/src/lib/switches.ts`
+  - Depends on: P11.297
+  - Acceptance: The smoke test’s own reading of the screens agrees with the app it drives.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files/switches.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `docs(intake): name the onboarding switch where the page reads it`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `53b15b4`, applied here as `fd582f7` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.299 Say what an onboarding checklist is, for both processes — 1116b35
+  - Why: OD-155; 08 §9; US-ONB-01.
+  - Files: `src/shared/domain/onboarding.ts` (new), `src/shared/domain/aml.ts`, `tests/shared/aml/words.test.ts`
+  - Depends on: P11.298
+  - Acceptance: How a step is settled, by a person or off the client’s record; whom it waits for; where it and the checklist stand; the eight steps a practice starts with; when one has stalled and when a client is to be asked again; and why a list can’t be a checklist. What the audit log will have of it has words of its own.
+  - Verify: `npm run gate`; `npm test -- tests/repo tests/shared/aml`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): say what an onboarding checklist is, for both processes`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `f1bda93`, applied here as `1116b35` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.300 Write the migration for onboarding — 5fc2787
+  - Why: `CLAUDE.md` (*Schema changes only through migrations*); OD-76: one unit with the row that follows.
+  - Files: `src/main/db/migrations/1400_intake/1402_onboarding.ts` (new)
+  - Depends on: P11.299
+  - Acceptance: Three tables: `client_onboardings`, one open for a client at a time; `client_onboarding_steps`, copied from the practice’s list when it starts; and `client_onboarding_files`. One ended early has the reason and what was left. Nothing applies it yet.
+  - Verify: `npm run gate`; `npm test -- tests/main/migrate.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): add the tables for onboarding`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `c93eeac`, applied here as `5fc2787` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.301 Apply it, and describe the three tables — 18d4297
+  - Why: OD-76: the second half of the pair; the branch does not merge with only the first done.
+  - Files: `src/main/db/migrations/1400_intake/index.ts`, `src/shared/contracts/import-dictionary.ts`, `tests/main/schema-enums.test.ts`; `src/main/db/schema.generated.ts` is regenerated
+  - Depends on: P11.300
+  - Acceptance: The dictionary names every new column in words. The enums test holds the lists to the domain’s.
+  - Verify: `npm run gate`; `npm test -- tests/main/schema.test.ts tests/main/schema-enums.test.ts tests/main/import/explorer.test.ts tests/docs/schema-doc.test.ts tests/main/schema-generated.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): apply the onboarding tables, and describe them`
+  - Documents in the same commit: `05_Schema.md` (§4, §5.2, §6.7.21 to §6.7.23), `04_TRD.md` §7
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `6de4c3d`, applied here as `18d4297` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.301a Write the migration that seeds the onboarding reminder — 568a6cd
+  - Why: Split off P11.303 under plan rule 2: the built-in list and the seeded rows are held to each other, so the list changes with the migration that is applied, and the migration’s file comes first.
+  - Files: `src/main/db/migrations/0800_comms/0803_onboarding_template.ts` (new)
+  - Depends on: P11.301
+  - Acceptance: The reminder’s words, written out so that they never change once released. Nothing applies it until P11.303.
+  - Verify: `npm run gate`; `npm test -- tests/main/migrate.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(comms): add the migration that seeds the onboarding reminder`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `437dcf4`, applied here as `568a6cd` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.302 Write the onboarding reminder, with a field for what is still owed — ba71d37
+  - Why: 08 §9: a drafted message. US-ONB-06.
+  - Files: `src/shared/domain/comms.ts`, `src/main/records/comms/templates.ts`, `tests/main/comms/templates.test.ts`
+  - Depends on: P11.301a
+  - Acceptance: The template’s words, which P11.303 puts among the built-in ones; and the merge field `{onboarding_items}`, which whoever opens the reminder fills in, since no record holds it.
+  - Verify: `npm run gate`; `npm test -- tests/main/comms/templates.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(comms): write the onboarding reminder`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `d64b56f`, applied here as `ba71d37` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.303 Seed it among the practice’s templates — 844da61
+  - Why: New wording for a built-in template is a migration (OD-59 (b)).
+  - Files: `src/main/db/migrations/0800_comms/index.ts`, `src/shared/domain/comms.ts`, `tests/main/intake/onboarding/template.test.ts` (new)
+  - Depends on: P11.302
+  - Acceptance: The migration is applied and the reminder joins the built-in templates in the same commit, so the two lists never differ. Built in, in the wording a reset puts back; a template the practice already has under that key stays as it is; filled with what is still owed, one to a line.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake/onboarding tests/main/migrate.test.ts tests/main/schema.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(comms): seed the onboarding reminder`
+  - Documents in the same commit: `05_Schema.md` (§4, §5.2), `04_TRD.md` §7
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `0b3cca3`, applied here as `844da61` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.304 Let the checklist ask what one client’s record lacks — 7bd1ade
+  - Why: 08 §9: the checklist is built on Onboarding gaps.
+  - Files: `src/main/records/compliance/onboarding.ts`
+  - Depends on: P11.303
+  - Acceptance: `gapsOf()` gives one client’s gaps, as the Onboarding gaps screen has them, for whatever asks inside a change.
+  - Verify: `npm run gate`; `npm test -- tests/main/compliance`
+  - Branch: `feat/onboarding`
+  - Commit: `refactor(compliance): give one client's onboarding gaps`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `7a24500`, applied here as `7bd1ade` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.305 Keep the practice’s own checklist — 5aec143
+  - Why: US-ONB-02. The contract starts with its shapes; its channels come with their handlers.
+  - Files: `src/shared/contracts/onboarding.ts` (new), `src/main/intake/onboarding/settings.ts` (new), `src/shared/ipc/events.ts`
+  - Depends on: P11.304
+  - Acceptance: One setting, whole, which a partner changes; it holds for checklists that start from then on. The four steps the app settles can be worded anew, moved, made optional or switched off, and never removed or settled another way.
+  - Verify: `npm run gate`; `npm test -- tests/main/ipc.contract.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): keep the practice's own onboarding checklist`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `9098ad1`, applied here as `5aec143` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.306 Start a client’s checklist, hold them, and end it — 8330eb4
+  - Why: US-ONB-01, US-ONB-04; OD-155 (the gate).
+  - Files: `src/main/intake/onboarding/steps.ts` (new), `src/main/intake/onboarding/course.ts` (new)
+  - Depends on: P11.305
+  - Acceptance: It starts when a client becomes Onboarding. A step’s days count from when its turn came. Making the client Active is refused from every screen while a required step is left, saying which; a manager may with a reason, or a partner while no AML check is on file, and the audit log has it. It ends when they are no longer a client.
+  - Verify: `npm run gate`; `npm test -- tests/main/clients`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): hold a client until their onboarding is settled`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `2529940`, applied here as `8330eb4` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.307 Settle a step, put files on it, and see whom to ask again — 9227496
+  - Why: US-ONB-03, US-ONB-05, US-ONB-06.
+  - Files: `src/main/intake/onboarding/act.ts` (new), `src/main/intake/onboarding/list.ts` (new), `tests/main/intake/onboarding/kit.ts` (new)
+  - Depends on: P11.306
+  - Acceptance: Received, verified, or not needed with why. Nobody can verify a step the app reads off the record; for the AML check on file they can’t say it isn’t needed either. A file makes a step received and nothing more. What came from the client since it started and is on no step is offered. A client who owes something is due again after the days set. A stalled step is told once.
+  - Verify: `npm run gate`; `npm test -- tests/main/clients`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): settle an onboarding step, and see whom to ask again`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `90facf3`, applied here as `9227496` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.308 Test the course of a checklist and its steps — a180cc0
+  - Why: The two tasks before.
+  - Files: `tests/main/intake/onboarding/course.test.ts` (new), `tests/main/intake/onboarding/steps.test.ts` (new)
+  - Depends on: P11.307
+  - Acceptance: What starts one and what doesn’t; every kind of step, settled and unsettled again; the gate by every way to Active; who may override it; the files; whom to ask and when; the stall; and who sees whose.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/onboarding`
+  - Commit: `test(intake): the course of an onboarding checklist`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `624ef0f`, applied here as `a180cc0` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.309 Listen for a client’s changes, and keep the checklists each day — 52576b6
+  - Why: 08 §9: the gate is built through the clients domain’s change hook. The contract is wired with no channel yet.
+  - Files: `src/main/ipc/client-onboarding.ts` (new), `src/main/ipc/register-all.ts`, `src/shared/ipc/contract.ts`
+  - Depends on: P11.308
+  - Acceptance: The hook does nothing while the switch is off. The job, a minute after start-up and then every six hours, gives a checklist to a client in Onboarding who has none and tells of what has stalled; it writes nothing while the data is read-only.
+  - Verify: `npm run gate`; `npm test -- tests/main/ipc.contract.test.ts tests/main/access-matrix.test.ts tests/main/clients`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): start and keep onboarding checklists`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `c82ef22`, applied here as `52576b6` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.310 Give the checklist its channels — 7a5e782
+  - Why: `04_TRD.md` §5: a channel arrives with its handler and its class.
+  - Files: `src/shared/contracts/onboarding.ts`, `src/main/ipc/client-onboarding.ts`, `tests/main/intake/onboarding/channels.test.ts` (new)
+  - Depends on: P11.309
+  - Acceptance: The list, one client’s, a step, its files, making the client active, whom to ask, and that they were asked. Whoever sees the client. With the switch off each answers `unavailable`, no checklist starts and nobody is held.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake tests/main/access-matrix.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): give onboarding its channels`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `f3867a9`, applied here as `7a5e782` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.311 Give the practice’s checklist its two channels — 2fe03dd
+  - Why: US-ONB-02.
+  - Files: `src/shared/contracts/onboarding.ts`, `src/main/ipc/client-onboarding.ts`, `tests/main/access-matrix.test.ts`
+  - Depends on: P11.310
+  - Acceptance: Read by a manager and changed by a partner. It has no client data in it.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake tests/main/access-matrix.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): let a partner change the onboarding checklist`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `8e021ea`, applied here as `2fe03dd` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.312 Test the practice’s own checklist — 1c53754
+  - Why: The task before.
+  - Files: `tests/main/intake/onboarding/settings.test.ts` (new)
+  - Depends on: P11.311
+  - Acceptance: It holds for checklists that start from then on; a list that couldn’t be worked through is refused, with why; the four the app settles stay; and one that can’t be read is the usual one again.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/onboarding`
+  - Commit: `test(intake): the practice's own onboarding checklist`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `13db394`, applied here as `1c53754` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.313 Make a new client’s folder with their first file — abd5b6d
+  - Why: Found on driving the block’s flow: a client added since the last scan has no folder, and adding their passport was refused until somebody pressed **Make the folder**. An email filed with them makes it (block 11D).
+  - Files: `src/main/ipc/files.ts`, `tests/main/files/add-channel.test.ts`, `tests/main/files/paste-drop-channels.test.ts`
+  - Depends on: P11.312
+  - Acceptance: Choosing, dropping and pasting all make it. A folder that was made and has gone isn’t made again: a person says where it went. Nothing is made for a request that is refused.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(files): make a new client's folder with their first file`
+  - Documents in the same commit: `02_AppFlow.md` §11.17, `04_TRD.md` §9.19
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `82a33d3`, applied here as `abd5b6d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.314 Say so on the client’s Files tab — 5989c98
+  - Why: The task before.
+  - Files: `src/renderer/src/screens/files/filesKit.tsx`, `tests/renderer/files/client-files-tab.test.tsx`
+  - Depends on: P11.313
+  - Acceptance: "It is made with their first file, at the next scan, or now."
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(files): say when a new client's folder is made`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `f4b98ce`, applied here as `5989c98` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.315 Hold a client’s checklist for the screen — 542c88c
+  - Why: `03_UI_Spec.md` §7.1, §7.10; US-ONB-01, US-ONB-03.
+  - Files: `src/renderer/src/screens/onboarding/onboardingKit.tsx` (new), `src/renderer/src/screens/onboarding/useClientOnboardingTab.ts` (new), `src/renderer/src/screens/clients/kit/useClientKitUi.ts`
+  - Depends on: P11.314
+  - Acceptance: A pill for where a step stands and the line under it. It is read afresh each time it is shown, since steps are settled by what is done on other screens, and again when the client is changed. Each step the app reads off the record leads to where that is done.
+  - Verify: `npm run gate`; `npm test -- tests/repo`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): hold a client's onboarding checklist for the screen`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `d3fc5d7`, applied here as `542c88c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.316 Choose files of the client’s for a step — 911312b
+  - Why: US-ONB-05.
+  - Files: `src/renderer/src/screens/onboarding/useStepFilesDialog.ts` (new), `src/renderer/src/screens/onboarding/StepFilesDialog.tsx` (new), `src/renderer/src/screens/onboarding/StepFilesDialogView.tsx` (new)
+  - Depends on: P11.315
+  - Acceptance: The newest first, found by part of a name or folder; not those already on the step or missing from their folder.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): choose files for an onboarding step`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `e0f58df`, applied here as `911312b` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.317 Draw the checklist — 2c538f0
+  - Why: US-ONB-01, US-ONB-03, US-ONB-04.
+  - Files: `src/renderer/src/screens/onboarding/ReasonDialog.tsx` (new), `src/renderer/src/screens/onboarding/ClientOnboardingTabView.tsx` (new), `src/renderer/src/screens/onboarding/ClientOnboardingTab.tsx` (new)
+  - Depends on: P11.316
+  - Acceptance: How far it has come; **Make them active**, or **Make them active now…** with a reason, or who may; what came from the client and is on no step; and the steps in order, each with its files and only what can be done with it. One that is over stays, with why it was ended early.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): draw a client's onboarding checklist`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `5ca2f65`, applied here as `2c538f0` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.318 Make it a tab of the client’s file, and test it — e461fe3
+  - Why: `02_AppFlow.md` §11.17.
+  - Files: `src/renderer/src/screens/clients/clientFileTabs.ts`, `tests/renderer/onboarding/kit.tsx` (new), `tests/renderer/onboarding/client-tab.test.tsx` (new)
+  - Depends on: P11.317
+  - Acceptance: *Onboarding*, after *Overview*, while the switch is on; with it off the tabs are the ones there were.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/onboarding tests/renderer/files`; `npm run smoke`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(clients): make onboarding a tab of the client's file`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `e03f4d8`, applied here as `e461fe3` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.319 Draw the clients being onboarded — 5d820f5
+  - Why: US-ONB-07.
+  - Files: `src/renderer/src/screens/onboarding/useOnboardingTab.ts` (new), `src/renderer/src/screens/onboarding/OnboardingTab.tsx` (new), `src/renderer/src/screens/onboarding/OnboardingTabView.tsx` (new)
+  - Depends on: P11.318
+  - Acceptance: How much of each is settled and what is open now; *Everyone*, *Stalled*, *To look at* and *Ready*. Staff see their own clients.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): draw the clients being onboarded`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `a6252b5`, applied here as `5d820f5` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.320 Make them a tab of Clients — 79f029f
+  - Why: OD-67: the sidebar stays as it is; 08 §4.
+  - Files: `src/renderer/src/screens/clients/ClientsScreen.tsx`
+  - Depends on: P11.319
+  - Acceptance: *Onboarding* (`tab: 'onboarding'`), between *Enquiries* and *Files*, while the switch is on.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/clients`; `npm run smoke`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(clients): make onboarding a tab of Clients`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `b46a6ff`, applied here as `79f029f` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.321 Let a screen fill in what only it knows, and hear that a message went — 7a88dc3
+  - Why: US-ONB-06.
+  - Files: `src/renderer/src/screens/comms/useComposeDialog.ts`, `src/renderer/src/screens/comms/ComposeDialog.tsx`
+  - Depends on: P11.320
+  - Acceptance: The dialog takes values for the fields no record holds, for the template it opens with and any chosen after; and says once when the message has gone or was handed to the mail app or WhatsApp, never when it failed.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/comms`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(comms): let a screen fill in what only it knows`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `8471213`, applied here as `7a88dc3` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.322 Draw whom to ask again — 9766064
+  - Why: US-ONB-06.
+  - Files: `src/renderer/src/screens/onboarding/useChasersTab.ts` (new), `src/renderer/src/screens/onboarding/ChasersTab.tsx` (new), `src/renderer/src/screens/onboarding/ChasersTabView.tsx` (new)
+  - Depends on: P11.321
+  - Acceptance: Each client with all they owe and when they were last asked; **Email them** and **WhatsApp** open the reminder with it filled in, for a person to send; **I have asked them** for a call or a visit.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): draw whom to ask again`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `3d79321`, applied here as `9766064` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.323 Make it a tab of Communications, and test both lists — 22c659a
+  - Why: `02_AppFlow.md` §11.5.
+  - Files: `src/renderer/src/screens/comms/useCommunicationsScreen.ts`, `src/renderer/src/screens/comms/CommunicationsScreenView.tsx`, `tests/renderer/onboarding/lists.test.tsx` (new)
+  - Depends on: P11.322
+  - Acceptance: *Chasers due* (`tab: 'chasers'`), with how many, while the switch is on. The test covers the views, the reminder’s words, one that went, one that didn’t, and a person’s word that they asked.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/onboarding tests/renderer/comms`; `npm run smoke`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(comms): make chasers due a tab of Communications`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `c1d20ca`, applied here as `22c659a` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.324 Draw one step of the practice’s checklist — c5eb887
+  - Why: US-ONB-02.
+  - Files: `src/renderer/src/screens/settings/useOnboardingStepDialog.ts` (new), `src/renderer/src/screens/settings/OnboardingStepDialog.tsx` (new), `src/renderer/src/screens/settings/OnboardingStepDialogView.tsx` (new)
+  - Depends on: P11.323
+  - Acceptance: Its name, what it asks for, whom it waits for, how long it usually takes, what it comes after, whether it is required and whether it is on. One the app settles can’t be removed or wait for anybody else.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): draw a step of the onboarding checklist`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `ddc04f4`, applied here as `c5eb887` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.325 Draw the practice’s checklist — 99ff6d0
+  - Why: US-ONB-02.
+  - Files: `src/renderer/src/screens/settings/useOnboardingSection.ts` (new), `src/renderer/src/screens/settings/OnboardingSection.tsx` (new), `src/renderer/src/screens/settings/OnboardingSectionView.tsx` (new)
+  - Depends on: P11.324
+  - Acceptance: The steps in order, which a partner moves, changes and adds to; the days between two reminders. A step that can’t go above the one it waits for says so.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(intake): draw the practice's onboarding checklist`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `0b7ef6a`, applied here as `99ff6d0` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.326 Put it in Settings, and test it — be91f59
+  - Why: `02_AppFlow.md` §12.
+  - Files: `src/renderer/src/screens/settings/sections.ts`, `tests/renderer/onboarding/settings.test.tsx` (new)
+  - Depends on: P11.325
+  - Acceptance: Settings → Onboarding, for managers and partners, while the switch is on; with it off the sections are the ones there were.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/onboarding tests/renderer/files`; `npm run smoke`
+  - Branch: `feat/onboarding`
+  - Commit: `feat(settings): add the onboarding checklist`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `70355b3`, applied here as `be91f59` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.326a Let the smoke test go to whichever tab follows Overview — 9caf240
+  - Why: The branch’s own smoke test, with onboarding on, stopped: the client file’s second tab is Onboarding then, and the test waited for Contacts. Split off P11.327, which has the rest of what the smoke test gains.
+  - Files: `e2e/smoke.mjs`
+  - Depends on: P11.326
+  - Acceptance: With onboarding on or off, an arrow key from Overview goes to the tab the app draws next, and the address says so.
+  - Verify: `npm run gate`; `npm run smoke`, with the switches on and off
+  - Branch: `feat/onboarding`
+  - Commit: `test(smoke): go to whichever tab follows Overview`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `ba5cff6`, applied here as `9caf240` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.327 Drive a client’s onboarding from its start to Active — e765919
+  - Why: `CLAUDE.md` (*Verification gates, exactly*).
+  - Files: `e2e/flows/onboarding.mjs` (new), `e2e/smoke.mjs`
+  - Depends on: P11.326a
+  - Acceptance: A step of the practice’s own; a client put to Onboarding, who can’t be made active; their first file, in the folder that came with it, put on a step and verified; one step not needed; nobody to ask on the first day; and made active with a reason, which stays on their checklist. The smoke test visits the four new places while the switch is on.
+  - Verify: `npx electron-vite build`; `npm run smoke -- --flows`
+  - Branch: `feat/onboarding`
+  - Commit: `test(intake): drive a client's onboarding in the built app`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `92cf64b`, applied here as `e765919` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.328 Write onboarding into the guides — d79cd7d
+  - Why: `01_PRD.md` §4.21.
+  - Files: `docs/USER-GUIDE.md`, `docs/ADMIN-GUIDE.md` — documentation only
+  - Depends on: P11.327
+  - Acceptance: The checklist and what settles each step, the files on it, whom to ask again, what holds a client and who may let them through; and, for partners, changing the list.
+  - Verify: `node scripts/secret-scan.mjs --all`
+  - Branch: `feat/onboarding`
+  - Commit: `docs(intake): write onboarding into the guides`
+  - Note: *(1 Jan 2027)* Documents only in the Windows repository (`dae098c`): their text came here with the block's documents, `d79cd7d`.
+
+- [x] P11.329 List onboarding’s checks for a real Windows PC and a real Mac — d79cd7d
+  - Why: 08 §12.4.
+  - Files: `docs/RELEASING.md` — documentation only
+  - Depends on: P11.328
+  - Acceptance: §3h: a client taken through it by the practice’s own people, with the reminder sent for real to an address of its own.
+  - Verify: `node scripts/secret-scan.mjs --all`
+  - Branch: `feat/onboarding`
+  - Commit: `docs(intake): list onboarding's checks for real PCs`
+  - Note: *(1 Jan 2027)* Documents only in the Windows repository (`571a755`): their text came here with the block's documents, `d79cd7d`.
+
+- [x] P11.330 Bring the specifications in line with onboarding as built — d79cd7d
+  - Why: `CLAUDE.md`; 08 §12.1.
+  - Files: `docs/01_PRD.md`, `docs/02_AppFlow.md`, `docs/03_UI_Spec.md`, `docs/04_TRD.md`, `docs/05_Schema.md`, `docs/DOMAINS.md`, `docs/08_Client_Files_Messages_Onboarding.md` — documentation only
+  - Depends on: P11.329
+  - Acceptance: Every *target* entry of this design read against the code and made *current*, or corrected; 08 §9 gains what was learnt.
+  - Verify: `npm test -- tests/docs`
+  - Branch: `feat/onboarding`
+  - Commit: `docs(intake): bring the specifications in line with onboarding`
+  - Note: *(1 Jan 2027)* Documents only in the Windows repository (`f5c9dd0`): their text came here with the block's documents, `d79cd7d`.
+
+- [x] P11.331 Review onboarding before it is switched on — d79cd7d
+  - Why: As P11.70 for stage 1.
+  - Files: `docs/PASSES.md`, `docs/06_Plan.md` — documentation only
+  - Depends on: P11.330
+  - Acceptance: A clean-slate review, recorded as a *Review* pass: the code against 08 §9 and `01` to `05`; every way a client can become Active, and that each meets the gate; that the app verifies nothing a person should; that nothing is sent by itself; who sees whose checklist; the switch off changes nothing. Each deviation is filed as a lettered task and closed first.
+  - Verify: `git diff --stat <last-pass-commit> HEAD -- . ':!docs/PASSES.md'` before recording
+  - Branch: `feat/onboarding`
+  - Commit: `docs(passes): record the review of onboarding`
+  - Note: *(1 Jan 2027)* Documents only in the Windows repository (`75403b5`): their text came here with the block's documents, `d79cd7d`.
 
 ## Parked until Phases 1 and 2 are complete
 
