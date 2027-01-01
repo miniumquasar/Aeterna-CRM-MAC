@@ -2,7 +2,7 @@
 
 **Product:** AETERNA CRM · **Document date:** 25 Dec 2026 · **Status:** **approved, not built.** The owner approved this plan on 25 Dec 2026 (OD-146, `docs/06_Plan.md`). It is the design reference for Phase 11 of the plan, as `07_Onboarding_Corrections.md` is for Phases 5 to 9. Nothing here exists in the code until its task in `06_Plan.md` is ticked; where this document says *today*, it was read from the code at `ebe4e7c`.
 
-> **In this repository (30 Dec 2026).** This is the Windows repository's document, carried here with each stage (OD-157): stage 1 (block 11B) on 30 December 2026, stage 2 (block 11C), stage 3 (block 11D) and stage 4 (block 11E) on 31 December. Stage 6 (block 11G) and stage 7 (block 11H) followed on 1 January 2027; stage 5, WhatsApp, isn't built yet. Where it says *this repository* or *here*, it means `Aeterna-CRM`. What a stage needed on a Mac is in `06_Plan.md`, in its block's own rows (P11.70ma to P11.70mn, P11.201ma).
+> **In this repository (30 Dec 2026).** This is the Windows repository's document, carried here with each stage (OD-157): stage 1 (block 11B) on 30 December 2026, stage 2 (block 11C), stage 3 (block 11D) and stage 4 (block 11E) on 31 December. Stages 6, 7 and 8 (blocks 11G, 11H and 11I) followed on 1 January 2027; stage 5, WhatsApp, isn't built yet. Where it says *this repository* or *here*, it means `Aeterna-CRM`. What a stage needed on a Mac is in `06_Plan.md`, in its block's own rows (P11.70ma to P11.70mn, P11.201ma).
 
 > **What this answers.** On 25 Dec 2026 the owner asked for three things as one programme: the client onboarding he had built as a separate platform, brought into this app; WhatsApp and email correspondence with clients, checked about every hour and filed under each client; and a file system for client documents that works from the app and from Finder or File Explorer. This document records what he decided, what the research found, how the parts fit and the order they are built in. Each block's own design task turns its section here into PRD stories, screens (`02_AppFlow.md`, `03_UI_Spec.md`), technical design (`04_TRD.md`), tables (`05_Schema.md`) and plan rows, the way P9.60 designed block 9G.
 
@@ -305,6 +305,21 @@ Where §7.1 to §7.4 left it open; `04_TRD.md` §9.22 has the detail.
 
 Read through Microsoft's own sign-in, which the app already uses for sending (`src/main/email/microsoft.ts`, whose scopes are `offline_access User.Read Mail.Send`), with permission to read mail added. The messages feed the same hourly check, matching, filing and review list.
 
+**What block 11I's design settled (1 Jan 2027, P11.375).**
+
+- **The practice's own app registration**, the one it sends with: its two IDs stay in Settings → Email, and an administrator allows it two more permissions, `Mail.Read` and `Mail.Read.Shared`, both for reading alone. Nothing of Bitopi's stands between the practice and its mail.
+- **A sign-in for each mailbox**, apart from the one for sending: reading and sending can be different people's, and either can end without the other.
+- **A shared mailbox** is read through somebody it is shared with, whose name is on it. That is how info@ and accounts@ are kept at most practices.
+- **No service account and no permission over every mailbox.** An app that signs in as itself could read the whole organisation's mail; this one reads what the person who signed in may open.
+- **Microsoft says what is new** (a delta query), and the message is fetched whole, as it was sent, so that it is filed as one read by IMAP is.
+- **Its own emails are known by a header**, since Microsoft doesn't tell the app what id it gave one.
+
+**What building stage 8 settled (1 Jan 2027, P11.377 to P11.401).**
+
+- **What Microsoft gives for staying signed in changes with each use,** and the newest is kept; somebody signing in again while a check runs is never undone by it.
+- **A mark can be too old.** Microsoft then says so, and the folder is read from its first day again: what is there already is passed over.
+- **A mailbox set up before the switch went off again** is left alone, and says why.
+
 ## 8. The WhatsApp link (stage 5, block 11F)
 
 **Today.** The app opens a `wa.me` link in WhatsApp itself (`src/main/records/comms/whatsapp.ts`). It reads nothing.
@@ -435,7 +450,7 @@ Nine stages, client folders and tags first (OD-156). Each stage is useful by its
 | 11F | 5. WhatsApp link | The trial, then linking, reading, filing and sending, and group reminders by WhatsApp | 90 to 115 | After the trial passes |
 | 11G | 6. Onboarding | The checklist, Chasers due, stalled steps, the gate with its override | 60 to 80; *(31 Dec 2026, P11.295)* 37 filed, P11.297 to P11.333 | After stage 2 |
 | 11H | 7. Proposals and letters | The fee table, the proposal, the engagement letter, the clearance letter | 50 to 60; *(1 Jan 2027, P11.332)* 43 filed, P11.334 to P11.376 | After stage 6 |
-| 11I | 8. Microsoft 365 mailboxes | Reading through Microsoft's own sign-in, feeding the same hourly check and review list | 30 to 40 | After stage 3 |
+| 11I | 8. Microsoft 365 mailboxes | Reading through Microsoft's own sign-in, feeding the same hourly check and review list | 30 to 40; *(1 Jan 2027, P11.375)* 26 filed, P11.377 to P11.402 | After stage 3 |
 
 That is roughly 550 to 650 tasks in this repository. The sizes are estimates, made by comparison with phases already in the plan (the import corrections took 90 tasks and the deadline corrections 139); each block's tasks are counted when its design task files them.
 
