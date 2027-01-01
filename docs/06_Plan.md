@@ -45,8 +45,8 @@
 | 7 | Deadline corrections (after P2.53, or earlier for OD-29's and OD-55's set): the workbook's periods, the year in progress and the next year's deadlines, roll-forward after filing, stopping deadlines, deadlines by hand, editable accounting periods, health checks (`07_Onboarding_Corrections.md` §21–§24, §36) | 139 of 139 done |
 | 8 | The HMRC integration (after P2.53 and OD-30): sandbox foundation, agent authorisation, VAT (MTD), sync with a shadow run and a pilot group, Income Tax read-only, production readiness, documents (`07_Onboarding_Corrections.md` §25–§35) | 331 of 339 done |
 | 9 | The four ways to keep the practice's data and the closed database (07 Parts D to F): blocks 9A, 9B and 9D now (OD-113), 9G, the Mac app, now (OD-132), 9I, the Mac enhancements, now (OD-142), the later blocks when the owner says yes | 298 of 300 done |
-| 11 | Client files, messages and onboarding (the owner's approval of 25 Dec 2026, OD-146, recorded in the Windows repository), built there and carried here by patch, stage by stage (OD-157). Here so far: block 11A's tasks that clear the way for a *Full check*: the unzipper override, what it changed in the packed app, what else the audits reported, and the plan tools; block 11B, client folders and tags (stage 1), behind its switch, off, with this repository's own rows for what it needs on a Mac *(30 Dec 2026)*; block 11C, enquiries and the review list (stage 2), behind its own, off *(31 Dec 2026)*; and block 11D, email in and out (stage 3), the same *(31 Dec 2026)*; then block 11E, group reminders by email (stage 4), the same *(31 Dec 2026)*; then block 11G, onboarding a client (stage 6), the same *(1 Jan 2027)* | 464 of 464 done |
-| **All** | | **2285 of 2298 done** |
+| 11 | Client files, messages and onboarding (the owner's approval of 25 Dec 2026, OD-146, recorded in the Windows repository), built there and carried here by patch, stage by stage (OD-157). Here so far: block 11A's tasks that clear the way for a *Full check*: the unzipper override, what it changed in the packed app, what else the audits reported, and the plan tools; block 11B, client folders and tags (stage 1), behind its switch, off, with this repository's own rows for what it needs on a Mac *(30 Dec 2026)*; block 11C, enquiries and the review list (stage 2), behind its own, off *(31 Dec 2026)*; and block 11D, email in and out (stage 3), the same *(31 Dec 2026)*; then block 11E, group reminders by email (stage 4), the same *(31 Dec 2026)*; then block 11G, onboarding a client (stage 6), the same *(1 Jan 2027)*; then block 11H, proposals and letters (stage 7), the same *(1 Jan 2027)* | 505 of 505 done |
+| **All** | | **2326 of 2339 done** |
 | Build order | The owner's actions A1–A20 and the stage steps S2.1–S7.3 (*Build order*) | 16 of 44 done |
 
 ---
@@ -258,7 +258,7 @@ This is the order to take every task in, with the owner's actions and the checks
 | **2. Corrections before P2.53** | Four import-report corrections, a fix to two tests tied to one date (P1.2a) and the merge of the stacked branches with a full check (P3.94c); pass 34's fixes (P3.94d to P3.94l, P1.2b, P1.2c), pass 40's (P3.94m to P3.94s), pass 43's (P3.94t to P3.94v) and pass 46's (P3.94w to P3.94y); HMRC and AML as two screens (P3.175 to P3.180, OD-63); P7.6, then OD-55's first fixes; the rest of OD-29's deadline set; OD-55's period fixes; then a release, the re-import and the health checks | 83 (83 done) | P8.107 (the first group, `P3.94a, P1.2a, P3.94b–P3.94k, P3.94t–P3.94y, P3.175a, P3.175, P3.176–P3.180a`, needs nothing) | S2.4 |
 | **H. The shortest path to HMRC** | OD-65, under OD-64: the tasks HMRC's tasks name; HMRC's foundation, agent authorisation, VAT and the sync; the Companies House watch with OD-66's schedule; then Income Tax read-only and the rest of Phase 8 that needs neither HMRC nor the owner | 424 (424 done) | After P3.180a | Its last branch's merge |
 | **9. Phase 9, blocks 9A, 9B, 9D, 9G and 9I** | 07 Parts D to F under OD-113: the sync-folder guard, the audit fix after a restore on another PC, the first run in the owner's order, the PC's own mode file and identity (unused), then the database closing after the last sign-out; then 9D, the network folder (way 2), behind `networkFolders`; then 9G, the Mac app for Apple silicon, signed ad hoc until A13 (OD-132). *(9 Dec 2026)* Was: "blocks 9A, 9B and 9D", without 9G; then 9I, the Mac enhancements (OD-142). *(11 Dec 2026)* Was: "blocks 9A, 9B, 9D and 9G", without 9I | 324 (322 done) | Now (the owner's yes of 16 Nov 2026, A10; 9D's of 24 Nov 2026; 9G's of 9 Dec 2026, OD-132; 9I's of 11 Dec 2026, OD-142) | P9.10's and P9.32's Installer passes (A11); P9.69's Mac Installer pass on the owner's M4 Max (A15); P9.59's with two PCs and the Mac on A14's NAS (A14, A15) |
-| **11. Phase 11, carried by patch** | The Windows repository's Phase 11 (OD-146), carried here by patch (OD-157). First block 11A's tasks that clear the way: the unzipper override (OD-134), what it changed in the packed app, the audits and the plan tools, on `chore/phase-11-clear-the-way`, stacked on the Close's branch so that the Close's *Full check* can pass. Then block 11B, client folders and tags, on `feat/client-folders` *(30 Dec 2026)*, block 11C, enquiries and the review list, on `feat/enquiries` *(31 Dec 2026)*, and block 11D, email in and out, on `feat/email` *(31 Dec 2026)*; then block 11E, group reminders by email, on `feat/group-reminders` *(31 Dec 2026)*; then block 11G, onboarding a client, on `feat/onboarding` *(1 Jan 2027)* | 464 (464 done) | 28 Dec 2026 (OD-157) | The *Full check* of the Close with these tasks |
+| **11. Phase 11, carried by patch** | The Windows repository's Phase 11 (OD-146), carried here by patch (OD-157). First block 11A's tasks that clear the way: the unzipper override (OD-134), what it changed in the packed app, the audits and the plan tools, on `chore/phase-11-clear-the-way`, stacked on the Close's branch so that the Close's *Full check* can pass. Then block 11B, client folders and tags, on `feat/client-folders` *(30 Dec 2026)*, block 11C, enquiries and the review list, on `feat/enquiries` *(31 Dec 2026)*, and block 11D, email in and out, on `feat/email` *(31 Dec 2026)*; then block 11E, group reminders by email, on `feat/group-reminders` *(31 Dec 2026)*; then block 11G, onboarding a client, on `feat/onboarding` *(1 Jan 2027)*; then block 11H, proposals and letters, on `feat/letters` *(1 Jan 2027)* | 505 (505 done) | 28 Dec 2026 (OD-157) | The *Full check* of the Close with these tasks |
 | **3. Foundation** | Phases 1 and 2, then their own release | 171 (171 done) | After S2.1 (now, while OD-29 is open: rule 6) | S3.1 |
 | **4. What the practice sees** | 4B Part A's history and the rest of the workbook corrections, then the second re-import; 4C Phase 3's groundwork and the splits of every screen a later stage changes; 4D OD-46: the year in progress, roll-forward, stops, deadlines by hand, accounting periods; 4E the rest of Part A, then Part B, then the third re-import | 285 (285 done) | P2.53, merged after S3.1 | S4.7 |
 | **5. HMRC in the sandbox** | The foundation, agent authorisation, VAT, sync and verification, the data readiness counts, Income Tax read-only, the second factor under OD-33 (b), the weekly regression, the HMRC guide, then the production application and its paperwork; under OD-65 the code is on the HMRC path, and only what waits for HMRC or the owner is left here | 6 (2 done) | Stage 4 done; OD-30 to OD-45 recorded; P8.101–P8.104 written | S5.4 |
@@ -275,7 +275,7 @@ Only the code spans are the order; the words around them say what each group is.
 - **Stage 2.** Done, by group: the import-report corrections (P3.94a, P1.2a, P3.94b, P3.94c); pass 34's fixes (P3.94d to P3.94l, P1.2b, P1.2c); pass 43's and pass 46's (P3.94t to P3.94y); HMRC and AML as two screens (P3.175a, P3.175 to P3.180a). The import-report corrections: first P1.2a, which fixes two tests that pass only on 27 Oct 2026, so that the full test run ("How to use this plan" rule 5) passes for P3.94b and every task after it; then P3.94b on P3.94a's branch, so that the two ship together; then P3.94c, which merges the stacked branches and runs the first full check since pass 18. Then the fixes, each group under the pass that found it: pass 34's, the plan's rules after the merge (P3.94d) and the smoke script and the screens pass 33 looked at, on one branch (P3.94e to P3.94k, OD-58); then pass 43's six, which the owner asked for next, on a branch of their own (P3.94t to P3.94v, OD-62), with pass 46's after them on that branch (P3.94w to P3.94y); then HMRC and AML as two screens, which the owner also asked for next, on a branch of their own (P3.175 to P3.180a, OD-63): `P3.94a, P1.2a, P3.94b–P3.94k, P3.94t–P3.94y, P3.175a, P3.175, P3.176–P3.180a`. Then the shortest path to HMRC (OD-65, the next bullet), and after it the rest of this stage (*Stage 2, continued*): the rest of pass 34's fixes, the import's read (P3.94l) and two tests that depend on their order (P1.2b, P1.2c); then pass 40's, on a branch started once HMRC and AML's has merged (P3.94m's *Branch*): the plan's lists (P3.94m), four screen fixes (P3.94n to P3.94q, OD-58), the smoke run's description and the documents (P3.94r, P3.94s).
 - **The shortest path to HMRC (OD-65), taken now.** OD-64 lifts the freeze for the HMRC integration and the Companies House watch, so these come straight after HMRC and AML's split: the tasks HMRC's tasks name (the foundation's schema, row types, value rules and permissions, the IPC errors and proxy, the records services in SQL, the deadline planner HMRC's dates feed, Part A's history flag and the data folder's lease), each as early as it is needed, with HMRC's foundation, agent authorisation, VAT and the sync (8A to 8D); then the Companies House watch, with OD-66's schedule (6B, P6.17a); then Income Tax read-only, the second factor and the HMRC guide (8E to 8G). Stage 0's HMRC documents (P8.101 to P8.104, P8.107) come before the code that names them. What waits for HMRC or the owner stays in Stages 5 to 7 (P8.91 to P8.94, P8.96 to P8.100, P8.1b, and P8.65c, which records from the sandbox the fixtures P8.65 builds from HMRC's published examples). The follow-ups batch 7's build agents reported (P1.40c and P1.40d, P8.1e to P8.1g, P8.16d, P8.17b, P8.18f, P8.29b to P8.29e) are the first of the path still to do: the two date-check fixes first, as data-integrity fixes, then the HMRC ones in their places. Batch 8's (P8.1h and P8.1i, which re-cut P8.1f; P8.41a, P8.42b, P8.46b and P8.47a) sit in their places too, and so do batch 9's (P8.47c, P8.56c, P8.56d, P8.58a, P8.58b and P8.59b), on one branch before the sync's notifications, previews and shadow mode. Batch 10's (P8.61b to P8.61d, P8.62d, P8.62e, P8.64c and P8.66b, on one branch before the verification suites; P6.16a and P6.16b before the Companies House schedule) sit in their places too; P8.65 was re-cut to HMRC's published examples, with P8.65c off the path. Batch 11's (P8.61e; P8.62f to P8.62h; P8.65e to P8.65k; P8.80a and P8.81a) sit in their places too, on `fix/hmrc-batch11-followups`. Batch 12's and 13's (P8.65m to P8.65s, after P8.65k; P8.95i and P8.95j, after P8.95d) sit in their places too, on `fix/hmrc-batch12-followups`. Pass 142's deviations (the clean-slate review since pass 46) sit in their places too: P7.18e, P1.28a to P1.28e, P1.51b and P1.16g (whose entry sits in 1C) on `fix/review-142-foundation`; P8.11b, P8.16e, P8.18g, P8.28c, P8.29g, P8.29h, P8.38a, P8.42c and P8.45d on `fix/review-142-hmrc`; P8.55a, P8.58c, P8.59c to P8.59h, P8.60c, P8.60d, P8.61f, P8.63f to P8.63m, P8.64d, P8.65t to P8.65w and P8.80b on `fix/review-142-hmrc-sync` (P8.80b comes after the Income Tax planner it needs, so that branch is met again there); P6.17c and P6.17d on `fix/review-142-screens`; and the documents, P8.105a to P8.105i, last, on `fix/review-142-docs`. The tasks the owner's ruling on OD-68 to OD-80 needs (10 Nov 2026) sit in their places too, each decision on its own branch: P8.45e to P8.45i on `feat/od-68-vat-drafts`; P8.59i to P8.59k on `fix/od-72-identity-column`; P8.62i to P8.62p, which let a VAT client be confirmed and fed in production, on `fix/od-78-vat-identity`; P8.63n to P8.63q on `fix/od-71-rejected-held`; P8.65x and P8.65y on `fix/od-80-withdrawn-accept`; P8.83b to P8.83d on `feat/od-74-itsa-identity`; P8.83e to P8.83i on `feat/od-73-biss`; P8.95k and P8.95l on `fix/od-75-wrong-code-label`; and P8.105j on `docs/od-76-migration-pairs`. Pass 142 also found Stage 0's P8.102 to P8.104 still open behind the code they describe, so the next batch takes them first, as its prelude. One branch is open at a time: when the next task's branch differs, the open one merges with its *Full check* (OD-64), and a branch name met again starts again from the integration branch, as rule 7 allows: `P7.21–P7.23, P7.25, P7.25a, P7.7–P7.7b, P7.18, P7.18a, P7.18e, P1.25, P1.26, P1.28, P1.28a, P1.28b, P1.28c, P1.28d, P1.28e, P1.33–P1.39, P1.40a, P1.40, P1.40b, P1.40c, P1.40d, P1.40e, P1.42–P1.47a, P1.51–P1.55, P1.16g, P1.16h, P1.16ha, P2.6–P2.8b, P2.13–P2.19, P5.2, P5.2a, P7.25c, P7.25d, P7.28, P7.28a, P7.20, P7.29, P7.29c, P6.1, P6.2, P6.2a, P6.2e, P8.20, P8.1, P8.1a, P8.1aa, P8.1c, P8.1ca, P8.1d, P8.2–P8.14b, P8.1e, P8.1h, P8.1i, P8.1f, P8.1g, P8.15–P8.19, P8.21–P8.41a, P8.46–P8.47, P8.47b, P8.47a, P8.47c, P8.48, P8.42–P8.45i, P8.51–P8.59g, P8.59ha, P8.59hc, P8.59h, P8.59hb, P8.59i, P8.59j, P8.59k, P8.60a, P8.60, P8.60b, P8.60c, P8.60ca, P8.60d, P8.61–P8.62p, P8.64, P8.63–P8.63q, P8.64a, P8.64b, P8.64c, P8.64d, P8.66, P8.66a, P8.66b, P8.65–P8.65b, P6.11–P6.12a, P6.14–P6.16b, P6.13, P6.17, P6.17a, P6.17b, P6.17c, P6.17d, P8.71–P8.83i, P8.95–P8.95l, P8.105, P8.105a, P8.105b, P8.105c, P8.105d, P8.105e, P8.105f, P8.105g, P8.105h, P8.105i, P8.105j`.
 - **Stage 9. Phase 9's blocks 9A, 9B, 9D, 9G and 9I (OD-113, OD-132, OD-142), taken now.** The owner's yes of 16 Nov 2026 (A10) lifts the freeze for 9A and 9B, his yes of 24 Nov 2026 for 9D, his yes of 9 Dec 2026 for 9G, and his yes of 11 Dec 2026 for 9I, so they come straight after the HMRC path. First the records, then 9A's guard, audit fix and first-run question, the PC's mode file and identity, and 9A's switch: `P9.1, P9.20, P9.40, P9.40a, P9.40b, P9.40c, P9.40d, P9.2, P9.3, P9.4, P9.6, P9.8–P9.8b, P9.9, P9.9a, P6.9a–P6.9h, P9.41, P9.42, P9.10, P9.10b, P9.9b, P9.9c`. Then 9B, P2.50a (done) before the controller that relies on it: `P9.21–P9.28, P2.50a, P9.29–P9.32`. The Installer passes of P9.10 and P9.32 are A11. Then 9D, on the owner's yes of 24 Nov 2026 (OD-113), once P9.40d (with the records above) names it in `CLAUDE.md`: the safe lease, the key on each PC and the licence's shared copies; start-up's choices, the in-use window (P6.3 to P6.3b, done) with its *Checking…* state, and the strict lease at start-up; losing the folder (the lease gate, wake and job checks, an I/O error); the audit log in stretches and older data refused; letting the folder go at the last sign-out, and the second lock; the network-folder channels, question 2, the first run's network folder and the Settings block; the NAS guide, the way-2 privacy notice and the records: `P9.43, P9.44, P9.45, P9.45a, P9.46, P9.47, P9.47a, P9.48, P6.3, P6.3a, P6.3b, P6.3c, P6.3d, P9.49, P9.49a, P9.49b, P9.50, P9.50a, P9.51, P9.51a, P9.54, P9.54a, P9.54b, P9.52, P9.52a, P9.52b, P9.52c, P9.53, P9.55, P9.55a, P9.55b, P9.55c, P9.55d, P9.55e, P9.56, P6.4, P6.4a, P6.5, P6.5a, P6.6, P6.6a, P9.57, P9.57a, P6.7, P6.7a, P6.8, P9.58, P6.33`. Then 9G, on the owner's yes of 9 Dec 2026 (OD-132): the records; the Apple-silicon disk image, its builds and checks on a Mac and here; the Mac's run-time fixes; the words and keys a Mac user expects; the window for the Pro Display XDR and the Mac's scalings, and full screen; Display P3 for the status tones; then the Mac Installer pass on the owner's M4 Max: `P9.60, P9.61, P9.61a, P9.62, P9.62a, P9.62b, P9.62c, P9.62d, P9.63, P9.63a, P9.63b, P9.63c, P9.63d, P9.63e, P9.64, P9.64a, P9.64b, P9.65, P9.65a, P9.65b, P9.65c, P9.66, P9.66a, P9.66b, P9.67, P9.67a, P9.67b, P9.67c, P9.67d, P9.67e, P9.67f, P9.67g, P9.68, P9.68a, P9.68b, P9.68c, P9.68d, P9.68e, P9.68f, P9.68g, P9.68h, P9.68i, P9.68j, P9.68k, P9.68l, P9.68m, P9.68n, P9.68o, P9.68p, P9.68q, P9.68r, P9.68s, P9.69`. Then 9I, on the owner's yes of 11 Dec 2026 (OD-142), its five code lanes side by side after the records, listed here lane by lane: the records, `P9.70`; lane A, the shell (the right-click menu, the window, the menus, the Dock, start-up, links and the Backups screen), `P9.71–P9.71h`, `P9.71j–P9.72u`; lane B, documents and the new channels, with the Microsoft sign-in's return to the front, `P9.73–P9.73c`, `P9.71i`, `P9.73d–P9.73ab`; lane C, the look, `P9.74–P9.74zd`; lane D, performance and power, `P9.75–P9.75l`; lane E, notices and security, `P9.76–P9.76r`; then the guides and the Close's preparation in this repository (P9.77b, the size splits P9.77c to P9.77nb (*(13 Dec 2026, pass 366, review F1)* was "P9.77c to P9.77n") and the plan runner's main line, P9.77o, OD-144; *(13 Dec 2026, pass 366)* was "then the guides"; P9.77o lets the plan runner tick tasks here), `P9.77, P9.77a, P9.77b, P9.77c, P9.77d, P9.77e, P9.77f, P9.77g, P9.77h, P9.77i, P9.77j, P9.77k, P9.77l, P9.77m, P9.77n, P9.77na, P9.77nb, P9.77o, P9.77oa, P9.77ob, P9.77oc, P9.77od, P9.77oe, P9.77of, P9.77og, P9.77oh, P9.77oi`. Then 9D's switch, whose Installer pass with two PCs and the owner's Mac on A14's NAS waits for A14, A15 and P9.69: `P9.59`. *(9 Dec 2026)* Was: "Phase 9's blocks 9A, 9B and 9D (OD-113), taken now.", without 9G, and 9D's last sentence ended "and the records; then the switch, whose Installer pass with two PCs on A14's NAS waits for A14 and A15", its list ending with P9.59 straight after P6.33. *(11 Dec 2026)* Was: "Phase 9's blocks 9A, 9B, 9D and 9G (OD-113, OD-132), taken now.", without 9I, and 9G's list was followed straight by 9D's switch.
-- **Stage 11. Phase 11 (OD-146), carried from the Windows repository by patch (OD-157).** Block 11A's tasks that clear the way, on `chore/phase-11-clear-the-way`, stacked on `fix/mac-close-prep`: `P11.2, P11.2a, P11.2b, P11.3, P11.3a, P11.4`. P11.3a is this repository's own, found by the branch's first *Full check* here; so is P11.2c, found by the first run of the tests on a Mac and built on `fix/tests-on-a-mac`: `P11.2c`. Block 11B, client folders and tags, on `feat/client-folders` (30 Dec 2026), its switch off: `P11.7, P11.8, P11.8a, P11.8aa, P11.8ab, P11.8b, P11.8ba, P11.8bb, P11.8c, P11.8d, P11.9, P11.9a, P11.9b, P11.10, P11.11, P11.12, P11.13, P11.14, P11.14a, P11.15, P11.15a, P11.14b, P11.15b, P11.16, P11.16a, P11.16b, P11.17, P11.17a, P11.18, P11.18a, P11.18b, P11.19, P11.19a, P11.20, P11.21, P11.22, P11.23, P11.24, P11.24a, P11.24b, P11.24c, P11.25, P11.26, P11.27, P11.28, P11.28a, P11.28b, P11.28ba, P11.28c, P11.29, P11.29a, P11.29b, P11.29c, P11.30, P11.30a, P11.31, P11.31a, P11.31b, P11.32, P11.33, P11.34, P11.34a, P11.34b, P11.34c, P11.35, P11.36, P11.36a, P11.37, P11.38, P11.38a, P11.38b, P11.39, P11.39a, P11.40, P11.40a, P11.41, P11.41a, P11.42, P11.42a, P11.43, P11.43a, P11.43c, P11.43b, P11.44, P11.44a, P11.44b, P11.45, P11.45a, P11.46, P11.46a, P11.46b, P11.47, P11.47a, P11.47b, P11.48, P11.48a, P11.49, P11.49a, P11.49b, P11.50, P11.50a, P11.50b, P11.51, P11.51a, P11.51b, P11.51c, P11.51d, P11.52, P11.52a, P11.53, P11.53a, P11.53b, P11.53c, P11.53d, P11.54, P11.54a, P11.54b, P11.55, P11.55a, P11.56, P11.56a, P11.57, P11.57a, P11.58, P11.58a, P11.58b, P11.59, P11.59a, P11.59c, P11.59b, P11.59d, P11.60, P11.60a, P11.61, P11.61d, P11.61a, P11.61e, P11.61f, P11.61b, P11.61c, P11.62, P11.62a, P11.63c, P11.63d, P11.63, P11.63a, P11.63b, P11.63e, P11.64, P11.64a, P11.64b, P11.64c, P11.65, P11.65c, P11.65d, P11.65e, P11.65f, P11.65a, P11.65l, P11.65g, P11.65h, P11.65i, P11.65b, P11.65j, P11.65k, P11.66b, P11.66, P11.66a, P11.67, P11.68, P11.69, P11.70, P11.70a, P11.70b, P11.70c, P11.70d, P11.70e, P11.70f, P11.70ma, P11.70mb, P11.70mc, P11.70md, P11.70me, P11.70mf, P11.70mg, P11.70mh, P11.70mi, P11.70mj, P11.70mk, P11.70ml, P11.70mm, P11.70mn`. P11.70ma to P11.70mn are this repository's own. The other tasks of 11A are the Windows repository's own records and are not carried; each later block is carried when its stage is built there, its switch off, and the switch follows once the owner's checks have passed (08 §12.3). Block 11C, enquiries and the review list, on `feat/enquiries` (31 Dec 2026), its switch off: `P11.73, P11.74, P11.75, P11.76, P11.77, P11.78, P11.79, P11.80, P11.81, P11.82, P11.83, P11.84, P11.85, P11.86, P11.87, P11.88, P11.89, P11.89a, P11.89b, P11.90, P11.91, P11.92, P11.93, P11.94, P11.95, P11.96, P11.97, P11.98, P11.99, P11.100, P11.101, P11.102, P11.102a, P11.103, P11.104, P11.105, P11.106, P11.107, P11.108, P11.109, P11.110, P11.111, P11.112, P11.113, P11.114, P11.115, P11.116, P11.117, P11.118, P11.119, P11.120, P11.121, P11.122, P11.123, P11.124, P11.125, P11.125a, P11.126, P11.127, P11.128, P11.129, P11.130, P11.131, P11.132, P11.133, P11.134, P11.135, P11.136, P11.137, P11.138, P11.139, P11.140, P11.141, P11.142, P11.143, P11.144, P11.145, P11.146, P11.147, P11.148, P11.149, P11.150, P11.151, P11.152, P11.153, P11.154, P11.155, P11.156, P11.157, P11.158, P11.159, P11.160, P11.161, P11.162, P11.163, P11.164, P11.165, P11.166, P11.167, P11.168, P11.169, P11.170, P11.171, P11.172, P11.173, P11.174, P11.175, P11.176, P11.177, P11.178, P11.178a, P11.178b, P11.178c, P11.179, P11.180, P11.181, P11.182, P11.183, P11.184, P11.185, P11.186, P11.187, P11.188, P11.189, P11.190, P11.191, P11.192, P11.193, P11.194, P11.195, P11.196, P11.197, P11.197a, P11.198, P11.199, P11.200, P11.201, P11.201ma`. Block 11D, email in and out, on `feat/email` (31 Dec 2026), its switch off: `P11.204, P11.205, P11.206, P11.207, P11.208, P11.209, P11.210, P11.211, P11.212, P11.213, P11.214, P11.215, P11.216, P11.217, P11.218, P11.219, P11.220, P11.221, P11.222, P11.223, P11.224, P11.225, P11.226, P11.227, P11.228, P11.229, P11.230, P11.231, P11.232, P11.233, P11.234, P11.235, P11.236, P11.237, P11.238, P11.239, P11.240, P11.241, P11.242, P11.243, P11.244, P11.245, P11.246, P11.247, P11.248, P11.249, P11.250, P11.251, P11.252, P11.253, P11.254, P11.255`. Block 11E, group reminders by email, on `feat/group-reminders` (31 Dec 2026), its switch off: `P11.258, P11.259, P11.260, P11.261, P11.262, P11.263, P11.264, P11.264a, P11.265, P11.266, P11.267, P11.268, P11.269, P11.270, P11.271, P11.272, P11.273, P11.274, P11.275, P11.276, P11.277, P11.278, P11.279, P11.280, P11.281, P11.282, P11.283, P11.284, P11.285, P11.286, P11.287, P11.288, P11.289, P11.290, P11.291, P11.292, P11.293, P11.294`. Block 11G, onboarding a client, on `feat/onboarding` (1 Jan 2027), its switch off: `P11.297, P11.298, P11.299, P11.300, P11.301, P11.301a, P11.302, P11.303, P11.304, P11.305, P11.306, P11.307, P11.308, P11.309, P11.310, P11.311, P11.312, P11.313, P11.314, P11.315, P11.316, P11.317, P11.318, P11.319, P11.320, P11.321, P11.322, P11.323, P11.324, P11.325, P11.326, P11.326a, P11.327, P11.328, P11.329, P11.330, P11.331`.
+- **Stage 11. Phase 11 (OD-146), carried from the Windows repository by patch (OD-157).** Block 11A's tasks that clear the way, on `chore/phase-11-clear-the-way`, stacked on `fix/mac-close-prep`: `P11.2, P11.2a, P11.2b, P11.3, P11.3a, P11.4`. P11.3a is this repository's own, found by the branch's first *Full check* here; so is P11.2c, found by the first run of the tests on a Mac and built on `fix/tests-on-a-mac`: `P11.2c`. Block 11B, client folders and tags, on `feat/client-folders` (30 Dec 2026), its switch off: `P11.7, P11.8, P11.8a, P11.8aa, P11.8ab, P11.8b, P11.8ba, P11.8bb, P11.8c, P11.8d, P11.9, P11.9a, P11.9b, P11.10, P11.11, P11.12, P11.13, P11.14, P11.14a, P11.15, P11.15a, P11.14b, P11.15b, P11.16, P11.16a, P11.16b, P11.17, P11.17a, P11.18, P11.18a, P11.18b, P11.19, P11.19a, P11.20, P11.21, P11.22, P11.23, P11.24, P11.24a, P11.24b, P11.24c, P11.25, P11.26, P11.27, P11.28, P11.28a, P11.28b, P11.28ba, P11.28c, P11.29, P11.29a, P11.29b, P11.29c, P11.30, P11.30a, P11.31, P11.31a, P11.31b, P11.32, P11.33, P11.34, P11.34a, P11.34b, P11.34c, P11.35, P11.36, P11.36a, P11.37, P11.38, P11.38a, P11.38b, P11.39, P11.39a, P11.40, P11.40a, P11.41, P11.41a, P11.42, P11.42a, P11.43, P11.43a, P11.43c, P11.43b, P11.44, P11.44a, P11.44b, P11.45, P11.45a, P11.46, P11.46a, P11.46b, P11.47, P11.47a, P11.47b, P11.48, P11.48a, P11.49, P11.49a, P11.49b, P11.50, P11.50a, P11.50b, P11.51, P11.51a, P11.51b, P11.51c, P11.51d, P11.52, P11.52a, P11.53, P11.53a, P11.53b, P11.53c, P11.53d, P11.54, P11.54a, P11.54b, P11.55, P11.55a, P11.56, P11.56a, P11.57, P11.57a, P11.58, P11.58a, P11.58b, P11.59, P11.59a, P11.59c, P11.59b, P11.59d, P11.60, P11.60a, P11.61, P11.61d, P11.61a, P11.61e, P11.61f, P11.61b, P11.61c, P11.62, P11.62a, P11.63c, P11.63d, P11.63, P11.63a, P11.63b, P11.63e, P11.64, P11.64a, P11.64b, P11.64c, P11.65, P11.65c, P11.65d, P11.65e, P11.65f, P11.65a, P11.65l, P11.65g, P11.65h, P11.65i, P11.65b, P11.65j, P11.65k, P11.66b, P11.66, P11.66a, P11.67, P11.68, P11.69, P11.70, P11.70a, P11.70b, P11.70c, P11.70d, P11.70e, P11.70f, P11.70ma, P11.70mb, P11.70mc, P11.70md, P11.70me, P11.70mf, P11.70mg, P11.70mh, P11.70mi, P11.70mj, P11.70mk, P11.70ml, P11.70mm, P11.70mn`. P11.70ma to P11.70mn are this repository's own. The other tasks of 11A are the Windows repository's own records and are not carried; each later block is carried when its stage is built there, its switch off, and the switch follows once the owner's checks have passed (08 §12.3). Block 11C, enquiries and the review list, on `feat/enquiries` (31 Dec 2026), its switch off: `P11.73, P11.74, P11.75, P11.76, P11.77, P11.78, P11.79, P11.80, P11.81, P11.82, P11.83, P11.84, P11.85, P11.86, P11.87, P11.88, P11.89, P11.89a, P11.89b, P11.90, P11.91, P11.92, P11.93, P11.94, P11.95, P11.96, P11.97, P11.98, P11.99, P11.100, P11.101, P11.102, P11.102a, P11.103, P11.104, P11.105, P11.106, P11.107, P11.108, P11.109, P11.110, P11.111, P11.112, P11.113, P11.114, P11.115, P11.116, P11.117, P11.118, P11.119, P11.120, P11.121, P11.122, P11.123, P11.124, P11.125, P11.125a, P11.126, P11.127, P11.128, P11.129, P11.130, P11.131, P11.132, P11.133, P11.134, P11.135, P11.136, P11.137, P11.138, P11.139, P11.140, P11.141, P11.142, P11.143, P11.144, P11.145, P11.146, P11.147, P11.148, P11.149, P11.150, P11.151, P11.152, P11.153, P11.154, P11.155, P11.156, P11.157, P11.158, P11.159, P11.160, P11.161, P11.162, P11.163, P11.164, P11.165, P11.166, P11.167, P11.168, P11.169, P11.170, P11.171, P11.172, P11.173, P11.174, P11.175, P11.176, P11.177, P11.178, P11.178a, P11.178b, P11.178c, P11.179, P11.180, P11.181, P11.182, P11.183, P11.184, P11.185, P11.186, P11.187, P11.188, P11.189, P11.190, P11.191, P11.192, P11.193, P11.194, P11.195, P11.196, P11.197, P11.197a, P11.198, P11.199, P11.200, P11.201, P11.201ma`. Block 11D, email in and out, on `feat/email` (31 Dec 2026), its switch off: `P11.204, P11.205, P11.206, P11.207, P11.208, P11.209, P11.210, P11.211, P11.212, P11.213, P11.214, P11.215, P11.216, P11.217, P11.218, P11.219, P11.220, P11.221, P11.222, P11.223, P11.224, P11.225, P11.226, P11.227, P11.228, P11.229, P11.230, P11.231, P11.232, P11.233, P11.234, P11.235, P11.236, P11.237, P11.238, P11.239, P11.240, P11.241, P11.242, P11.243, P11.244, P11.245, P11.246, P11.247, P11.248, P11.249, P11.250, P11.251, P11.252, P11.253, P11.254, P11.255`. Block 11E, group reminders by email, on `feat/group-reminders` (31 Dec 2026), its switch off: `P11.258, P11.259, P11.260, P11.261, P11.262, P11.263, P11.264, P11.264a, P11.265, P11.266, P11.267, P11.268, P11.269, P11.270, P11.271, P11.272, P11.273, P11.274, P11.275, P11.276, P11.277, P11.278, P11.279, P11.280, P11.281, P11.282, P11.283, P11.284, P11.285, P11.286, P11.287, P11.288, P11.289, P11.290, P11.291, P11.292, P11.293, P11.294`. Block 11G, onboarding a client, on `feat/onboarding` (1 Jan 2027), its switch off: `P11.297, P11.298, P11.299, P11.300, P11.301, P11.301a, P11.302, P11.303, P11.304, P11.305, P11.306, P11.307, P11.308, P11.309, P11.310, P11.311, P11.312, P11.313, P11.314, P11.315, P11.316, P11.317, P11.318, P11.319, P11.320, P11.321, P11.322, P11.323, P11.324, P11.325, P11.326, P11.326a, P11.327, P11.328, P11.329, P11.330, P11.331`. Block 11H, proposals and letters, on `feat/letters` (1 Jan 2027), its switch off: `P11.334, P11.335, P11.336, P11.337, P11.338, P11.339, P11.340, P11.341, P11.342, P11.343, P11.344, P11.345, P11.346, P11.347, P11.348, P11.349, P11.350, P11.351, P11.352, P11.353, P11.354, P11.355, P11.356, P11.357, P11.358, P11.359, P11.360, P11.361, P11.362, P11.363, P11.364, P11.365, P11.366, P11.367, P11.368, P11.369, P11.370, P11.371, P11.372, P11.373, P11.374`.
 - **Stage 2, continued.** The import's read, the two tests and pass 40's fixes, as above: `P3.94l, P1.2b, P1.2c, P3.94m–P3.94s, P3.111a, P3.111b`. P7.6, the one correction that changes a decision of the deadline engine, so that the single planner's golden output includes it: `P7.6, P7.6a`. OD-55's first fixes, so that every later change retires a touched deadline instead of deleting it: `P7.23a–P7.24, P7.25b`. The rest of OD-29's deadline set: `P7.1, P7.2, P7.2a, P7.3, P7.3a, P7.4–P7.5, P7.8–P7.11, P7.14–P7.14b, P7.17, P7.18d, P7.18da, P7.19`. OD-55's period fixes: `P7.26, P7.26a, P7.26c, P7.27, P7.33`. Then S2.1 to S2.4.
 - **Stage 3.** Phases 1 and 2 (P1.2 and P1.3 are done; P1.1, P1.16a and P1.16b are in Stage 0, P1.2a in Stage 2, P1.3b to P1.3g in 6A after P4.1, whose test of the scan they extend), with the one Phase 3 ratchet that waits only for Phase 2's contract-logic move: `P1.2, P1.3, P1.3a, P1.4–P1.16, P1.16i–P1.16r, P1.17–P1.24, P1.27, P1.29–P1.32, P1.41, P1.41a, P1.41b, P1.41c, P1.41d, P1.41e, P1.41f, P1.41g, P1.50, P1.48, P1.49, P1.56–P2.5, P2.9–P2.12c, P2.20–P2.40b, P3.171, P3.171a, P2.41–P2.50, P2.50b–P2.50e, P2.51–P2.53` (P2.50a is in Stage 9). Then S3.1.
 - **Stage 4.**
@@ -25968,6 +25968,421 @@ Stage 6 of the combined plan (08 §9): a checklist that starts when a client bec
   - Branch: `feat/onboarding`
   - Commit: `docs(passes): record the review of onboarding`
   - Note: *(1 Jan 2027)* Documents only in the Windows repository (`75403b5`): their text came here with the block's documents, `d79cd7d`.
+
+### 11H. Proposals and letters (carried 1 Jan 2027)
+
+Stage 7 of the combined plan (08 §10): a proposal with fees from the practice's own table, an engagement letter and a clearance letter in the practice's own words, kept as a PDF with the client's files and followed until they are signed. It is behind the switch `letters`, off here as there (`AETERNA_LETTERS=1` for a copy run from source, beside client folders'). The 41 rows below are the Windows plan's, in its order: 37 with code, applied one by one, and 4 of documents, whose text came with the block's documents in one commit. Nothing of this repository's own was needed. The stage's switch (P11.376 there) is not here yet: it waits for the owner's checks (`RELEASING.md` §3i) and for the practice's wording and fees (A24).
+
+- [x] P11.334 Add the switch for proposals and letters — e6c3fe1
+  - Why: OD-146 (2): each stage stays behind a switch of its own; 08 §10.
+  - Files: `src/shared/files-and-messages.ts`, `src/main/files/switch.ts`, `tests/shared/files/switches.test.ts`
+  - Depends on: P11.331 (and tasks that are the Windows repository’s alone)
+  - Acceptance: `letters` is off, and does nothing while client folders are off: a letter is a file in a folder. `AETERNA_LETTERS=1` turns it on in a copy run from source; an installed copy ignores it and says so in its log. `requireLetters()` is the refusal every channel of the block starts with.
+  - Verify: `npm run gate`; `npm test -- tests/shared/files tests/main/files/switch.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): add the switch for proposals and letters`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `8d0ec7c`, applied here as `e6c3fe1` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.335 Name its variable where the page reads the switches — 5faf02f
+  - Why: The task before.
+  - Files: `src/renderer/src/lib/switches.ts`
+  - Depends on: P11.334
+  - Acceptance: The smoke test’s own reading of the screens agrees with the app it drives.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/files/switches.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `docs(intake): name the letters switch where the page reads it`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `4453a39`, applied here as `5faf02f` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.336 Say what a proposal and a letter are, for both processes — 9f358b8
+  - Why: OD-158; 08 §10; US-LET-01.
+  - Files: `src/shared/domain/letters.ts` (new), `tests/shared/letters.test.ts` (new)
+  - Depends on: P11.335
+  - Acceptance: Three kinds and six states; fee lines and what they come to for each frequency; the fields a letter can hold; and how its text is read into headings, paragraphs and lists. The app ships headings and fields and no wording: a blank stands under each heading until the practice has written its own.
+  - Verify: `npm run gate`; `npm test -- tests/shared/letters.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): say what a proposal and a letter are, for both processes`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `25de99c`, applied here as `9f358b8` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.337 Give letters their words in the audit log — 9ef3a13
+  - Why: `04_TRD.md` §8.
+  - Files: `src/shared/domain/aml.ts`, `tests/shared/aml/words.test.ts`
+  - Depends on: P11.336
+  - Acceptance: Written, changed, removed, made, and what became of one; and a change of the fee table or the wording.
+  - Verify: `npm run gate`; `npm test -- tests/shared/aml`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): give letters their words in the audit log`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `8174bef`, applied here as `9ef3a13` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.338 Write the migration for letters — b9cca41
+  - Why: `CLAUDE.md` (*Schema changes only through migrations*); OD-76: one unit with the row that follows.
+  - Files: `src/main/db/migrations/1400_intake/1403_letters.ts` (new)
+  - Depends on: P11.337
+  - Acceptance: Two tables: `letters`, for a client or an enquiry and never both, and `letter_lines`, its services and fees as they were written. The table itself refuses one that was sent without having been made. Nothing applies it yet.
+  - Verify: `npm run gate`; `npm test -- tests/main/migrate.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): add the tables for letters`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `953ad5f`, applied here as `b9cca41` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.339 Apply it, and describe the two tables — 0b6924e
+  - Why: OD-76: the second half of the pair; the branch does not merge with only the first done.
+  - Files: `src/main/db/migrations/1400_intake/index.ts`, `src/shared/contracts/import-dictionary.ts`, `tests/main/schema-enums.test.ts`; `src/main/db/schema.generated.ts` is regenerated
+  - Depends on: P11.338
+  - Acceptance: The dictionary names every new column in words. The enums test holds the lists to the domain’s.
+  - Verify: `npm run gate`; `npm test -- tests/main/schema.test.ts tests/main/schema-enums.test.ts tests/main/import/explorer.test.ts tests/docs/schema-doc.test.ts tests/main/schema-generated.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): apply the letters tables, and describe them`
+  - Documents in the same commit: `05_Schema.md` (§4, §5.2, §6.7.24, §6.7.25), `04_TRD.md` §7
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `8574804`, applied here as `0b6924e` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.340 Hold what the letters tables take and refuse — aa230fc
+  - Why: The pair before.
+  - Files: `tests/main/intake/letters/tables.test.ts` (new)
+  - Depends on: P11.339
+  - Acceptance: What each state asks for; whom a letter can be for; and what goes with a client, an enquiry or a person that is removed.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/letters`
+  - Commit: `test(intake): hold what the letters tables take and refuse`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `08cf933`, applied here as `aa230fc` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.341 Keep the practice’s fee table and its own wording — c8f55df
+  - Why: US-LET-01. The contract starts with its shapes; its channels come with their handlers.
+  - Files: `src/shared/contracts/letters.ts` (new), `src/main/intake/letters/settings.ts` (new), `src/shared/ipc/events.ts`
+  - Depends on: P11.340
+  - Acceptance: Up to 60 services, each one of the app’s own, with its words, fee and frequency; a title, a text and an email for each kind; whether VAT is added, which starts as whether the firm has a VAT number; and the days a proposal stays open, 30 at first. A partner changes them, a part at a time. A field a kind can’t hold is refused at its box.
+  - Verify: `npm run gate`; `npm test -- tests/main/ipc.contract.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): keep the practice's fee table and wording`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `737dfeb`, applied here as `c8f55df` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.342 Fill a letter in from the record — fb9f808
+  - Why: US-LET-02: the fields are the templates’ own (P4.x), for a client or an enquiry.
+  - Files: `src/main/records/clients/services.ts`, `src/main/records/comms/templates.ts`, `src/main/intake/letters/values.ts` (new)
+  - Depends on: P11.341
+  - Acceptance: The client’s or the enquiry’s name, address and greeting, the day, the firm and the person who writes, and for a clearance letter the previous accountant. What no record holds stays in its braces, and is named as missing.
+  - Verify: `npm run gate`; `npm test -- tests/main/comms/templates.test.ts tests/main/clients`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): fill a letter in from the record`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `e2c2aec`, applied here as `fb9f808` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.343 Write, change and remove a draft, and list letters — cba8923
+  - Why: US-LET-02, US-LET-07.
+  - Files: `src/main/intake/letters/letters.ts` (new)
+  - Depends on: P11.342
+  - Acceptance: Whoever sees the client, or works on the enquiry, writes one: a proposal to either, an engagement or a clearance letter for a client alone. It starts from the practice’s wording, the services on the record and the previous accountant there. Only a draft is changed or removed. The audit log names whom it is for and never what it says.
+  - Verify: `npm run gate`; `npm test -- tests/repo`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): write proposals and letters`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `c94cd34`, applied here as `cba8923` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.344 Let the app file what it made itself, and read an enquiry’s file to send — 2c5787b
+  - Why: US-LET-03, US-LET-04.
+  - Files: `src/main/files/add.ts`, `src/main/files/enquiry-files.ts`, `src/main/ipc/files.ts`
+  - Depends on: P11.343
+  - Acceptance: A PDF the app wrote isn’t marked as having come from the internet. A file of an enquiry’s is read whole for an email, refused in words when it is more than an email from here takes. What opens and reaches the client folders is shared with the letters’ handlers.
+  - Verify: `npm run gate`; `npm test -- tests/main/files`
+  - Branch: `feat/letters`
+  - Commit: `feat(files): file what the app made, and read an enquiry's file to send`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `8722588`, applied here as `2c5787b` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.345 Make a letter into a PDF, and file it — 0faab9c
+  - Why: US-LET-03.
+  - Files: `src/main/intake/letters/html.ts` (new), `src/main/intake/letters/make.ts` (new), `tests/main/intake/letters/kit.ts` (new)
+  - Depends on: P11.344
+  - Acceptance: Drawn by the hidden window that draws an invoice, with the firm at the head, page numbers, and the place to sign kept with the words above it. Refused while a blank or a field is left, or while no service is listed. It is filed under *Engagement and letters*, in the folder that is made with it when there is none, and is no longer changed. Everything a person wrote is escaped.
+  - Verify: `npm run gate`; `npm test -- tests/repo`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): make a letter into a PDF, and file it`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `d0cca0b`, applied here as `0faab9c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.346 Test the wording, the drafts and the PDF — 160b20d
+  - Why: The tasks before.
+  - Files: `tests/main/intake/letters/settings.test.ts` (new), `tests/main/intake/letters/letters.test.ts` (new), `tests/main/intake/letters/make.test.ts` (new)
+  - Depends on: P11.345
+  - Acceptance: Who may read and write whose; what a new one starts with; every refusal at its box; what is still missing; the page itself; and that nothing is stored when the file can’t be.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake/letters`
+  - Branch: `feat/letters`
+  - Commit: `test(intake): the wording, the drafts and the PDF`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `7c3e5ab`, applied here as `160b20d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.347 Say what became of a letter, and do what follows — babe365
+  - Why: US-LET-05, US-LET-06; 08 §9 (*the first two steps*).
+  - Files: `src/main/intake/letters/course.ts` (new), `src/main/intake/convert.ts`, `tests/main/intake/letters/course.test.ts` (new)
+  - Depends on: P11.346
+  - Acceptance: An engagement letter is signed only with the signed copy, one of the client’s files, or where it is kept: that day goes on the record and settles the onboarding step. A clearance letter that was sent settles its step, and its reply makes the next one received. A proposal that was sent moves an open enquiry on; one a client accepted puts its services and fees on their record when that is asked. An enquiry’s letters go with it when it becomes a client, with the services it accepted.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): say what became of a letter, and do what follows`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `683932f`, applied here as `babe365` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.348 Send one email with one file to somebody who is no client — 199e1a7
+  - Why: US-LET-04: an enquiry has no conversation to be sent from.
+  - Files: `src/main/email/service.ts`
+  - Depends on: P11.347
+  - Acceptance: By the way of sending the practice chose, with the same limits as a client’s; it stores nothing, and says what became of it. Opening the mail app is one piece that both use.
+  - Verify: `npm run gate`; `npm test -- tests/main/comms`
+  - Branch: `feat/letters`
+  - Commit: `feat(email): send one file to somebody who is no client`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `4fcab1d`, applied here as `199e1a7` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.349 Email a letter with its PDF — f97b2b0
+  - Why: US-LET-04; OD-151: a person sends each one.
+  - Files: `src/main/intake/letters/send.ts` (new), `src/main/messages/mail/take.ts`, `tests/main/intake/letters/send.test.ts` (new)
+  - Depends on: P11.348
+  - Acceptance: The email comes from the practice’s wording and is looked at first. A client’s goes on their conversation and an enquiry’s on its timeline. One that was sent marks the letter as sent; one opened in the mail app doesn’t, since only the person knows whether it went. A copy of it that a mailbox reads later is known.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake/letters tests/main/messages`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): email a letter with its PDF`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `84e1f26`, applied here as `f97b2b0` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.350 Hold what was made while the client or the person is removed — ab3bd64
+  - Why: US-USR-05; `04_TRD.md` §4. The contract is wired with no channel yet.
+  - Files: `src/main/ipc/letters.ts` (new), `src/main/ipc/register-all.ts`, `src/shared/ipc/contract.ts`
+  - Depends on: P11.349
+  - Acceptance: A client’s record with a letter that was made can’t be deleted, whichever way the switch stands; a draft goes with it.
+  - Verify: `npm run gate`; `npm test -- tests/main/ipc.contract.test.ts tests/main/access-matrix.test.ts tests/main/clients`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): hold a client's record while letters were made for it`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `4733e3e`, applied here as `ab3bd64` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.351 Give the fee table and the wording their two channels — 8339585
+  - Why: `04_TRD.md` §5: a channel arrives with its handler and its class.
+  - Files: `src/shared/contracts/letters.ts`, `src/main/ipc/letters.ts`, `tests/main/access-matrix.test.ts`
+  - Depends on: P11.350
+  - Acceptance: Read by everybody who writes letters, and changed by a partner. They have no client data in them.
+  - Verify: `npm run gate`; `npm test -- tests/main/access-matrix.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): let a partner change the fee table and the wording`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `44aadfa`, applied here as `8339585` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.352 Give letters their channels — 8c1bb3c
+  - Why: `04_TRD.md` §5.
+  - Files: `src/shared/contracts/letters.ts`, `src/main/ipc/letters.ts`, `tests/main/intake/letters/channels.test.ts` (new)
+  - Depends on: P11.351
+  - Acceptance: The list, one letter, what a new one starts with, how it would read, saving, removing, making, sending, and what became of it. No screen sends a path: a file is named by its record. With either switch off each answers `unavailable`.
+  - Verify: `npm run gate`; `npm test -- tests/main/intake/letters tests/main/access-matrix.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): give letters their channels`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `ad20b80`, applied here as `8c1bb3c` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.353 Hold a client’s or an enquiry’s letters for the screen — 3b3e8a8
+  - Why: `03_UI_Spec.md` §7.1; US-LET-02, US-LET-03.
+  - Files: `src/renderer/src/screens/letters/lettersKit.tsx` (new), `src/renderer/src/screens/letters/useLetters.ts` (new), `src/renderer/src/screens/letters/LetterPageView.tsx` (new)
+  - Depends on: P11.352
+  - Acceptance: A pill for how far one has got and the line under it; the page as it will read, drawn from the same parts as the PDF. It is read again when one of theirs changes, here or on another PC.
+  - Verify: `npm run gate`; `npm test -- tests/repo tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): hold letters for the screen`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `e4c967b`, applied here as `3b3e8a8` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.354 Draw the box a letter’s text is written in — 5fc8d89
+  - Why: US-LET-01, US-LET-02: shared by writing a letter and by the practice’s wording.
+  - Files: `src/renderer/src/screens/letters/useLetterText.ts` (new), `src/renderer/src/screens/letters/LetterTextView.tsx` (new)
+  - Depends on: P11.353
+  - Acceptance: A field is put in where the cursor is; only those the kind can hold are offered.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): draw the box a letter is written in`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `4bb7caf`, applied here as `5fc8d89` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.355 Write a proposal or a letter — 23b3dfb
+  - Why: US-LET-02.
+  - Files: `src/renderer/src/screens/letters/useWriteLetter.ts` (new), `src/renderer/src/screens/letters/WriteLetterDialog.tsx` (new), `src/renderer/src/screens/letters/WriteLetterDialogView.tsx` (new)
+  - Depends on: P11.354
+  - Acceptance: Services are chosen from the fee table, or any other; each line’s words, fee and frequency can be changed. **How it reads** shows it filled in, with what is still missing. Nothing is stored until it is saved.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): draw the dialog a letter is written in`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `fa7e296`, applied here as `23b3dfb` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.356 Send a letter — d5494d8
+  - Why: US-LET-04.
+  - Files: `src/renderer/src/screens/letters/useSendLetter.ts` (new), `src/renderer/src/screens/letters/SendLetterDialog.tsx` (new), `src/renderer/src/screens/letters/SendLetterDialogView.tsx` (new)
+  - Depends on: P11.355
+  - Acceptance: The email, to be looked at and changed, and how the PDF goes with it. While no file can go with an email from here it says what to do instead.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): draw the dialog a letter is sent from`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `d830b3e`, applied here as `d5494d8` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.357 Say what became of a letter — 48dd979
+  - Why: US-LET-05.
+  - Files: `src/renderer/src/screens/letters/useMoveLetter.ts` (new), `src/renderer/src/screens/letters/MoveLetterDialog.tsx` (new), `src/renderer/src/screens/letters/MoveLetterDialogView.tsx` (new)
+  - Depends on: P11.356
+  - Acceptance: The day, the signed copy or the answer among their files, or where it is kept; and what follows is said before it does.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): draw what became of a letter`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `d4129ea`, applied here as `48dd979` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.358 Draw the letters of a client or an enquiry — 2ee11b1
+  - Why: US-LET-02 to US-LET-05.
+  - Files: `src/renderer/src/screens/letters/LettersView.tsx` (new), `src/renderer/src/screens/letters/Letters.tsx` (new)
+  - Depends on: P11.357
+  - Acceptance: Each with what comes next first; an enquiry gets proposals alone, and one that is lost keeps its own to be read.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): draw the letters of a client or an enquiry`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `8f1912b`, applied here as `2ee11b1` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.359 Hold them for one client — 2da6050
+  - Why: `03_UI_Spec.md` §7.1.
+  - Files: `src/renderer/src/screens/letters/useClientLettersTab.ts` (new), `src/renderer/src/screens/letters/ClientLettersTab.tsx` (new)
+  - Depends on: P11.358
+  - Acceptance: It waits for the client’s name, which their letters are written to, and says so if the client can’t be read.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): hold the letters of one client`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `bb83c43`, applied here as `2da6050` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.360 Make them a tab of the client’s file, and test it — c15127d
+  - Why: `02_AppFlow.md` §11.17.
+  - Files: `src/renderer/src/screens/clients/clientFileTabs.ts`, `tests/renderer/letters/kit.tsx` (new), `tests/renderer/letters/card.test.tsx` (new)
+  - Depends on: P11.359
+  - Acceptance: *Letters*, after *Files*, while the app writes letters; with it off the tabs are the ones there were.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/letters tests/renderer/files tests/renderer/clients`; `npm run smoke`
+  - Branch: `feat/letters`
+  - Commit: `feat(clients): make letters a tab of the client's file`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `33d472d`, applied here as `c15127d` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.361 Test writing one, sending one, and what became of it — 03078b6
+  - Why: The dialogs above.
+  - Files: `tests/renderer/letters/write.test.tsx` (new), `tests/renderer/letters/send-and-move.test.tsx` (new)
+  - Depends on: P11.360
+  - Acceptance: What is stored as typed; the fee table’s services and the rest; a fee that can’t be read; each way an email can go, and one that wasn’t sent, with why; and what each answer asks for.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/letters`
+  - Branch: `feat/letters`
+  - Commit: `test(intake): writing, sending and answering a letter`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `fef791e`, applied here as `03078b6` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.362 Show an enquiry’s proposals on its screen — 0c383a1
+  - Why: US-LET-02; `02_AppFlow.md` §11.27.
+  - Files: `src/renderer/src/screens/enquiries/useEnquiryScreen.ts`, `src/renderer/src/screens/enquiries/EnquiryScreen.tsx`
+  - Depends on: P11.361
+  - Acceptance: Between its timeline and its files, until it is a client and they are the client’s.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/enquiries`; `npm run smoke`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): show an enquiry's proposals`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `5437fc7`, applied here as `0c383a1` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.363 Draw every proposal and letter — d0e72d1
+  - Why: US-LET-07.
+  - Files: `src/renderer/src/screens/letters/useLettersTab.ts` (new), `src/renderer/src/screens/letters/LettersTab.tsx` (new), `src/renderer/src/screens/letters/LettersTabView.tsx` (new)
+  - Depends on: P11.362
+  - Acceptance: *Open*, *To send*, *Waiting*, *Past their day* and *Closed*, each with how many. Staff see their own clients’ and enquiries’.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): draw every proposal and letter`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `5fefdd8`, applied here as `d0e72d1` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.364 Make it a tab of Communications — b6b0858
+  - Why: OD-67: the sidebar stays as it is; `02_AppFlow.md` §11.5.
+  - Files: `src/renderer/src/screens/comms/useCommunicationsScreen.ts`, `src/renderer/src/screens/comms/CommunicationsScreen.tsx`, `src/renderer/src/screens/comms/CommunicationsScreenView.tsx`
+  - Depends on: P11.363
+  - Acceptance: *Letters* (`tab: 'letters'`), while the app writes them.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/comms`; `npm run smoke`
+  - Branch: `feat/letters`
+  - Commit: `feat(comms): make letters a tab of Communications`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `c98857b`, applied here as `b6b0858` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.365 Test the list, and where letters are shown — 463b319
+  - Why: The four tasks before.
+  - Files: `tests/renderer/letters/list.test.tsx` (new), `tests/renderer/letters/where.test.tsx` (new)
+  - Depends on: P11.364
+  - Acceptance: Every view, what each row opens, and that neither place is there while a switch is off.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/letters`
+  - Branch: `feat/letters`
+  - Commit: `test(intake): the list of letters, and where they are shown`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `3b0c75b`, applied here as `463b319` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.366 Draw one service of the fee table — fc7acca
+  - Why: US-LET-01.
+  - Files: `src/renderer/src/screens/settings/useFeeDialog.ts` (new), `src/renderer/src/screens/settings/FeeDialog.tsx` (new), `src/renderer/src/screens/settings/FeeDialogView.tsx` (new)
+  - Depends on: P11.365
+  - Acceptance: The service names it and says how often it is usually charged, until either is changed by hand; the fee can be left to be agreed.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): draw a service of the fee table`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `a500ba3`, applied here as `fc7acca` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.367 Draw the practice’s wording for a kind of letter — c9fa1ab
+  - Why: US-LET-01.
+  - Files: `src/renderer/src/screens/settings/useWordingDialog.ts` (new), `src/renderer/src/screens/settings/WordingDialog.tsx` (new), `src/renderer/src/screens/settings/WordingDialogView.tsx` (new)
+  - Depends on: P11.366
+  - Acceptance: Its title, its text and its email, with how many blanks are left; and a way back to the headings alone.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): draw the practice's own wording`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `6d310bb`, applied here as `c9fa1ab` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.368 Draw the fee table and the wording — b2fbd9f
+  - Why: US-LET-01.
+  - Files: `src/renderer/src/screens/settings/useLettersSection.ts` (new), `src/renderer/src/screens/settings/LettersSection.tsx` (new), `src/renderer/src/screens/settings/LettersSectionView.tsx` (new)
+  - Depends on: P11.367
+  - Acceptance: The services in the practice’s order; whether each kind is written or still to be; VAT, and the days a proposal stays open. A partner changes them; a manager reads them.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/presenter-ratchet.test.ts`
+  - Branch: `feat/letters`
+  - Commit: `feat(intake): draw the fee table and the wording`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `2bbdefd`, applied here as `b2fbd9f` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.369 Put them in Settings, and test it — 4a5eb64
+  - Why: `02_AppFlow.md` §12.
+  - Files: `src/renderer/src/screens/settings/sections.ts`, `tests/renderer/letters/settings.test.tsx` (new)
+  - Depends on: P11.368
+  - Acceptance: Settings → Proposals and letters, for managers and partners, while the app writes letters; with it off the sections are the ones there were.
+  - Verify: `npm run gate`; `npm test -- tests/renderer/letters tests/renderer/files`; `npm run smoke`
+  - Branch: `feat/letters`
+  - Commit: `feat(settings): add proposals and letters`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `a62a73f`, applied here as `4a5eb64` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.370 Drive a proposal and an engagement letter from the fee table to the signature — 0687ae3
+  - Why: `CLAUDE.md` (*Verification gates, exactly*).
+  - Files: `e2e/flows/letters.mjs` (new), `e2e/smoke.mjs`
+  - Depends on: P11.369
+  - Acceptance: A fee table and wording of the practice’s own; an enquiry’s proposal, looked at, made, sent and accepted; the enquiry made a client, with the services and the PDF on its record; its engagement letter, signed only once it is said where the copy is; and both in the list. The smoke test visits the three new places while the switch is on.
+  - Verify: `npx electron-vite build`; `npm run smoke -- --flows`
+  - Branch: `feat/letters`
+  - Commit: `test(intake): drive a proposal and an engagement letter in the built app`
+  - Note: *(1 Jan 2027)* Carried by patch (OD-157) from the Windows repository's `f18a132`, applied here as `0687ae3` with `git am`, as written. The patch was searched before it was applied for the protected words: none. What was built, tried and seen running is in that repository's note for this task. `git am` runs no commit hook: the *Full check* is the branch's, at its merge.
+
+- [x] P11.371 Write proposals and letters into the guides — 3b2eb89
+  - Why: `01_PRD.md` §4.22.
+  - Files: `docs/USER-GUIDE.md`, `docs/ADMIN-GUIDE.md` — documentation only
+  - Depends on: P11.370
+  - Acceptance: Writing one, making the PDF, sending it, and what each answer does; and, for partners, the fee table and the wording, which are the practice’s own to settle.
+  - Verify: `node scripts/secret-scan.mjs --all`
+  - Branch: `feat/letters`
+  - Commit: `docs(intake): write proposals and letters into the guides`
+  - Note: *(1 Jan 2027)* Documents only in the Windows repository (`2387f6c`): their text came here with the block's documents, `3b2eb89`.
+
+- [x] P11.372 List the letters’ checks for a real Windows PC and a real Mac — 3b2eb89
+  - Why: 08 §12.4.
+  - Files: `docs/RELEASING.md` — documentation only
+  - Depends on: P11.371
+  - Acceptance: §3i: a proposal and an engagement letter from the practice’s own wording, printed and emailed for real to an address of its own.
+  - Verify: `node scripts/secret-scan.mjs --all`
+  - Branch: `feat/letters`
+  - Commit: `docs(intake): list the letters' checks for real PCs`
+  - Note: *(1 Jan 2027)* Documents only in the Windows repository (`627f3b8`): their text came here with the block's documents, `3b2eb89`.
+
+- [x] P11.373 Bring the specifications in line with letters as built — 3b2eb89
+  - Why: `CLAUDE.md`; 08 §12.1.
+  - Files: `docs/01_PRD.md`, `docs/02_AppFlow.md`, `docs/03_UI_Spec.md`, `docs/04_TRD.md`, `docs/05_Schema.md`, `docs/DOMAINS.md`, `docs/08_Client_Files_Messages_Onboarding.md` — documentation only
+  - Depends on: P11.372
+  - Acceptance: Every *target* entry of this design read against the code and made *current*, or corrected; 08 §10 gains what was learnt.
+  - Verify: `npm test -- tests/docs`
+  - Branch: `feat/letters`
+  - Commit: `docs(intake): bring the specifications in line with letters`
+  - Note: *(1 Jan 2027)* Documents only in the Windows repository (`a9c3d72`): their text came here with the block's documents, `3b2eb89`.
+
+- [x] P11.374 Review letters before they are switched on — 3b2eb89
+  - Why: As P11.70 for stage 1.
+  - Files: `docs/PASSES.md`, `docs/06_Plan.md` — documentation only
+  - Depends on: P11.373
+  - Acceptance: A clean-slate review, recorded as a *Review* pass: the code against 08 §10 and `01` to `05`; that no wording is the app’s own; that nothing written by a person can be markup in the PDF; that nothing is sent by itself; who sees whose; what goes on a record, and only when a person said so; the switch off changes nothing. Each deviation is filed as a lettered task and closed first.
+  - Verify: `git diff --stat <last-pass-commit> HEAD -- . ':!docs/PASSES.md'` before recording
+  - Branch: `feat/letters`
+  - Commit: `docs(passes): record the review of letters`
+  - Note: *(1 Jan 2027)* Documents only in the Windows repository (`3250603`): their text came here with the block's documents, `3b2eb89`.
 
 ## Parked until Phases 1 and 2 are complete
 
